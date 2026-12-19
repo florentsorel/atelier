@@ -1,0 +1,15 @@
+// Code signing.
+//
+// Default: ad hoc signing ("Sign to Run Locally"), which needs no Apple account.
+// macOS then identifies the app by the hash of its binary, which changes on every
+// build, so permissions granted to the app (microphone, speech recognition) are
+// asked again after each build.
+//
+// To keep them across builds, create Local.xcconfig (ignored by Git) and sign with
+// your "Apple Development" certificate. See Local.xcconfig.example.
+
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

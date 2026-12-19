@@ -2,7 +2,7 @@
 
 Atelier is a native macOS app for people who work with coding agents. Each task (a project, a branch, its agent sessions) owns a set of widgets: agent conversation, terminal, web preview, diff. The goal is to run several agents in parallel without losing track of which one needs you.
 
-Status: nothing is built yet. The next step is phase 0 (see the plan).
+Status: the Xcode project exists and the app shows an empty main window. The next step is phase 0 (see the plan).
 
 ## Product direction
 
@@ -47,6 +47,16 @@ Planned choices. Phase 0 exists to confirm the ones marked "to confirm".
 
 Add a third-party dependency only when writing it ourselves is clearly worse, and say why in the PR.
 
+## Build
+
+- Open `Atelier.xcodeproj` in Xcode and run the `Atelier` scheme.
+- From the command line: `xcodebuild -project Atelier.xcodeproj -scheme Atelier -configuration Debug -derivedDataPath build build`. The app lands in `build/Build/Products/Debug/Atelier.app`.
+- `Atelier/` is a file-system synchronized group. A file added to that folder is part of the app target. Do not edit `project.pbxproj` to add sources.
+- Inside `Atelier/`, folders follow features (`App/`, `MainWindow/`), not file kinds.
+- Signing is ad hoc by default (`Atelier.xcconfig`). To sign with a development certificate, copy `Local.xcconfig.example` to `Local.xcconfig`.
+- The app target uses MainActor default isolation and Approachable Concurrency, like Xcode's app template. A `nonisolated async` function therefore runs on its caller's actor. Work that must leave the main actor is marked `@concurrent` or lives in an actor.
+- There is no test target yet. The core goes in a local Swift package with its own tests, created with the first core code.
+
 ## Swift
 
 - Swift 6 language mode with complete concurrency checking. No `@unchecked Sendable` or `nonisolated(unsafe)` without a comment that explains why it is safe.
@@ -74,7 +84,7 @@ Never write a comment that narrates the work or the conversation that led to the
 ## macOS app
 
 - It must feel like a Mac app: standard window chrome and traffic lights, system font, SF Symbols, standard controls before custom ones.
-- Follow the design system. Chrome is neutral. Color is reserved for agent states, and a state is always a shape, a word and a color, never color alone.
+- Follow the design system. Standard controls keep the system accent color: no `tint`, no fixed color on them, and no `AccentColor` in the asset catalog. The rest of the chrome is neutral. Every other color is reserved for agent states, and a state is always a shape, a word and a color, never color alone.
 - Support light and dark, Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
 - Every action exists as a menu item. Shortcuts are listed in one place and can be changed in Settings.
 - Windows remember their frame and their Space per task. Quitting and relaunching restores the layout.
@@ -90,6 +100,7 @@ Never write a comment that narrates the work or the conversation that led to the
 
 ## Working in this repo
 
+- Agent skills in `.agents/skills` give general Swift and macOS guidance. Where a skill and this file disagree, this file wins.
 - Ask before committing and before pushing. Each one is approved separately.
 - Build and run the tests before saying something works, and say what was not verified.
 - Respect the roadmap gates. Do not start work that belongs to a later phase because it looks easy.

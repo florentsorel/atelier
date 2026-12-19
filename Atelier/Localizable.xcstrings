@@ -1,0 +1,43 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Atelier": {
+      "comment": "The name of the app, shown as the title of the main window.",
+      "shouldTranslate": false
+    },
+    "No Task Selected": {
+      "comment": "Title of the empty state in the main area of the window. A task is a piece of work given to a coding agent.",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune tâche sélectionnée"
+          }
+        }
+      }
+    },
+    "No Tasks": {
+      "comment": "Title of the empty state in the sidebar, where the tasks are listed.",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune tâche"
+          }
+        }
+      }
+    },
+    "Tasks and their agent sessions will show up here.": {
+      "comment": "Description under the empty state in the main area of the window.",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tâches et leurs sessions d’agent s’afficheront ici."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
