@@ -1,0 +1,96 @@
+# Atelier
+
+Atelier is a native macOS app for people who work with coding agents. Each task (a project, a branch, its agent sessions) owns a set of widgets: agent conversation, terminal, web preview, diff. The goal is to run several agents in parallel without losing track of which one needs you.
+
+Status: nothing is built yet. The next step is phase 0 (see the plan).
+
+## Product direction
+
+**Now: a standalone app.**
+
+- A main window with the task list and the agent conversation. Panes (preview, terminal, diff) start docked in it.
+- Any pane can be detached into its own real macOS window (a widget) and moved to another Space. It can be re-attached.
+- An attention queue, visible on every Space, lists the tasks waiting for the user: permissions first, then questions, then reviews, oldest first.
+- Push-to-talk voice commands route an instruction to a task ("on toto, rerun the tests").
+- Nothing else to install: no AeroSpace, no Accessibility permission.
+
+**Later, only if the app proves itself in daily use: a tiling window manager.**
+
+The long-term idea is a tiling WM built around agent work, for people who run agents all day: every task gets a workspace, windows tile themselves, the attention queue drives focus. It could be our own WM or a layer on top of AeroSpace. This is decided at the last gate of the roadmap, not before.
+
+What this means for the code today:
+
+- Do not build the WM. Do not use the Accessibility API or private window-server APIs.
+- Keep it possible. Layout logic (a tree of tiles turned into frames) lives in its own module, as pure functions with no dependency on widget content or on `NSWindow`. Today it arranges our own widgets on one Space. Later the same code could arrange windows we do not own.
+- Keep "task", "widget" and "workspace" as separate concepts in the model, even while a workspace is just a macOS Space.
+
+## References
+
+- Plan (scope, roadmap, gates, technical choices, risks): https://claude.ai/artifact/KpZjhS6swpwasrHyEHRhe9
+- UI prototype (8 screens): https://claude.ai/artifact/WytNKg7mhpBm1dbEqth4EX
+- Design system "Atelier" (tokens, usage rules): https://claude.ai/artifact/NihBNVRXaerKBZVHfoAMtv
+
+The plan wins over this file on scope. The design system wins on appearance. If code and design system disagree on a value, fix the code or raise it, do not invent a third value.
+
+## Stack
+
+Planned choices. Phase 0 exists to confirm the ones marked "to confirm".
+
+- Swift 6, Xcode project, macOS 26 or later.
+- SwiftUI for the content of windows. AppKit for the windows themselves: one `NSWindow` per widget, `NSPanel` for what floats (attention queue, voice panel).
+- Agent sessions: the app launches Claude Code itself and talks to it over its JSON event stream (to confirm). Hooks are a complement, not the main signal.
+- Core: tasks, states, attention queue, event journal. Local storage in SQLite.
+- Terminal: SwiftTerm or libghostty (to confirm). Web preview: `WKWebView`.
+- Global shortcuts: Carbon `RegisterEventHotKey` (press and release, no Accessibility permission).
+- Voice: `SpeechAnalyzer`, on device (French to confirm).
+- For agents: a `atelier` CLI and a local MCP server.
+
+Add a third-party dependency only when writing it ourselves is clearly worse, and say why in the PR.
+
+## Swift
+
+- Swift 6 language mode with complete concurrency checking. No `@unchecked Sendable` or `nonisolated(unsafe)` without a comment that explains why it is safe.
+- UI state is `@MainActor`. Session and process state live in actors. Use async/await and structured concurrency. No completion handlers or `DispatchQueue` in new code. Long-running work honors cancellation.
+- Observation (`@Observable`), not `ObservableObject`.
+- No force unwrap, `try!` or `as!` outside tests. Errors are typed and carry what the user needs to act.
+- The core (tasks, states, queue ordering, layout) builds and tests without any UI import.
+- Tests use Swift Testing. A state machine or an ordering rule gets a test before it gets a screen.
+- Log with `os.Logger`, one category per subsystem. No `print`.
+- One main type per file. Prefer small value types to class hierarchies.
+
+## Language
+
+Everything in this repo is written in English: code, identifiers, comments, docs, commit messages, PR titles and descriptions, and the default UI strings.
+
+## Comments
+
+Code should read without comments. Write one only in two cases:
+
+- **Domain knowledge.** A business rule that the code cannot express by itself, for example why permissions come before questions in the attention queue.
+- **A hack or a workaround.** What it works around, why the obvious way does not work, and when it can be removed.
+
+Never write a comment that narrates the work or the conversation that led to the code: no "as discussed", "changed to X as requested", "new approach", "fixed the bug where". That history belongs in the commit message, not in the source. A comment describes the code as it is, not how it got there.
+
+## macOS app
+
+- It must feel like a Mac app: standard window chrome and traffic lights, system font, SF Symbols, standard controls before custom ones.
+- Follow the design system. Chrome is neutral. Color is reserved for agent states, and a state is always a shape, a word and a color, never color alone.
+- Support light and dark, Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
+- Every action exists as a menu item. Shortcuts are listed in one place and can be changed in Settings.
+- Windows remember their frame and their Space per task. Quitting and relaunching restores the layout.
+- Ask for a permission only at the moment it is needed, with the reason. Version 1 needs microphone and speech recognition, nothing else.
+- Strings go through a String Catalog. English is the default language, French is provided.
+- No em dashes in UI copy, comments or docs.
+
+## Safety rules of the product
+
+- Voice never validates a risky action on its own. A permission request, a push or a deletion is confirmed on screen.
+- An agent's permission request is shown with the exact command it wants to run.
+- The app never sends code or transcripts anywhere except to the agent the user launched.
+
+## Working in this repo
+
+- Ask before committing and before pushing. Each one is approved separately.
+- Build and run the tests before saying something works, and say what was not verified.
+- Respect the roadmap gates. Do not start work that belongs to a later phase because it looks easy.
+- When a decision here turns out wrong, change this file in the same change as the code.
