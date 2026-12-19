@@ -2,7 +2,7 @@
 
 Atelier is a native macOS app for people who work with coding agents. Each task (a project, a branch, its agent sessions) owns a set of widgets: agent conversation, terminal, web preview, diff. The goal is to run several agents in parallel without losing track of which one needs you.
 
-Status: the Xcode project exists and the app shows an empty main window. The next step is phase 0 (see the plan).
+Status: phase 0 is in progress. Spike 1 is done: the core package drives a Claude Code session, and the Session Lab window (Window menu) shows it. Spikes 2 (Spaces) and 3 (push-to-talk) come next.
 
 ## Product direction
 
@@ -38,7 +38,7 @@ Planned choices. Phase 0 exists to confirm the ones marked "to confirm".
 
 - Swift 6, Xcode project, macOS 26 or later.
 - SwiftUI for the content of windows. AppKit for the windows themselves: one `NSWindow` per widget, `NSPanel` for what floats (attention queue, voice panel).
-- Agent sessions: the app launches Claude Code itself and talks to it over its JSON event stream (to confirm). Hooks are a complement, not the main signal.
+- Agent sessions: the app launches Claude Code itself (`claude --print --input-format stream-json --output-format stream-json --verbose --permission-prompt-tool stdio`) and talks to it over that JSON stream. Permission requests arrive on the stream as `can_use_tool` control requests and are answered there. The `post_turn_summary` event tells a question to the user (`blocked`) from finished work (`review_ready`). Hooks are a complement, not the main signal.
 - Core: tasks, states, attention queue, event journal. Local storage in SQLite.
 - Terminal: SwiftTerm or libghostty (to confirm). Web preview: `WKWebView`.
 - Global shortcuts: Carbon `RegisterEventHotKey` (press and release, no Accessibility permission).
@@ -55,7 +55,8 @@ Add a third-party dependency only when writing it ourselves is clearly worse, an
 - Inside `Atelier/`, folders follow features (`App/`, `MainWindow/`), not file kinds.
 - Signing is ad hoc by default (`Atelier.xcconfig`). To sign with a development certificate, copy `Local.xcconfig.example` to `Local.xcconfig`.
 - The app target uses MainActor default isolation and Approachable Concurrency, like Xcode's app template. A `nonisolated async` function therefore runs on its caller's actor. Work that must leave the main actor is marked `@concurrent` or lives in an actor.
-- There is no test target yet. The core goes in a local Swift package with its own tests, created with the first core code.
+- The core lives in the local Swift package `Packages/AtelierCore`, linked by the app. It has no UI import. Its tests use Swift Testing: `swift test --package-path Packages/AtelierCore`.
+- CI (`.github/workflows/ci.yml`) runs the core tests and builds the app on every pull request and on `main`. It pins the Xcode version of the `xcode-27` runner image; when you move to a newer Xcode, update the workflow in the same change.
 
 ## Swift
 
