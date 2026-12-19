@@ -12,5 +12,11 @@ struct AtelierApp: App {
         .commands {
             SidebarCommands()
         }
+
+        Window("Session Lab", id: "session-lab") {
+            SessionLabWindow()
+                .frame(minWidth: 560, minHeight: 420)
+        }
+        .defaultSize(width: 760, height: 640)
     }
 }

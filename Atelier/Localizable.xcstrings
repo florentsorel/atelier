@@ -1,43 +1,538 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "Atelier": {
-      "comment": "The name of the app, shown as the title of the main window.",
-      "shouldTranslate": false
-    },
-    "No Task Selected": {
-      "comment": "Title of the empty state in the main area of the window. A task is a piece of work given to a coding agent.",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune tâche sélectionnée"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Agent" : {
+      "comment" : "Label of a message written by the agent, read by VoiceOver.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent"
           }
         }
       }
     },
-    "No Tasks": {
-      "comment": "Title of the empty state in the sidebar, where the tasks are listed.",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune tâche"
+    "Allow" : {
+      "comment" : "Button that lets the agent use the tool it asked for.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser"
           }
         }
       }
     },
-    "Tasks and their agent sessions will show up here.": {
-      "comment": "Description under the empty state in the main area of the window.",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les tâches et leurs sessions d’agent s’afficheront ici."
+    "Allowed" : {
+      "comment" : "Label of a permission the user allowed, read by VoiceOver.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisé"
+          }
+        }
+      }
+    },
+    "Allowed: %@" : {
+      "comment" : "Transcript line for an allowed permission. The argument is the exact command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisé : %@"
+          }
+        }
+      }
+    },
+    "Atelier" : {
+      "comment" : "The name of the app, shown as the title of the main window.",
+      "shouldTranslate" : false
+    },
+    "Choose Folder…" : {
+      "comment" : "Button that opens a panel to choose the folder Claude Code runs in.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un dossier…"
+          }
+        }
+      }
+    },
+    "Choose a Folder" : {
+      "comment" : "Title of the empty state before a folder is chosen for the session.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un dossier"
+          }
+        }
+      }
+    },
+    "Claude Code could not be launched: %@" : {
+      "comment" : "Shown when launching Claude Code fails. The argument is the system's reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lancer Claude Code : %@"
+          }
+        }
+      }
+    },
+    "Claude Code runs in the folder you choose, with your usual settings." : {
+      "comment" : "Description under the empty state before a folder is chosen.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code s’exécute dans le dossier choisi, avec tes réglages habituels."
+          }
+        }
+      }
+    },
+    "Claude Code was not found. Install it, then check that the claude command works in Terminal." : {
+      "comment" : "Shown when the claude command cannot be found on this Mac.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code est introuvable. Installe-le, puis vérifie que la commande claude fonctionne dans Terminal."
+          }
+        }
+      }
+    },
+    "Could Not Start" : {
+      "comment" : "Title shown when the session cannot be started.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrage impossible"
+          }
+        }
+      }
+    },
+    "Denied" : {
+      "comment" : "Label of a permission the user denied, read by VoiceOver.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refusé"
+          }
+        }
+      }
+    },
+    "Denied: %@" : {
+      "comment" : "Transcript line for a denied permission. The argument is the exact command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refusé : %@"
+          }
+        }
+      }
+    },
+    "Deny" : {
+      "comment" : "Button that refuses the tool the agent asked for.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuser"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Agent state: the task is finished.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminée"
+          }
+        }
+      }
+    },
+    "Ended" : {
+      "comment" : "Session state after the Claude Code process exits.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermée"
+          }
+        }
+      }
+    },
+    "Error" : {
+      "comment" : "Agent state: the session stopped without finishing.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En erreur"
+          }
+        }
+      }
+    },
+    "Interrupt" : {
+      "comment" : "Toolbar button that stops the agent's current turn.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompre"
+          }
+        }
+      }
+    },
+    "Message" : {
+      "comment" : "Placeholder of the field where the user writes to the agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message"
+          }
+        }
+      }
+    },
+    "No Task Selected" : {
+      "comment" : "Title of the empty state in the main area of the window. A task is a piece of work given to a coding agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune tâche sélectionnée"
+          }
+        }
+      }
+    },
+    "No Tasks" : {
+      "comment" : "Title of the empty state in the sidebar, where the tasks are listed.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune tâche"
+          }
+        }
+      }
+    },
+    "No output" : {
+      "comment" : "Shown for a tool call that printed nothing.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune sortie"
+          }
+        }
+      }
+    },
+    "Permission" : {
+      "comment" : "Agent state: the agent asks permission to use a tool.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permission"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "comment" : "Session state before the first message.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prête"
+          }
+        }
+      }
+    },
+    "Ready to Start" : {
+      "comment" : "Title of the empty state once a folder is chosen.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prête à démarrer"
+          }
+        }
+      }
+    },
+    "Running" : {
+      "comment" : "Agent state: the agent is working.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En cours"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "comment" : "Button that sends the message to the agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer"
+          }
+        }
+      }
+    },
+    "Send Claude Code a message to begin." : {
+      "comment" : "Description of the empty state once the session runs and no message was sent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyez un message à Claude Code pour commencer."
+          }
+        }
+      }
+    },
+    "Session Lab" : {
+      "comment" : "Title of the window used to check that the app can drive Claude Code.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banc d’essai"
+          }
+        }
+      }
+    },
+    "Session Started" : {
+      "comment" : "Title of the empty state once the session runs and no message was sent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session démarrée"
+          }
+        }
+      }
+    },
+    "Session started with %@." : {
+      "comment" : "Transcript notice when Claude Code reports its session. The argument is the model name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session démarrée avec %@."
+          }
+        }
+      }
+    },
+    "Start Session" : {
+      "comment" : "Toolbar button that launches Claude Code.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer la session"
+          }
+        }
+      }
+    },
+    "Start a session, then send it a message." : {
+      "comment" : "Description under the empty state once a folder is chosen.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarre une session, puis envoie-lui un message."
+          }
+        }
+      }
+    },
+    "Starting Claude Code…" : {
+      "comment" : "Shown while Claude Code launches.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrage de Claude Code…"
+          }
+        }
+      }
+    },
+    "Stop Session" : {
+      "comment" : "Toolbar button that ends the Claude Code process.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter la session"
+          }
+        }
+      }
+    },
+    "Stopped" : {
+      "comment" : "Session state after the user interrupts the agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompue"
+          }
+        }
+      }
+    },
+    "Tasks and their agent sessions will show up here." : {
+      "comment" : "Description under the empty state in the main area of the window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les tâches et leurs sessions d’agent s’afficheront ici."
+          }
+        }
+      }
+    },
+    "The message could not be sent: %@" : {
+      "comment" : "Shown when writing to the Claude Code session fails. The argument is the reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’envoyer le message : %@"
+          }
+        }
+      }
+    },
+    "The session ended." : {
+      "comment" : "Transcript notice when the Claude Code process exits normally.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La session est terminée."
+          }
+        }
+      }
+    },
+    "The session is not running." : {
+      "comment" : "Shown when a message is sent to a session that has exited.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La session n’est pas lancée."
+          }
+        }
+      }
+    },
+    "The session stopped with status %d." : {
+      "comment" : "Transcript notice when the Claude Code process exits with an error. The argument is the exit status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La session s’est arrêtée avec le code %d."
+          }
+        }
+      }
+    },
+    "The turn stopped: %@." : {
+      "comment" : "Transcript notice when a turn ends on an error. The argument is Claude Code's error code.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tour s’est arrêté : %@."
+          }
+        }
+      }
+    },
+    "To Review" : {
+      "comment" : "Agent state: the agent finished and its changes wait for review.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À relire"
+          }
+        }
+      }
+    },
+    "Tool call" : {
+      "comment" : "Label of a tool call made by the agent, read by VoiceOver.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appel d’outil"
+          }
+        }
+      }
+    },
+    "Tool result" : {
+      "comment" : "Label of the result of a tool call, read by VoiceOver.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultat d’outil"
+          }
+        }
+      }
+    },
+    "Upcoming" : {
+      "comment" : "Agent state: a task noted for later, not started.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À venir"
+          }
+        }
+      }
+    },
+    "Waiting for You" : {
+      "comment" : "Agent state: the agent asked the user a question.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "T’attend"
+          }
+        }
+      }
+    },
+    "You" : {
+      "comment" : "Label of a message written by the user, read by VoiceOver.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toi"
+          }
+        }
+      }
+    },
+    "You stopped the turn." : {
+      "comment" : "Transcript notice after the user interrupts the agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu as interrompu le tour."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
