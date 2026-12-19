@@ -85,7 +85,8 @@ Never write a comment that narrates the work or the conversation that led to the
 
 - It must feel like a Mac app: standard window chrome and traffic lights, system font, SF Symbols, standard controls before custom ones.
 - Follow the design system. Standard controls keep the system accent color: no `tint`, no fixed color on them, and no `AccentColor` in the asset catalog. The rest of the chrome is neutral. Every other color is reserved for agent states, and a state is always a shape, a word and a color, never color alone.
-- Support light and dark, Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
+- The app has a light theme and a dark theme, and both are first-class. It follows the system appearance. Every screen is designed, built and checked in both. Colors come from semantic system colors or from asset catalog colors with a light and a dark variant, never from a fixed value in code.
+- Support Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
 - Every action exists as a menu item. Shortcuts are listed in one place and can be changed in Settings.
 - Windows remember their frame and their Space per task. Quitting and relaunching restores the layout.
 - Ask for a permission only at the moment it is needed, with the reason. Version 1 needs microphone and speech recognition, nothing else.
@@ -101,6 +102,7 @@ Never write a comment that narrates the work or the conversation that led to the
 ## Working in this repo
 
 - Agent skills in `.agents/skills` give general Swift and macOS guidance. Where a skill and this file disagree, this file wins.
+- Every feature goes through a pull request on GitHub (`origin`): a branch from `main`, then a PR into `main`. Do not commit features directly on `main`.
 - Ask before committing and before pushing. Each one is approved separately.
 - Build and run the tests before saying something works, and say what was not verified.
 - Respect the roadmap gates. Do not start work that belongs to a later phase because it looks easy.
