@@ -2,7 +2,7 @@
 
 Atelier is a native macOS app for people who work with coding agents. Each task (a project, a branch, its agent sessions) owns a set of widgets: agent conversation, terminal, web preview, diff. The goal is to run several agents in parallel without losing track of which one needs you.
 
-Status: phase 0 is in progress. Spike 1 is done: the core package drives a Claude Code session, and the Session Lab window (Window menu) shows it. Spikes 2 (Spaces) and 3 (push-to-talk) come next.
+Status: phase 0 is in progress. Spike 1 is done: the core package drives a Claude Code session, and the Session Lab window (Window menu) shows it. Spike 2 is done: the Spaces Lab window (Window menu) detaches widgets and shows what public APIs can do with Spaces, written up in `docs/phase-0/spaces.md`. Spike 3 (push-to-talk) comes next.
 
 ## Product direction
 
@@ -38,6 +38,7 @@ Planned choices. Phase 0 exists to confirm the ones marked "to confirm".
 
 - Swift 6, Xcode project, macOS 26 or later.
 - SwiftUI for the content of windows. AppKit for the windows themselves: one `NSWindow` per widget, `NSPanel` for what floats (attention queue, voice panel).
+- Spaces: public AppKit only. Activating a window switches to its Space. The attention panel uses `.canJoinAllSpaces` and hides itself while another app is in full screen, because the collection behavior flags do not keep it out.
 - Agent sessions: the app launches Claude Code itself (`claude --print --input-format stream-json --output-format stream-json --verbose --permission-prompt-tool stdio`) and talks to it over that JSON stream. Permission requests arrive on the stream as `can_use_tool` control requests and are answered there. The `post_turn_summary` event tells a question to the user (`blocked`) from finished work (`review_ready`). Hooks are a complement, not the main signal.
 - Core: tasks, states, attention queue, event journal. Local storage in SQLite.
 - Terminal: SwiftTerm or libghostty (to confirm). Web preview: `WKWebView`.
@@ -89,7 +90,7 @@ Never write a comment that narrates the work or the conversation that led to the
 - The app has a light theme and a dark theme, and both are first-class. It follows the system appearance. Every screen is designed, built and checked in both. Colors come from semantic system colors or from asset catalog colors with a light and a dark variant, never from a fixed value in code.
 - Support Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
 - Every action exists as a menu item. Shortcuts are listed in one place and can be changed in Settings.
-- Windows remember their frame and their Space per task. Quitting and relaunching restores the layout.
+- Windows remember their frame per task. Quitting and relaunching reopens detached widgets with their frame, on the active Space: no public API restores a window's Space (`docs/phase-0/spaces.md`).
 - Ask for a permission only at the moment it is needed, with the reason. Version 1 needs microphone and speech recognition, nothing else.
 - Strings go through a String Catalog. English is the default language, French is provided.
 - No em dashes in UI copy, comments or docs.
