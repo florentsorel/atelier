@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct AtelierApp: App {
+    @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
+
     var body: some Scene {
         Window("Atelier", id: "main") {
             MainWindow()
@@ -18,5 +20,11 @@ struct AtelierApp: App {
                 .frame(minWidth: 560, minHeight: 420)
         }
         .defaultSize(width: 760, height: 640)
+
+        Window("Spaces Lab", id: SpacesLab.labWindowID) {
+            SpacesLabWindow()
+                .frame(minWidth: 520, minHeight: 480)
+        }
+        .defaultSize(width: 620, height: 720)
     }
 }

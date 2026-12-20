@@ -1,13 +1,46 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ is now %@." : {
+      "comment" : "Spaces Lab journal line. The second argument says where the window is.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ est maintenant %2$@."
+          }
+        }
+      }
+    },
+    "Activated %@, which was %@." : {
+      "comment" : "Spaces Lab journal line. The second argument says where the window was.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ activé, il était %2$@."
+          }
+        }
+      }
+    },
     "Agent" : {
-      "comment" : "Label of a message written by the agent, read by VoiceOver.",
+      "comment" : "Label of a message written by the agent, read by VoiceOver. Also the widget kind for the agent conversation.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agent"
+          }
+        }
+      }
+    },
+    "All Spaces" : {
+      "comment" : "Toggle that shows a widget window on every Space.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les bureaux"
           }
         }
       }
@@ -48,6 +81,105 @@
     "Atelier" : {
       "comment" : "The name of the app, shown as the title of the main window.",
       "shouldTranslate" : false
+    },
+    "Attach" : {
+      "comment" : "Button that puts a detached widget back in its task window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher"
+          }
+        }
+      }
+    },
+    "Attach %@" : {
+      "comment" : "Accessibility label of the Attach button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher %@"
+          }
+        }
+      }
+    },
+    "Attach to the Lab Window" : {
+      "comment" : "Help tag of the button that attaches a widget.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher à la fenêtre du banc d’essai"
+          }
+        }
+      }
+    },
+    "Attached %@ to the lab window." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ rattaché à la fenêtre du banc d’essai."
+          }
+        }
+      }
+    },
+    "Attention" : {
+      "comment" : "Title of the floating attention queue panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attention"
+          }
+        }
+      }
+    },
+    "Attention Panel" : {
+      "comment" : "Spaces Lab section about the floating panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panneau d’attention"
+          }
+        }
+      }
+    },
+    "Bring %@ to This Space" : {
+      "comment" : "Accessibility label of the Bring Here button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amener %@ sur ce bureau"
+          }
+        }
+      }
+    },
+    "Bring Here" : {
+      "comment" : "Button that moves a widget window to the current Space.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amener ici"
+          }
+        }
+      }
+    },
+    "Brought %@ to this Space." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ amené sur ce bureau."
+          }
+        }
+      }
     },
     "Choose Folder…" : {
       "comment" : "Button that opens a panel to choose the folder Claude Code runs in.",
@@ -104,6 +236,17 @@
         }
       }
     },
+    "Closed the %@ window: the widget is docked again." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenêtre %@ fermée : le widget est de nouveau ancré."
+          }
+        }
+      }
+    },
     "Could Not Start" : {
       "comment" : "Title shown when the session cannot be started.",
       "localizations" : {
@@ -148,6 +291,94 @@
         }
       }
     },
+    "Detach" : {
+      "comment" : "Button that moves a widget into its own window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détacher"
+          }
+        }
+      }
+    },
+    "Detach %@" : {
+      "comment" : "Accessibility label of the button that detaches a widget.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détacher %@"
+          }
+        }
+      }
+    },
+    "Detach a widget in the Spaces Lab to see it here." : {
+      "comment" : "Empty attention panel description.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détachez un widget dans le banc d’essai des bureaux pour le voir ici."
+          }
+        }
+      }
+    },
+    "Detach a widget, then move its window to another Space with Mission Control." : {
+      "comment" : "Spaces Lab: how to start.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détachez un widget, puis déplacez sa fenêtre sur un autre bureau avec Mission Control."
+          }
+        }
+      }
+    },
+    "Detached" : {
+      "comment" : "Spaces Lab section: widgets in their own windows.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détachés"
+          }
+        }
+      }
+    },
+    "Detached %@ into its own window." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ détaché dans sa propre fenêtre."
+          }
+        }
+      }
+    },
+    "Diff" : {
+      "comment" : "Widget kind: the changes of the task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diff"
+          }
+        }
+      }
+    },
+    "Docked" : {
+      "comment" : "Spaces Lab section: widgets inside the lab window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancrés"
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Agent state: the task is finished.",
       "localizations" : {
@@ -181,6 +412,72 @@
         }
       }
     },
+    "Every widget is in its own window." : {
+      "comment" : "Spaces Lab: no docked widget left.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque widget est dans sa propre fenêtre."
+          }
+        }
+      }
+    },
+    "Go" : {
+      "comment" : "Button in the attention panel that activates a widget window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller"
+          }
+        }
+      }
+    },
+    "Go to %@" : {
+      "comment" : "Accessibility label of the button that activates a widget window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller à %@"
+          }
+        }
+      }
+    },
+    "Hid the attention panel: another app is in full screen." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panneau d’attention masqué : une autre app est en plein écran."
+          }
+        }
+      }
+    },
+    "Hidden" : {
+      "comment" : "Where a widget window is: not on screen.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masqué"
+          }
+        }
+      }
+    },
+    "Hide Over Full-Screen Apps" : {
+      "comment" : "Spaces Lab toggle: the panel hides while another app is in full screen.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer au-dessus des apps en plein écran"
+          }
+        }
+      }
+    },
     "Interrupt" : {
       "comment" : "Toolbar button that stops the agent's current turn.",
       "localizations" : {
@@ -192,6 +489,28 @@
         }
       }
     },
+    "Journal" : {
+      "comment" : "Spaces Lab section listing what the app saw.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal"
+          }
+        }
+      }
+    },
+    "Keep Windows When Quitting" : {
+      "comment" : "Spaces Lab toggle for window restoration.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserver les fenêtres en quittant"
+          }
+        }
+      }
+    },
     "Message" : {
       "comment" : "Placeholder of the field where the user writes to the agent.",
       "localizations" : {
@@ -199,6 +518,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Message"
+          }
+        }
+      }
+    },
+    "Minimized" : {
+      "comment" : "Where a widget window is: minimized in the Dock.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réduit"
           }
         }
       }
@@ -236,6 +566,61 @@
         }
       }
     },
+    "Nothing Waiting" : {
+      "comment" : "Empty attention panel title.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien en attente"
+          }
+        }
+      }
+    },
+    "Nothing yet." : {
+      "comment" : "Spaces Lab: empty journal.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien pour l’instant."
+          }
+        }
+      }
+    },
+    "On All Spaces" : {
+      "comment" : "Where a widget window is: on every Space.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur tous les bureaux"
+          }
+        }
+      }
+    },
+    "On Another Space" : {
+      "comment" : "Where a widget window is: on a Space the user does not look at.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur un autre bureau"
+          }
+        }
+      }
+    },
+    "On This Space" : {
+      "comment" : "Where a widget window is: on the Space the user looks at.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur ce bureau"
+          }
+        }
+      }
+    },
     "Permission" : {
       "comment" : "Agent state: the agent asks permission to use a tool.",
       "localizations" : {
@@ -243,6 +628,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permission"
+          }
+        }
+      }
+    },
+    "Placeholder widget" : {
+      "comment" : "Description of a widget that has no content yet.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget provisoire"
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "comment" : "Widget kind: a web preview.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu"
+          }
+        }
+      }
+    },
+    "Put %@ on all Spaces." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ placé sur tous les bureaux."
           }
         }
       }
@@ -265,6 +683,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prête à démarrer"
+          }
+        }
+      }
+    },
+    "Relaunch" : {
+      "comment" : "Spaces Lab section about quitting and relaunching.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relance"
+          }
+        }
+      }
+    },
+    "Reopened the %@ window on this Space: macOS did not restore it." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fenêtre %@ rouverte sur ce bureau : macOS ne l’a pas restaurée."
           }
         }
       }
@@ -335,6 +775,72 @@
         }
       }
     },
+    "Show" : {
+      "comment" : "Button that activates a widget window, switching Space if needed.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher"
+          }
+        }
+      }
+    },
+    "Show %@" : {
+      "comment" : "Accessibility label of the Show button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher %@"
+          }
+        }
+      }
+    },
+    "Show %@ on All Spaces" : {
+      "comment" : "Accessibility label of the All Spaces toggle.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher %@ sur tous les bureaux"
+          }
+        }
+      }
+    },
+    "Show Attention Panel" : {
+      "comment" : "Spaces Lab toggle for the floating panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le panneau d’attention"
+          }
+        }
+      }
+    },
+    "Showed the attention panel again." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panneau d’attention de nouveau affiché."
+          }
+        }
+      }
+    },
+    "Spaces Lab" : {
+      "comment" : "Title of the Spaces Lab window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banc d’essai des bureaux"
+          }
+        }
+      }
+    },
     "Start Session" : {
       "comment" : "Toolbar button that launches Claude Code.",
       "localizations" : {
@@ -401,6 +907,39 @@
         }
       }
     },
+    "Terminal" : {
+      "comment" : "Widget kind: a terminal.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminal"
+          }
+        }
+      }
+    },
+    "The active Space changed. No widget is on it." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le bureau actif a changé. Aucun widget n’y est."
+          }
+        }
+      }
+    },
+    "The active Space changed. On it: %@." : {
+      "comment" : "Spaces Lab journal line. The argument lists widget names.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le bureau actif a changé. Dessus : %@."
+          }
+        }
+      }
+    },
     "The message could not be sent: %@" : {
       "comment" : "Shown when writing to the Claude Code session fails. The argument is the reason.",
       "localizations" : {
@@ -408,6 +947,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’envoyer le message : %@"
+          }
+        }
+      }
+    },
+    "The panel shows over full-screen apps even without the window settings for it. This hides it while a window covers a whole display." : {
+      "comment" : "Explanation under the full-screen toggle.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le panneau s’affiche au-dessus des apps en plein écran, même sans les réglages de fenêtre prévus pour cela. Cette option le masque tant qu’une fenêtre couvre tout un écran."
           }
         }
       }
@@ -463,6 +1013,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À relire"
+          }
+        }
+      }
+    },
+    "Took %@ off all Spaces." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ retiré de tous les bureaux."
           }
         }
       }
@@ -529,6 +1090,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu as interrompu le tour."
+          }
+        }
+      }
+    },
+    "lab · %@" : {
+      "comment" : "Title of a detached widget window: the task name, then the widget kind.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "banc d’essai · %@"
+          }
+        }
+      }
+    },
+    "macOS restored the %@ window." : {
+      "comment" : "Spaces Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS a restauré la fenêtre %@."
+          }
+        }
+      }
+    },
+    "macOS restores kept windows with their frame, on the active Space. Off follows the system setting “Close windows when quitting an application”, and the app reopens detached widgets itself. Quit and Keep Windows (⌥⌘Q) keeps them once." : {
+      "comment" : "Explanation under the window restoration toggle.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS restaure les fenêtres conservées avec leur position et leur taille, sur le bureau actif. Désactivé, le réglage système « Fermer les fenêtres à la fermeture d’une app » s’applique et l’app rouvre elle-même les widgets détachés. Quitter et conserver les fenêtres (⌥⌘Q) les conserve une fois."
           }
         }
       }
