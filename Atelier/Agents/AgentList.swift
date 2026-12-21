@@ -33,11 +33,11 @@ struct AgentList: View {
             }
         }
         Section {
-            Picker(selection: $settings.defaultAgent) {
+            Picker(selection: defaultAgent) {
                 ForEach(AgentKind.allCases, id: \.self) { kind in
                     Text(verbatim: kind.name)
                         .tag(kind)
-                        .selectionDisabled(kind.canBeDriven == false)
+                        .disabled(kind.canBeDriven == false)
                 }
             } label: {
                 Text("Default Agent", comment: "Picker of the agent new tasks use.")
@@ -49,6 +49,17 @@ struct AgentList: View {
         }
         .task {
             await directory.detectOnce()
+        }
+    }
+
+    /// Only an agent this version can drive becomes the default, whatever the picker lets through.
+    private var defaultAgent: Binding<AgentKind> {
+        Binding {
+            settings.defaultAgent
+        } set: { kind in
+            if kind.canBeDriven {
+                settings.defaultAgent = kind
+            }
         }
     }
 }

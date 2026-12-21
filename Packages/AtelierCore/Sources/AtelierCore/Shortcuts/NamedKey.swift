@@ -33,6 +33,15 @@ public enum NamedKey: UInt16, CaseIterable, Sendable {
 
     public var keyCode: UInt16 { rawValue }
 
+    /// The keys that move the insertion point or delete text. With one modifier they select,
+    /// jump or delete in every text field of every app.
+    public var isTextEditing: Bool {
+        switch self {
+        case .leftArrow, .rightArrow, .upArrow, .downArrow, .home, .end, .pageUp, .pageDown, .delete, .forwardDelete: true
+        default: false
+        }
+    }
+
     public var isFunctionKey: Bool {
         functionNumber != nil
     }

@@ -24,6 +24,18 @@ public struct ShortcutKey: Hashable, Codable, Sendable {
         ShortcutKey(keyCode: keyCode, character: character)
     }
 
+    private enum CodingKeys: String, CodingKey {
+        case keyCode, character
+    }
+
+    /// Goes through `init(keyCode:character:)`, so that a saved character is lowercased like a
+    /// recorded one.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let character = try container.decodeIfPresent(String.self, forKey: .character)
+        self.init(keyCode: try container.decode(UInt16.self, forKey: .keyCode), character: character?.isEmpty == true ? nil : character)
+    }
+
     /// The named key at this key code, for the keys that have a name rather than a character.
     public var named: NamedKey? {
         NamedKey(keyCode: keyCode)

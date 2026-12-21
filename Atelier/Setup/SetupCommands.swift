@@ -9,6 +9,7 @@ struct SetupCommands: Commands {
             Button(String(localized: "Set Up Atelier…", comment: "App menu item that opens the first-launch setup again.")) {
                 navigator.showSetup()
             }
+            .disabled(navigator.isPresentingSomething)
         }
     }
 }

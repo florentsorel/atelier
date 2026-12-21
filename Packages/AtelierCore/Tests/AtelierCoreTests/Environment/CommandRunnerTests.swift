@@ -22,4 +22,12 @@ struct CommandRunnerTests {
         let output = await CommandRunner().run(URL(filePath: "/nonexistent/command"), [], environment: nil)
         #expect(output == nil)
     }
+
+    @Test func aProcessLeftRunningByTheCommandDoesNotHoldItsOutput() async {
+        let clock = ContinuousClock()
+        let start = clock.now
+        let output = await CommandRunner().run(URL(filePath: "/bin/sh"), ["-c", "echo done; sleep 5 &"], environment: nil, timeout: .seconds(3))
+        #expect(output?.standardOutput == "done\n")
+        #expect(clock.now - start < .seconds(2))
+    }
 }

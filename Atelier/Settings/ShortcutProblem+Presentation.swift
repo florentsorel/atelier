@@ -7,7 +7,13 @@ extension ShortcutProblem {
         let symbols = keys.symbols
         switch self {
         case .needsModifier:
-            return String(localized: "Add ⌃, ⌥ or ⌘ to the key: a key alone would act while you type.", comment: "Shortcut recording refused: a key without modifiers.")
+            return String(localized: "Add ⌃ or ⌘ to the key: a key alone would act while you type.", comment: "Shortcut recording refused: a key without modifiers.")
+        case .textEditing:
+            return String(localized: "\(symbols) moves, selects or deletes text in every app. Choose other keys.", comment: "Shortcut recording refused: one modifier with an arrow, Delete, Return, Home, End or Page Up/Down. The argument is the keys.")
+        case .tooFewModifiers:
+            return String(localized: "Shortcuts that work anywhere take their keys from every app. Hold two of ⌃, ⌥ and ⌘, or ⇧ with ⌃ or ⌘.", comment: "Shortcut recording refused: a global shortcut with too few modifiers.")
+        case .allowNeedsChord:
+            return String(localized: "Allowing runs what the agent asked for. Hold ⌘ with ⌃, ⌥ or ⇧, on a key other than Return, Space or Tab.", comment: "Shortcut recording refused for Allow Permission.")
         case .typesCharacter:
             return String(localized: "\(symbols) types a character in every app, such as { with ⌥5 on a French keyboard. Add ⌃ or ⌘.", comment: "Shortcut recording refused: Option or Shift with a key types a character. The argument is the keys.")
         case .reserved(let reserved):
@@ -28,7 +34,7 @@ extension ShortcutProblem {
             String(localized: "Same keys as “\(slot.title)”: only one of them works. Change one.", comment: "Shown under a shortcut whose keys another Atelier shortcut also has. The argument is the other shortcut's name.")
         case .reserved(let reserved):
             String(localized: "These keys are used to \(reserved.purpose). Choose other keys.", comment: "Shown under a saved shortcut whose keys macOS or a standard menu uses. The argument says what they do, such as “quit”.")
-        case .needsModifier, .typesCharacter, .notADigit:
+        case .needsModifier, .typesCharacter, .textEditing, .tooFewModifiers, .allowNeedsChord, .notADigit:
             String(localized: "These keys cannot be a shortcut. Choose other keys.", comment: "Shown under a saved shortcut whose keys are not allowed.")
         }
     }

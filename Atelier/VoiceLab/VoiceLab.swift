@@ -131,6 +131,7 @@ final class VoiceLab {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         isShortcutEnabled = defaults.bool(forKey: Self.shortcutEnabledKey)
+        Self.moveSavedShortcut(from: defaults)
         prefersBuiltInMicrophone = defaults.object(forKey: Self.builtInMicrophoneKey) as? Bool ?? true
         language = defaults.string(forKey: Self.languageKey).flatMap(VoiceCommandLanguage.init(rawValue:)) ?? .french
         engine = defaults.string(forKey: Self.engineKey).flatMap(RecognitionEngine.init(rawValue:)) ?? .apple
@@ -154,6 +155,28 @@ final class VoiceLab {
     }
 
     // MARK: Shortcut
+
+    /// Before Settings had a Shortcuts tab, the lab saved its key under `VoiceLab.shortcut`, as
+    /// one of four choices with Space. It moves into Settings once. This can go when the Voice
+    /// Lab does, at the end of phase 0's spikes.
+    private static func moveSavedShortcut(from defaults: UserDefaults) {
+        let oldKey = "VoiceLab.shortcut"
+        guard let saved = defaults.string(forKey: oldKey) else { return }
+        defaults.removeObject(forKey: oldKey)
+        let modifiers: KeyModifiers? = switch saved {
+        case "optionSpace": .option
+        case "shiftOptionSpace": [.shift, .option]
+        case "controlOptionSpace": [.control, .option]
+        case "commandOptionSpace": [.option, .command]
+        default: nil
+        }
+        guard let modifiers else { return }
+        let keys = KeyCombination(.space, modifiers)
+        let settings = AppSettings.shared
+        if ShortcutRules.problem(with: keys, for: .action(.voiceLabHoldToTalk), in: settings.shortcuts) == nil {
+            settings.shortcuts.set(keys, for: .voiceLabHoldToTalk)
+        }
+    }
 
     /// Registers the saved shortcut at launch, before any window opens, and registers it again
     /// when its keys change in Settings. While the user records a shortcut, the lab lets it go.

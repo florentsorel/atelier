@@ -84,4 +84,22 @@ struct ShortcutBindingsTests {
         #expect(loaded.keys(for: .launchTask) == commandK)
         #expect(loaded.isDefault(.action(.nextWaitingTask)))
     }
+
+    @Test func aCorruptEntryIsDroppedAlone() throws {
+        let saved = """
+        {"actions": {"launchTask": {"key": {"keyCode": 40, "character": "k"}, "modifiers": 8}, "overview": {"key": "broken"}}, "taskNumbers": "broken"}
+        """
+        let loaded = try JSONDecoder().decode(ShortcutBindings.self, from: Data(saved.utf8))
+        #expect(loaded.keys(for: .launchTask) == commandK)
+        #expect(loaded.isDefault(.action(.overview)))
+        #expect(loaded.isDefault(.taskNumbers))
+    }
+
+    @Test func aSavedKeyIsReadLikeARecordedOne() throws {
+        let saved = """
+        {"actions": {"launchTask": {"key": {"keyCode": 40, "character": "K"}, "modifiers": 248}}}
+        """
+        let loaded = try JSONDecoder().decode(ShortcutBindings.self, from: Data(saved.utf8))
+        #expect(loaded.keys(for: .launchTask) == commandK)
+    }
 }

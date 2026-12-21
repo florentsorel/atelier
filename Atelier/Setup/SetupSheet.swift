@@ -2,13 +2,21 @@ import AtelierCore
 import SwiftUI
 
 /// The setup of the first launch, in two steps: the project folders, then the agents. It can
-/// be skipped, and opened again from Settings or the app menu.
+/// be skipped, and opened again from Settings or the app menu. At first launch, Escape only
+/// closes it: it shows again at the next launch until the user skips it or finishes it.
 struct SetupSheet: View {
     @Bindable var settings: AppSettings
     let agents: AgentDirectory
 
     @Environment(\.dismiss) private var dismiss
     @State private var step = SetupStep.projects
+    @State private var isReopened: Bool
+
+    init(settings: AppSettings, agents: AgentDirectory) {
+        self.settings = settings
+        self.agents = agents
+        _isReopened = State(initialValue: settings.isSetupDone)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,6 +32,9 @@ struct SetupSheet: View {
             footer
         }
         .frame(width: 600, height: 520)
+        .onExitCommand {
+            dismiss()
+        }
     }
 
     private var header: some View {
@@ -46,11 +57,17 @@ struct SetupSheet: View {
 
     private var footer: some View {
         HStack {
-            Button(String(localized: "Skip Setup", comment: "Closes the setup; it stays in Settings.")) {
-                finish()
+            if isReopened {
+                Button(String(localized: "Close", comment: "Closes the setup opened again from Settings.")) {
+                    dismiss()
+                }
+                .keyboardShortcut(.cancelAction)
+            } else {
+                Button(String(localized: "Skip Setup", comment: "Closes the setup; it stays in Settings.")) {
+                    finish()
+                }
+                .help(String(localized: "You can come back to it from Settings › General.", comment: "Tooltip of the Skip Setup button."))
             }
-            .keyboardShortcut(.cancelAction)
-            .help(String(localized: "You can come back to it from Settings › General.", comment: "Tooltip of the Skip Setup button."))
             Spacer()
             if let previous = step.previous {
                 Button(String(localized: "Back", comment: "Goes to the previous setup step.")) {

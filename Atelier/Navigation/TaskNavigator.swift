@@ -118,7 +118,8 @@ final class TaskNavigator {
         return isInMainWindow ? library.selection : nil
     }
 
-    private var isPresentingSomething: Bool {
+    /// The main window shows a sheet, a confirmation or an alert, which the user finishes first.
+    var isPresentingSomething: Bool {
         mainWindow.isCreatingTask
             || mainWindow.isShowingSetup
             || mainWindow.taskToArchive != nil

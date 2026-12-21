@@ -115,4 +115,69 @@ struct ShortcutRulesTests {
         #expect(problems[.action(.detachAgent)] == .usedBy(.action(.launchTask)))
         #expect(problems.count == 2)
     }
+
+    @Test func aGlobalShortcutNeedsKeysAppsLeaveFree() {
+        // ⌃C interrupts every terminal; registered exclusively it would never reach one.
+        #expect(ShortcutRules.problem(with: keys("c", 8, .control), for: .action(.overview), in: standard) == .tooFewModifiers)
+        #expect(ShortcutRules.problem(with: keys("o", 31, .command), for: .action(.newUpcomingTask), in: standard) == .tooFewModifiers)
+        #expect(ShortcutRules.problem(with: keys("k", 40, [.control, .option]), for: .action(.overview), in: standard) == nil)
+        #expect(ShortcutRules.problem(with: keys("k", 40, [.shift, .command]), for: .action(.overview), in: standard) == nil)
+        #expect(ShortcutRules.problem(with: KeyCombination(.f6, []), for: .action(.overview), in: standard) == .tooFewModifiers)
+        #expect(ShortcutRules.problem(with: KeyCombination(.f6, .control), for: .action(.overview), in: standard) == nil)
+    }
+
+    @Test func theTaskKeysCannotBeCommandAlone() {
+        #expect(ShortcutRules.problem(with: keys("1", 18, .command), for: .taskNumbers, in: standard) == .tooFewModifiers)
+    }
+
+    @Test(arguments: [
+        KeyCombination(.leftArrow, .shift),
+        KeyCombination(.delete, .option),
+        KeyCombination(.returnKey, .shift),
+        KeyCombination(.home, .command),
+        KeyCombination(.pageDown, .option),
+    ])
+    func oneModifierWithATextEditingKeyIsRefusedEverywhere(keys: KeyCombination) {
+        #expect(ShortcutRules.problem(with: keys, for: .action(.overview), in: standard) == .textEditing)
+        #expect(ShortcutRules.problem(with: keys, for: .action(.detachAgent), in: standard) == .textEditing)
+    }
+
+    @Test func commandReturnIsNotTextEditing() {
+        var bindings = standard
+        bindings.set(nil, for: .sendMessage)
+        #expect(ShortcutRules.problem(with: KeyCombination(.returnKey, .command), for: .action(.detachAgent), in: bindings) == nil)
+    }
+
+    @Test(arguments: [
+        KeyCombination(.f5, []),
+        KeyCombination(.returnKey, .command),
+        KeyCombination(.returnKey, [.option, .command]),
+        KeyCombination(.tab, [.option, .command]),
+        KeyCombination(.character("y", keyCode: 16), [.control, .option]),
+    ])
+    func allowingTakesADeliberateChord(keys: KeyCombination) {
+        var bindings = standard
+        bindings.set(nil, for: .sendMessage)
+        #expect(ShortcutRules.problem(with: keys, for: .action(.allowPermission), in: bindings) == .allowNeedsChord)
+    }
+
+    @Test func allowingTakesCommandWithAnotherModifier() {
+        #expect(ShortcutRules.problem(with: keys("y", 16, [.shift, .command]), for: .action(.allowPermission), in: standard) == nil)
+    }
+
+    @Test func restoringADefaultAnotherShortcutTookIsRefused() {
+        var bindings = standard
+        bindings.set(keys("m", 46, [.control, .option]), for: .newUpcomingTask)
+        bindings.set(keys("n", 45, [.control, .option]), for: .overview)
+        #expect(ShortcutRules.problemRestoringDefault(of: .action(.newUpcomingTask), in: bindings) == .usedBy(.action(.overview)))
+        #expect(ShortcutRules.problemRestoringDefault(of: .action(.launchTask), in: bindings) == nil)
+        #expect(ShortcutRules.problemRestoringDefault(of: .action(.detachAgent), in: bindings) == nil)
+    }
+
+    @Test func restoringTheTaskKeysChecksTheirNineKeys() {
+        var bindings = standard
+        bindings.setTaskNumberModifiers([.control, .command])
+        bindings.set(keys("5", 23, [.control, .option]), for: .overview)
+        #expect(ShortcutRules.problemRestoringDefault(of: .taskNumbers, in: bindings) == .usedBy(.action(.overview)))
+    }
 }

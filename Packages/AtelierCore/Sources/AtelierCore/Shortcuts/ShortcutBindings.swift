@@ -75,17 +75,33 @@ public struct ShortcutBindings: Hashable, Sendable, Codable {
         case actions, taskNumbers
     }
 
-    /// An action the app no longer has is dropped, instead of losing every other change.
+    private struct ActionName: CodingKey {
+        var stringValue: String
+        var intValue: Int? { nil }
+
+        init(stringValue: String) {
+            self.stringValue = stringValue
+        }
+
+        init?(intValue: Int) {
+            nil
+        }
+    }
+
+    /// Each saved change is read on its own: an action the app no longer has, or an entry that
+    /// cannot be read, is dropped instead of losing every other change.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let saved = try container.decodeIfPresent([String: ShortcutChoice<KeyCombination>].self, forKey: .actions) ?? [:]
-        for (name, choice) in saved {
-            if let action = ShortcutAction(rawValue: name) {
+        if let saved = try? container.nestedContainer(keyedBy: ActionName.self, forKey: .actions) {
+            for name in saved.allKeys {
+                guard let action = ShortcutAction(rawValue: name.stringValue),
+                      let choice = try? saved.decode(ShortcutChoice<KeyCombination>.self, forKey: name)
+                else { continue }
                 actions[action] = choice
             }
         }
         if container.contains(.taskNumbers) {
-            taskNumbers = try container.decode(ShortcutChoice<KeyModifiers>.self, forKey: .taskNumbers)
+            taskNumbers = try? container.decode(ShortcutChoice<KeyModifiers>.self, forKey: .taskNumbers)
         }
     }
 

@@ -6,6 +6,8 @@ import SwiftUI
 struct ProjectFoldersSection: View {
     @Bindable var settings: AppSettings
 
+    @State private var states: [URL: ProjectFolderState] = [:]
+
     var body: some View {
         Section {
             if settings.projectFolders.folders.isEmpty {
@@ -27,6 +29,9 @@ struct ProjectFoldersSection: View {
                 }
             }
         }
+        .task(id: settings.projectFolders) {
+            states = Dictionary(uniqueKeysWithValues: settings.projectFolders.folders.map { ($0, ProjectFolderState(of: $0)) })
+        }
     }
 
     private func row(_ folder: URL) -> some View {
@@ -40,9 +45,9 @@ struct ProjectFoldersSection: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                if ProjectFolders.isGitRepository(folder) == false {
+                if let warning = warning(for: states[folder]) {
                     Label {
-                        Text("Not a Git repository: a task needs one to make its worktree.", comment: "Warning under a project folder that is not a Git repository.")
+                        Text(warning)
                     } icon: {
                         Image(systemName: "exclamationmark.triangle")
                     }
@@ -65,6 +70,17 @@ struct ProjectFoldersSection: View {
             .help(String(localized: "Remove from the List", comment: "Tooltip of the button that removes a project folder. The folder itself stays on disk."))
         }
         .accessibilityElement(children: .contain)
+    }
+
+    private func warning(for state: ProjectFolderState?) -> String? {
+        switch state {
+        case .notARepository:
+            String(localized: "Not a Git repository: a task needs one to make its worktree.", comment: "Warning under a project folder that is not a Git repository.")
+        case .missing:
+            String(localized: "This folder is no longer there. It may have been moved or deleted.", comment: "Warning under a project folder that no longer exists.")
+        case .repository, nil:
+            nil
+        }
     }
 
     private func addFolders() {

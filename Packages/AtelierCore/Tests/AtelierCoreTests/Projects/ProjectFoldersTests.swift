@@ -31,8 +31,17 @@ struct ProjectFoldersTests {
     }
 
     @Test func aGitRepositoryHasAGitEntry() {
-        let repository = URL(filePath: "/Code/api")
-        #expect(ProjectFolders.isGitRepository(repository) { $0.path(percentEncoded: false) == "/Code/api/.git" })
-        #expect(ProjectFolders.isGitRepository(repository) { _ in false } == false)
+        let folder = URL(filePath: "/Code/api")
+        let existing: Set<String> = ["/Code/api", "/Code/api/.git"]
+        #expect(ProjectFolderState(of: folder) { existing.contains($0.path(percentEncoded: false)) } == .repository)
+    }
+
+    @Test func aFolderWithoutGitIsNotARepository() {
+        let folder = URL(filePath: "/Code/notes")
+        #expect(ProjectFolderState(of: folder) { $0.path(percentEncoded: false) == "/Code/notes" } == .notARepository)
+    }
+
+    @Test func aFolderThatIsGoneIsMissing() {
+        #expect(ProjectFolderState(of: URL(filePath: "/Code/old")) { _ in false } == .missing)
     }
 }

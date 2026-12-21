@@ -13,6 +13,7 @@ struct GeneralSettingsTab: View {
                     Button(String(localized: "Show Setup…", comment: "Button that opens the first-launch setup again.")) {
                         navigator.showSetup()
                     }
+                    .disabled(navigator.isPresentingSomething)
                 } label: {
                     Text("Setup", comment: "Settings row that opens the first-launch setup again.")
                     Text("The two steps of the first launch: projects, then agents.", comment: "Explanation of the Setup row in Settings.")

@@ -36,11 +36,6 @@ public struct ProjectFolders: Hashable, Sendable {
         self.init(paths.map { URL(filePath: $0, directoryHint: .isDirectory) })
     }
 
-    /// A Git repository has a `.git` folder, or a `.git` file in a worktree.
-    public static func isGitRepository(_ folder: URL, fileExists: (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path(percentEncoded: false)) }) -> Bool {
-        fileExists(folder.appending(path: ".git"))
-    }
-
     private static func standardized(_ folder: URL) -> URL {
         URL(filePath: folder.standardizedFileURL.path(percentEncoded: false), directoryHint: .isDirectory)
     }

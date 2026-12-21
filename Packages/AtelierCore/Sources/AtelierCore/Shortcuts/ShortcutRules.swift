@@ -10,7 +10,7 @@ public enum ShortcutRules {
             ? (1...9).compactMap { ShortcutKey.digit($0).map { KeyCombination($0, keys.modifiers) } }
             : [keys]
         for candidate in candidates {
-            if let problem = intrinsicProblem(with: candidate, scope: slot.scope) {
+            if let problem = intrinsicProblem(with: candidate, for: slot) {
                 return problem
             }
         }
@@ -22,13 +22,23 @@ public enum ShortcutRules {
         return nil
     }
 
+    /// What is wrong with giving `slot` its default keys again, given the other shortcuts, such
+    /// as another shortcut that took them meanwhile. `nil` when it has no default.
+    public static func problemRestoringDefault(of slot: ShortcutSlot, in bindings: ShortcutBindings) -> ShortcutProblem? {
+        let defaultKeys: KeyCombination? = switch slot {
+        case .action(let action): action.defaultKeys
+        case .taskNumbers: ShortcutKey.digit(1).map { KeyCombination($0, ShortcutSlot.defaultTaskModifiers) }
+        }
+        return defaultKeys.flatMap { problem(with: $0, for: slot, in: bindings) }
+    }
+
     /// The problems of the shortcuts as they are, such as a saved shortcut that a new default
     /// or a new reserved key now collides with. Both shortcuts of a collision are listed.
     public static func problems(in bindings: ShortcutBindings) -> [ShortcutSlot: ShortcutProblem] {
         var problems: [ShortcutSlot: ShortcutProblem] = [:]
         let assigned = bindings.assigned
         for (index, entry) in assigned.enumerated() where problems[entry.slot] == nil {
-            if let problem = intrinsicProblem(with: entry.keys, scope: entry.slot.scope) {
+            if let problem = intrinsicProblem(with: entry.keys, for: entry.slot) {
                 problems[entry.slot] = problem
                 continue
             }
@@ -43,11 +53,25 @@ public enum ShortcutRules {
         return problems
     }
 
-    /// What is wrong with the keys whatever the other shortcuts are.
-    static func intrinsicProblem(with keys: KeyCombination, scope: ShortcutScope) -> ShortcutProblem? {
+    /// What is wrong with the keys for `slot` whatever the other shortcuts are.
+    static func intrinsicProblem(with keys: KeyCombination, for slot: ShortcutSlot) -> ShortcutProblem? {
         let modifiers = keys.modifiers
-        if modifiers.isEmpty, keys.key.named?.isFunctionKey != true {
-            return .needsModifier
+        let named = keys.key.named
+        if modifiers.isEmpty {
+            if slot == .action(.allowPermission) { return .allowNeedsChord }
+            if slot.scope == .global { return .tooFewModifiers }
+            if named?.isFunctionKey != true { return .needsModifier }
+        }
+        if let reserved = ReservedShortcut.reserving(keys, scope: slot.scope) {
+            return .reserved(reserved)
+        }
+        if modifiers.count == 1, named?.isTextEditing == true {
+            return .textEditing
+        }
+        // ⇧↩, ⌥↩ and ⌃↩ insert a line break in many text views. ⌘↩ inserts nothing: apps use it
+        // to send or to confirm, as Send Message does.
+        if modifiers.count == 1, named == .returnKey, modifiers != .command {
+            return .textEditing
         }
         if keys.key.typesCharacter, modifiers.isDisjoint(with: [.control, .command]) {
             // ⌥Space types a non-breaking space, which few people type on purpose: it stays
@@ -58,9 +82,35 @@ public enum ShortcutRules {
                 return .typesCharacter
             }
         }
-        if let reserved = ReservedShortcut.reserving(keys, scope: scope) {
-            return .reserved(reserved)
+        if slot == .action(.allowPermission), allowsPermission(keys) == false {
+            return .allowNeedsChord
+        }
+        if slot.scope == .global, isStrongEnoughEverywhere(keys) == false {
+            return .tooFewModifiers
         }
         return nil
+    }
+
+    /// Allowing runs what the agent asked for, so it takes ⌘ with another modifier, and never
+    /// Return, Space or Tab, which a user typing elsewhere presses all the time.
+    private static func allowsPermission(_ keys: KeyCombination) -> Bool {
+        let named = keys.key.named
+        let isTypingKey = named == .returnKey || named == .space || named == .tab
+        return keys.modifiers.contains(.command) && keys.modifiers.count >= 2 && isTypingKey == false
+    }
+
+    /// A global shortcut is registered exclusively: its keys no longer reach any other app. So
+    /// it holds two of ⌃⌥⌘, or ⇧ with ⌃ or ⌘, which apps leave free. Tab, Space and the function
+    /// keys need only one modifier, as in the defaults ⌃⇥ and ⌥Space.
+    private static func isStrongEnoughEverywhere(_ keys: KeyCombination) -> Bool {
+        let modifiers = keys.modifiers
+        if modifiers.intersection([.control, .option, .command]).count >= 2 {
+            return true
+        }
+        if modifiers.contains(.shift), modifiers.isDisjoint(with: [.control, .command]) == false {
+            return true
+        }
+        let named = keys.key.named
+        return modifiers.isEmpty == false && (named == .tab || named == .space || named?.isFunctionKey == true)
     }
 }

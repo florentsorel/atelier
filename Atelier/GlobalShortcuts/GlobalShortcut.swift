@@ -43,7 +43,9 @@ struct GlobalShortcut: Identifiable {
     /// A virtual key code: the key's place on the keyboard, whatever its layout.
     var keyCode: UInt32 { UInt32(keys.key.keyCode) }
     var carbonModifiers: UInt32 { keys.carbonModifiers }
-    var keyboardShortcut: KeyboardShortcut { keys.keyboardShortcut }
+    /// What the key types on the layout selected now, since the hot key fires on the key's
+    /// place: the menu item shows the same key the hot key answers.
+    var keyboardShortcut: KeyboardShortcut { keys.keyboardShortcut(in: .global) }
     /// The keys as menus write them, such as ⌃⇥.
-    var symbols: String { keys.symbols }
+    var symbols: String { keys.symbols(in: .global) }
 }

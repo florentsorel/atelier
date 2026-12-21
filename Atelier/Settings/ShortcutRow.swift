@@ -28,10 +28,7 @@ struct ShortcutRow: View {
                         onKeys: record,
                         onRemove: remove
                     )
-                    Button {
-                        refusal = nil
-                        settings.shortcuts.reset(slot)
-                    } label: {
+                    Button(action: restoreDefault) {
                         Label {
                             Text("Restore Default", comment: "Button that gives a shortcut its default keys again.")
                         } icon: {
@@ -66,7 +63,7 @@ struct ShortcutRow: View {
     private var keysLabel: String? {
         switch slot {
         case .action(let action):
-            return settings.shortcuts.keys(for: action)?.symbols
+            return settings.shortcuts.keys(for: action)?.symbols(in: slot.scope)
         case .taskNumbers:
             return settings.shortcuts.taskNumberModifiers.map { $0.symbols + "1…9" }
         }
@@ -96,6 +93,24 @@ struct ShortcutRow: View {
         switch slot {
         case .action(let action): settings.shortcuts.set(keys, for: action)
         case .taskNumbers: settings.shortcuts.setTaskNumberModifiers(keys.modifiers)
+        }
+    }
+
+    /// Another shortcut may have taken the default keys meanwhile: they would then collide.
+    private func restoreDefault() {
+        if let problem = ShortcutRules.problemRestoringDefault(of: slot, in: settings.shortcuts) {
+            refusal = problem.message(keys: defaultKeys ?? KeyCombination(.space, []))
+            NSSound.beep()
+            return
+        }
+        refusal = nil
+        settings.shortcuts.reset(slot)
+    }
+
+    private var defaultKeys: KeyCombination? {
+        switch slot {
+        case .action(let action): action.defaultKeys
+        case .taskNumbers: ShortcutKey.digit(1).map { KeyCombination($0, ShortcutSlot.defaultTaskModifiers) }
         }
     }
 

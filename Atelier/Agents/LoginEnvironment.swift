@@ -11,12 +11,16 @@ final class LoginEnvironment {
     private var loading: Task<[String: String], Never>?
 
     /// `reload` reads the shell again, after the user installed a command.
+    /// A reload starts a new read even while an older one runs, since that one may have
+    /// started before the user installed the command.
     func load(reload: Bool = false) async -> [String: String] {
-        if reload == false, let loaded {
-            return loaded
-        }
-        if let loading {
-            return await loading.value
+        if reload == false {
+            if let loaded {
+                return loaded
+            }
+            if let loading {
+                return await loading.value
+            }
         }
         let task = Task {
             let shell = URL(filePath: ProcessInfo.processInfo.environment["SHELL"] ?? "/bin/zsh")
@@ -24,8 +28,10 @@ final class LoginEnvironment {
         }
         loading = task
         let environment = await task.value
-        loaded = environment
-        loading = nil
+        if loading == task {
+            loaded = environment
+            loading = nil
+        }
         return environment
     }
 }

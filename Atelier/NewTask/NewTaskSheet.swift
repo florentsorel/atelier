@@ -94,9 +94,8 @@ struct NewTaskSheet: View {
         }
         .onAppear {
             if projectFolder == nil {
-                projectFolder = lastProjectPath.isEmpty
-                    ? settings.projectFolders.folders.first
-                    : ProjectFolders(paths: [lastProjectPath]).folders.first
+                let lastProject = ProjectFolders(paths: lastProjectPath.isEmpty ? [] : [lastProjectPath]).folders
+                projectFolder = (lastProject + settings.projectFolders.folders).first { ProjectFolderState(of: $0) == .repository }
             }
             focusedField = .name
         }

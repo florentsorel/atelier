@@ -26,6 +26,27 @@ extension KeyCombination {
         symbols(spaceName: Self.spaceName)
     }
 
+    /// The keys as the user sees them where they work. A menu shortcut matches the character it
+    /// was recorded with. A global shortcut matches the key's place on the keyboard, so it shows
+    /// what that key types on the layout selected now: ⌃⌥O recorded on a US keyboard is ⌃⌥R on
+    /// Dvorak.
+    func symbols(in scope: ShortcutScope) -> String {
+        onLayout(for: scope).symbols
+    }
+
+    func keyboardShortcut(in scope: ShortcutScope) -> KeyboardShortcut {
+        onLayout(for: scope).keyboardShortcut
+    }
+
+    private func onLayout(for scope: ShortcutScope) -> KeyCombination {
+        // The number row keeps its digit: its keycaps show it on every layout, also French
+        // AZERTY where the digit is the shifted character.
+        guard scope == .global, key.typesCharacter, key.named == nil, key.digit == nil,
+              let character = KeyboardLayout.character(forKeyCode: key.keyCode)
+        else { return self }
+        return KeyCombination(ShortcutKey(keyCode: key.keyCode, character: character), modifiers)
+    }
+
     static var spaceName: String {
         String(localized: "Space", comment: "Name of the space bar in a keyboard shortcut.")
     }

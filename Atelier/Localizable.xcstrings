@@ -89,6 +89,17 @@
         }
       }
     },
+    "%@ moves, selects or deletes text in every app. Choose other keys." : {
+      "comment" : "Shortcut recording refused: one modifier with an arrow, Delete, Return, Home, End or Page Up/Down. The argument is the keys.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ déplace, sélectionne ou supprime du texte dans toutes les apps. Choisis d’autres touches."
+          }
+        }
+      }
+    },
     "%@ shortcut" : {
       "comment" : "VoiceOver label of a shortcut recorder. The argument is the action's name.",
       "localizations" : {
@@ -358,13 +369,13 @@
         }
       }
     },
-    "Add ⌃, ⌥ or ⌘ to the key: a key alone would act while you type." : {
+    "Add ⌃ or ⌘ to the key: a key alone would act while you type." : {
       "comment" : "Shortcut recording refused: a key without modifiers.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoute ⌃, ⌥ ou ⌘ à la touche : une touche seule agirait pendant que tu tapes."
+            "value" : "Ajoute ⌃ ou ⌘ à la touche : une touche seule agirait pendant que tu tapes."
           }
         }
       }
@@ -475,6 +486,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autorisé : %@"
+          }
+        }
+      }
+    },
+    "Allowing runs what the agent asked for. Hold ⌘ with ⌃, ⌥ or ⇧, on a key other than Return, Space or Tab." : {
+      "comment" : "Shortcut recording refused for Allow Permission.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser lance ce que l’agent a demandé. Maintiens ⌘ avec ⌃, ⌥ ou ⇧, sur une touche autre que Retour, Espace ou Tab."
           }
         }
       }
@@ -1117,6 +1139,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clique pour changer les touches."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Closes the setup opened again from Settings.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
           }
         }
       }
@@ -3112,6 +3145,17 @@
         }
       }
     },
+    "Shortcuts that work anywhere take their keys from every app. Hold two of ⌃, ⌥ and ⌘, or ⇧ with ⌃ or ⌘." : {
+      "comment" : "Shortcut recording refused: a global shortcut with too few modifiers.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les raccourcis qui marchent partout prennent leurs touches à toutes les apps. Maintiens deux touches parmi ⌃, ⌥ et ⌘, ou ⇧ avec ⌃ ou ⌘."
+          }
+        }
+      }
+    },
     "Show" : {
       "comment" : "Button that activates a widget window, switching Space if needed.",
       "localizations" : {
@@ -3944,6 +3988,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ils marchent depuis n’importe quelle app et sur n’importe quel Space. Tant qu’Atelier tourne, les autres apps ne reçoivent plus ces touches."
+          }
+        }
+      }
+    },
+    "This folder is no longer there. It may have been moved or deleted." : {
+      "comment" : "Warning under a project folder that no longer exists.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier n’est plus là. Il a peut-être été déplacé ou supprimé."
           }
         }
       }
