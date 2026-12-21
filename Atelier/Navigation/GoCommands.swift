@@ -32,15 +32,15 @@ private struct GoMenu: View {
 
     var body: some View {
         item(AppShortcuts.nextWaitingTask, String(localized: "Next Waiting Task", comment: "Go menu item that goes to the next task waiting for the user."))
-            .disabled(AttentionQueue(from: library.tasks).next == nil)
+            .disabled(AttentionQueue(from: library.visibleTasks).next == nil)
         item(AppShortcuts.overview, String(localized: "Overview", comment: "Go menu item that shows the main window with every task."))
 
-        let order = SidebarOrder(library.visibleTasks)
-        if order.tasks.isEmpty == false {
+        let numbers = TaskNumbers(library.visibleTasks)
+        if numbers.tasks.isEmpty == false {
             Divider()
             ForEach(AppShortcuts.taskNumbers) { shortcut in
-                if case .task(let number) = shortcut.action, let task = order.task(number: number) {
-                    item(shortcut, task.name)
+                if case .task(let number) = shortcut.action, let task = numbers.task(number: number) {
+                    item(shortcut, task.name) { navigator.show(task.id) }
                 }
             }
         }
@@ -53,10 +53,14 @@ private struct GoMenu: View {
     }
 
     /// A shortcut another app holds never reaches Atelier, so its item does not show it.
-    private func item(_ shortcut: GlobalShortcut, _ title: String) -> some View {
+    private func item(_ shortcut: GlobalShortcut, _ title: String, action: (() -> Void)? = nil) -> some View {
         Button(title) {
             navigator.openWindow = openWindow
-            navigator.perform(shortcut.action)
+            if let action {
+                action()
+            } else {
+                navigator.perform(shortcut.action)
+            }
         }
         .keyboardShortcut(shortcuts.problem(for: shortcut.action) == nil ? shortcut.keyboardShortcut : nil)
     }

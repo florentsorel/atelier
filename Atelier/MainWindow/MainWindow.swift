@@ -5,12 +5,13 @@ struct MainWindow: View {
     @Bindable var library: TaskLibrary
     @Bindable var window: MainWindowState
     let navigator: TaskNavigator
+    let shortcuts: GlobalShortcuts
 
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         NavigationSplitView(columnVisibility: $window.columnVisibility) {
-            TaskSidebar(library: library, window: window)
+            TaskSidebar(library: library, window: window, shortcuts: shortcuts)
         } detail: {
             if let task = library.selectedTask {
                 AgentWidget(task: task, library: library)

@@ -6,7 +6,12 @@ struct AtelierApp: App {
 
     var body: some Scene {
         Window("Atelier", id: TaskNavigator.mainWindowID) {
-            MainWindow(library: appDelegate.library, window: appDelegate.mainWindow, navigator: appDelegate.navigator)
+            MainWindow(
+                library: appDelegate.library,
+                window: appDelegate.mainWindow,
+                navigator: appDelegate.navigator,
+                shortcuts: appDelegate.shortcuts
+            )
                 .frame(minWidth: 800, minHeight: 500)
         }
         .defaultSize(width: 1100, height: 720)

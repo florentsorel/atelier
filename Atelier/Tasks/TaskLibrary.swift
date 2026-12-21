@@ -235,10 +235,15 @@ final class TaskLibrary {
 
     // MARK: - Permissions
 
+    /// The requests a task's agent waits on and that the app can answer, oldest first.
+    func answerablePermissions(_ id: TaskID) -> [PermissionRequest] {
+        let conversation = conversation(for: id)
+        return conversation.pendingPermissions.filter(conversation.canAnswer)
+    }
+
     /// The request the Task menu answers: the oldest one the selected task's agent waits on.
     func oldestAnswerablePermission(_ id: TaskID) -> PermissionRequest? {
-        let conversation = conversation(for: id)
-        return conversation.pendingPermissions.first(where: conversation.canAnswer)
+        answerablePermissions(id).first
     }
 
     func answerOldestPermission(_ id: TaskID, allow: Bool) async {

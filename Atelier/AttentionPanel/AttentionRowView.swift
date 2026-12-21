@@ -26,11 +26,14 @@ struct AttentionRowView: View {
             if case .permission(let request?) = row.reason {
                 AttentionPermissionView(
                     request: request,
+                    taskName: row.task.name,
+                    pendingCount: library.answerablePermissions(row.id).count,
                     isAnswerable: library.conversation(for: row.id).canAnswer(request)
                 ) { allow in
                     let conversation = library.conversation(for: row.id)
                     Task { await conversation.answer(request, allow: allow) }
                 }
+                .id(request.id)
             }
         }
         .padding(.horizontal, 16)
@@ -86,17 +89,32 @@ struct AttentionRowView: View {
     }
 }
 
-/// The exact command the agent wants to run, with Deny and Allow.
+/// The exact command the agent wants to run, with Deny and Allow. The buttons wait a moment
+/// after the command comes into view, and again whenever the row moves under the pointer: the
+/// next request, or another task's row, can take the place of the one just answered.
 private struct AttentionPermissionView: View {
     let request: PermissionRequest
+    let taskName: String
+    /// The requests of the task that can be answered, this one included.
+    let pendingCount: Int
     let isAnswerable: Bool
     let answer: (_ allow: Bool) -> Void
 
+    @State private var reveal = PermissionReveal(shownAt: .now)
+    @State private var now = Date.now
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(request.toolName)
-                .font(.callout)
-                .foregroundStyle(.secondary)
+            HStack {
+                Text(request.toolName)
+                Spacer()
+                if pendingCount > 1 {
+                    Text("Request 1 of \(pendingCount)", comment: "Attention panel: the request shown is the oldest of several that the same task waits on. The argument is how many.")
+                        .monospacedDigit()
+                }
+            }
+            .font(.callout)
+            .foregroundStyle(.secondary)
             Text(request.exactAction)
                 .font(.body.monospaced())
                 .textSelection(.enabled)
@@ -110,9 +128,22 @@ private struct AttentionPermissionView: View {
             HStack {
                 Spacer()
                 Button(String(localized: "Deny", comment: "Button that refuses the tool the agent asked for.")) { answer(false) }
+                    .accessibilityLabel(Text("Deny \(request.menuSummary)", comment: "Accessibility label of the Deny button of the attention panel. The argument is the start of the command."))
+                    .accessibilityHint(Text("Refuses the request of \(taskName).", comment: "Accessibility hint of the Deny button of the attention panel. The argument is the task name."))
                 Button(String(localized: "Allow", comment: "Button that lets the agent use the tool it asked for.")) { answer(true) }
+                    .accessibilityLabel(Text("Allow \(request.menuSummary)", comment: "Accessibility label of the Allow button of the attention panel. The argument is the start of the command."))
+                    .accessibilityHint(Text("Lets the agent of \(taskName) go ahead.", comment: "Accessibility hint of the Allow button of the attention panel. The argument is the task name."))
             }
-            .disabled(isAnswerable == false)
+            .disabled(isAnswerable == false || reveal.isAnswerable(at: now) == false)
+        }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.frame(in: .global).minY
+        } action: { _ in
+            reveal = PermissionReveal(shownAt: .now)
+        }
+        .task(id: reveal) {
+            guard (try? await Task.sleep(for: reveal.remaining(at: .now))) != nil else { return }
+            now = .now
         }
     }
 }

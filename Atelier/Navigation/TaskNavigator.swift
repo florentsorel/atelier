@@ -38,10 +38,12 @@ final class TaskNavigator {
     }
 
     /// From another app, the head of the queue: the task that waits the most. From the main
-    /// window, the task after the selected one, so that pressing again walks the queue.
+    /// window or its sheet, the task after the selected one, so that pressing again walks the
+    /// queue.
     func showNextWaitingTask() {
-        let isLookingAtTask = NSApp.isActive && window?.isKeyWindow == true
-        let queue = AttentionQueue(from: library.tasks)
+        let isLookingAtTask = NSApp.isActive
+            && (window?.isKeyWindow == true || window?.attachedSheet?.isKeyWindow == true)
+        let queue = AttentionQueue(from: library.visibleTasks)
         guard let next = queue.next(after: isLookingAtTask ? library.selection : nil) else {
             NSSound.beep()
             return
@@ -50,7 +52,7 @@ final class TaskNavigator {
     }
 
     func showTask(number: Int) {
-        guard let task = SidebarOrder(library.visibleTasks).task(number: number) else {
+        guard let task = TaskNumbers(library.visibleTasks).task(number: number) else {
             NSSound.beep()
             return
         }
@@ -64,10 +66,18 @@ final class TaskNavigator {
     }
 
     /// The New Task sheet makes an upcoming task: nothing runs until the user launches it.
+    /// While the main window shows a sheet or an alert, the user finishes that first.
     func newUpcomingTask() {
         bringMainWindowForward()
-        guard library.isStoreAvailable else { return }
+        guard library.isStoreAvailable, isPresentingSomething == false else { return }
         mainWindow.isCreatingTask = true
+    }
+
+    private var isPresentingSomething: Bool {
+        mainWindow.isCreatingTask
+            || mainWindow.taskToArchive != nil
+            || library.alert != nil
+            || window?.attachedSheet != nil
     }
 
     func bringMainWindowForward() {

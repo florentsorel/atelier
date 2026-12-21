@@ -67,6 +67,28 @@
         }
       }
     },
+    "%@ · %@" : {
+      "comment" : "Subtitle of a task in the menu bar item's menu: the state and how long it has waited.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ · %@" : {
+      "comment" : "Subtitle of a permission in the menu bar item's menu: the state, how long it has waited, the start of the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
     "%@, %@. Press to recording: %@. Release to text: %@." : {
       "comment" : "Voice Lab: timings of an attempt. Arguments: language, results mode, two durations.",
       "localizations" : {
@@ -281,6 +303,17 @@
         }
       }
     },
+    "Allow %@" : {
+      "comment" : "Accessibility label of the Allow button of the attention panel. The argument is the start of the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser %@"
+          }
+        }
+      }
+    },
     "Allow “%@”" : {
       "comment" : "Menu item that allows the agent's oldest permission request. The argument is the start of the command.",
       "localizations" : {
@@ -314,13 +347,24 @@
         }
       }
     },
-    "Another app already uses these keys. Quit that app, or change its shortcut." : {
-      "comment" : "Shown when a global shortcut is already registered by another app.",
+    "Another app already uses these keys. Atelier takes them as soon as that app quits or lets them go." : {
+      "comment" : "Shown when Atelier's global shortcuts are already registered by another app.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une autre app utilise déjà ces touches. Quitte cette app, ou change son raccourci."
+            "value" : "Une autre app utilise déjà ces touches. Atelier les prend dès que cette app quitte ou les libère."
+          }
+        }
+      }
+    },
+    "Another app already uses this shortcut. Choose another one, or change it in that app." : {
+      "comment" : "Shown when a global shortcut the user picked is already registered by another app.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une autre app utilise déjà ce raccourci. Choisis-en un autre, ou change-le dans cette app."
           }
         }
       }
@@ -886,6 +930,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refuser"
+          }
+        }
+      }
+    },
+    "Deny %@" : {
+      "comment" : "Accessibility label of the Deny button of the attention panel. The argument is the start of the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuser %@"
           }
         }
       }
@@ -1491,6 +1546,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le lancement démarre Claude Code pour cette tâche."
+          }
+        }
+      }
+    },
+    "Lets the agent of %@ go ahead." : {
+      "comment" : "Accessibility hint of the Allow button of the attention panel. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisse l’agent de %@ continuer."
           }
         }
       }
@@ -2122,6 +2188,17 @@
         }
       }
     },
+    "Refuses the request of %@." : {
+      "comment" : "Accessibility hint of the Deny button of the attention panel. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuse la demande de %@."
+          }
+        }
+      }
+    },
     "Registered %@." : {
       "comment" : "Voice Lab journal line. The argument is a shortcut such as ⌥Space.",
       "localizations" : {
@@ -2162,6 +2239,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fenêtre %@ rouverte sur ce bureau : macOS ne l’a pas restaurée."
+          }
+        }
+      }
+    },
+    "Request 1 of %lld" : {
+      "comment" : "Attention panel: the request shown is the oldest of several that the same task waits on. The argument is how many.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande 1 sur %lld"
           }
         }
       }

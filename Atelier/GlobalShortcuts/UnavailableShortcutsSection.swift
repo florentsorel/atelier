@@ -11,7 +11,7 @@ struct UnavailableShortcutsSection: View {
             Section(String(localized: "Shortcuts Not Available", comment: "Menu section listing the global shortcuts that could not be registered.")) {
                 ForEach(unavailable, id: \.problem) { group in
                     Text(group.shortcuts.map(\.symbols).joined(separator: " "))
-                    Text(group.problem.message)
+                    Text(group.problem.appShortcutMessage)
                 }
             }
         }

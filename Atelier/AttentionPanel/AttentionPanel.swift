@@ -42,8 +42,11 @@ final class AttentionPanel: NSObject, NSWindowDelegate {
     func show() {
         let panel = panel ?? makePanel()
         self.panel = panel
-        panel.orderFrontRegardless()
         setShown(true)
+        if isOverFullScreenApp(panel) == false {
+            panel.orderFrontRegardless()
+        }
+        Task { await followActiveSpace() }
     }
 
     func hide() {
@@ -92,7 +95,7 @@ final class AttentionPanel: NSObject, NSWindowDelegate {
         let content = NSHostingController(rootView: makeContent())
         content.sizingOptions = []
         panel.contentViewController = content
-        if panel.setFrameUsingName(Self.frameName) == false {
+        if panel.setFrameUsingName(Self.frameName) == false || Self.isOnAScreen(panel.frame) == false {
             panel.setContentSize(Self.defaultSize)
             if let screen = NSScreen.main?.visibleFrame {
                 let margin = 16.0
@@ -106,6 +109,11 @@ final class AttentionPanel: NSObject, NSWindowDelegate {
         return panel
     }
 
+    /// A frame saved on a display that is no longer connected would keep the panel out of view.
+    private static func isOnAScreen(_ frame: CGRect) -> Bool {
+        NSScreen.screens.contains { $0.visibleFrame.intersects(frame) }
+    }
+
     /// Hides the panel while another app is in full screen and shows it again elsewhere.
     /// No API says whether a Space is full screen, so this uses the heuristic of spike 2.
     private func followActiveSpace() async {
@@ -117,16 +125,26 @@ final class AttentionPanel: NSObject, NSWindowDelegate {
                 try? await Task.sleep(for: .milliseconds(300))
             }
             guard isShown else { return }
-            let isFullScreen = FullScreenSpaceDetector.isFullScreenSpace(
-                windows: OnScreenWindow.activeSpace(),
-                displays: OnScreenWindow.displayBounds(),
-                excludingProcessID: ProcessInfo.processInfo.processIdentifier
-            )
+            let isFullScreen = isOverFullScreenApp(panel)
             if isFullScreen, panel.isVisible {
                 panel.orderOut(nil)
             } else if isFullScreen == false, panel.isVisible == false {
                 panel.orderFrontRegardless()
             }
         }
+    }
+
+    /// Each display has its own active Space: another app in full screen on one display leaves
+    /// the panel in view on the others. Only the display the panel is on counts.
+    private func isOverFullScreenApp(_ panel: NSPanel) -> Bool {
+        let displays = OnScreenWindow.displayBounds()
+        guard let primaryHeight = NSScreen.screens.first?.frame.height else { return false }
+        let frame = DisplayGeometry.windowServerRect(fromAppKit: panel.frame, primaryDisplayHeight: primaryHeight)
+        let display = DisplayGeometry.display(containing: frame, among: displays)
+        return FullScreenSpaceDetector.isFullScreenSpace(
+            windows: OnScreenWindow.activeSpace(),
+            displays: display.map { [$0] } ?? displays,
+            excludingProcessID: ProcessInfo.processInfo.processIdentifier
+        )
     }
 }
