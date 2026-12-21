@@ -12,6 +12,61 @@
         }
       }
     },
+    "%@, %@. Press to recording: %@. Release to text: %@." : {
+      "comment" : "Voice Lab: timings of an attempt. Arguments: language, results mode, two durations.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@. Appui jusqu’à l’enregistrement : %3$@. Relâchement jusqu’au texte : %4$@."
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "comment" : "Voice Lab: an understood command. The first argument is the task, the second the instruction.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@. Confirm or cancel." : {
+      "comment" : "VoiceOver announcement of an understood command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : %2$@. Confirme ou annule."
+          }
+        }
+      }
+    },
+    "%lld presses, %lld releases" : {
+      "comment" : "Voice Lab: how many times the shortcut was pressed and released.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld appuis, %2$lld relâchements"
+          }
+        }
+      }
+    },
+    "About 615 MB, downloaded once from Hugging Face. Recognition then runs on this Mac." : {
+      "comment" : "Explanation under the Parakeet model status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environ 615 Mo, téléchargés une fois depuis Hugging Face. La reconnaissance se fait ensuite sur ce Mac."
+          }
+        }
+      }
+    },
     "Activated %@, which was %@." : {
       "comment" : "Spaces Lab journal line. The second argument says where the window was.",
       "localizations" : {
@@ -57,7 +112,7 @@
       }
     },
     "Allowed" : {
-      "comment" : "Label of a permission the user allowed, read by VoiceOver.",
+      "comment" : "Label of a permission the user allowed, read by VoiceOver. Also the microphone permission status in the Voice Lab.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -78,9 +133,75 @@
         }
       }
     },
+    "Another app already uses this shortcut. Choose another one, or change it in that app." : {
+      "comment" : "Shown when a global shortcut is already registered by another app.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une autre app utilise déjà ce raccourci. Choisis-en un autre, ou change-le dans cette app."
+          }
+        }
+      }
+    },
+    "Apple Speech" : {
+      "comment" : "Voice Lab engine: Apple's SpeechAnalyzer.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaissance Apple"
+          }
+        }
+      }
+    },
+    "Asked the first time you hold the shortcut." : {
+      "comment" : "Explanation under the microphone permission status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandé la première fois que tu maintiens le raccourci."
+          }
+        }
+      }
+    },
+    "Asking for the microphone." : {
+      "comment" : "Voice Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande d’accès au micro."
+          }
+        }
+      }
+    },
+    "Asks the recognizer for quicker, less stable text." : {
+      "comment" : "Explanation under the fast results toggle.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande à la reconnaissance un texte plus rapide, moins stable."
+          }
+        }
+      }
+    },
     "Atelier" : {
       "comment" : "The name of the app, shown as the title of the main window.",
       "shouldTranslate" : false
+    },
+    "Atelier cannot use the microphone. Allow it in System Settings, Privacy & Security, Microphone." : {
+      "comment" : "Voice panel: the microphone permission was denied.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atelier ne peut pas utiliser le micro. Autorise-le dans Réglages Système, Confidentialité et sécurité, Micro."
+          }
+        }
+      }
     },
     "Attach" : {
       "comment" : "Button that puts a detached widget back in its task window.",
@@ -122,6 +243,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ rattaché à la fenêtre du banc d’essai."
+          }
+        }
+      }
+    },
+    "Attempts" : {
+      "comment" : "Voice Lab section listing measured attempts.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essais"
           }
         }
       }
@@ -177,6 +309,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ amené sur ce bureau."
+          }
+        }
+      }
+    },
+    "Built into macOS. Fast, but misses English jargon inside French." : {
+      "comment" : "Explanation under the engine picker when Apple Speech is chosen.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intégrée à macOS. Rapide, mais rate le jargon anglais dans une phrase française."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Voice panel button that drops the understood command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        }
+      }
+    },
+    "Checking…" : {
+      "comment" : "Speech model status while the app asks the system.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification…"
           }
         }
       }
@@ -247,6 +412,39 @@
         }
       }
     },
+    "Confirm" : {
+      "comment" : "Voice panel button that confirms the understood command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmer"
+          }
+        }
+      }
+    },
+    "Confirmed for %@" : {
+      "comment" : "Voice panel title after the user confirms. The argument is a task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmé pour %@"
+          }
+        }
+      }
+    },
+    "Confirmed on screen: %@, “%@”. The lab sends nothing." : {
+      "comment" : "Voice Lab journal line. The first argument is a task name, the second the instruction.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmé à l’écran : %1$@, « %2$@ ». Le banc d’essai n’envoie rien."
+          }
+        }
+      }
+    },
     "Could Not Start" : {
       "comment" : "Title shown when the session cannot be started.",
       "localizations" : {
@@ -258,8 +456,41 @@
         }
       }
     },
+    "Could not create the recordings folder: %@" : {
+      "comment" : "Voice Lab journal line. The argument is the reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de créer le dossier des enregistrements : %@"
+          }
+        }
+      }
+    },
+    "Could not listen: %@" : {
+      "comment" : "Voice Lab journal line. The argument is the reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoute impossible : %@"
+          }
+        }
+      }
+    },
+    "Could not register %@: %@" : {
+      "comment" : "Voice Lab journal line. The first argument is a shortcut, the second the reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’enregistrer %1$@ : %2$@"
+          }
+        }
+      }
+    },
     "Denied" : {
-      "comment" : "Label of a permission the user denied, read by VoiceOver.",
+      "comment" : "Label of a permission the user denied, read by VoiceOver. Also the microphone permission status in the Voice Lab.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -368,6 +599,17 @@
         }
       }
     },
+    "Dismiss" : {
+      "comment" : "Voice panel button that closes the panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      }
+    },
     "Docked" : {
       "comment" : "Spaces Lab section: widgets inside the lab window.",
       "localizations" : {
@@ -390,6 +632,83 @@
         }
       }
     },
+    "Download" : {
+      "comment" : "Voice Lab button that downloads the speech model.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Télécharger"
+          }
+        }
+      }
+    },
+    "Downloaded from Apple once. Recognition then runs on this Mac." : {
+      "comment" : "Explanation under the speech model status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargé une fois depuis Apple. La reconnaissance se fait ensuite sur ce Mac."
+          }
+        }
+      }
+    },
+    "Downloaded the %@ speech model in %@." : {
+      "comment" : "Voice Lab journal line. The first argument is a language name, the second a duration.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle vocal %1$@ téléchargé en %2$@."
+          }
+        }
+      }
+    },
+    "Downloaded the Parakeet model in %@." : {
+      "comment" : "Voice Lab journal line. The argument is a duration.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle Parakeet téléchargé en %@."
+          }
+        }
+      }
+    },
+    "Downloading %@" : {
+      "comment" : "Speech model status while downloading. The argument is a percentage.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement %@"
+          }
+        }
+      }
+    },
+    "Downloading the %@ speech model." : {
+      "comment" : "Voice Lab journal line. The argument is a language name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement du modèle vocal %@."
+          }
+        }
+      }
+    },
+    "Downloading the Parakeet model." : {
+      "comment" : "Voice Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement du modèle Parakeet."
+          }
+        }
+      }
+    },
     "Ended" : {
       "comment" : "Session state after the Claude Code process exits.",
       "localizations" : {
@@ -397,6 +716,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermée"
+          }
+        }
+      }
+    },
+    "Engine" : {
+      "comment" : "Voice Lab picker for the speech recognizer.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moteur"
+          }
+        }
+      }
+    },
+    "English" : {
+      "comment" : "Language of voice commands.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anglais"
           }
         }
       }
@@ -423,6 +764,39 @@
         }
       }
     },
+    "Failed: %@" : {
+      "comment" : "Speech model status after an error. The argument is the system's reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec : %@"
+          }
+        }
+      }
+    },
+    "Fast Results" : {
+      "comment" : "Voice Lab toggle for the recognizer's fast results option.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultats rapides"
+          }
+        }
+      }
+    },
+    "French" : {
+      "comment" : "Language of voice commands.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Français"
+          }
+        }
+      }
+    },
     "Go" : {
       "comment" : "Button in the attention panel that activates a widget window.",
       "localizations" : {
@@ -441,6 +815,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aller à %@"
+          }
+        }
+      }
+    },
+    "Heard “%@” %@ after the release." : {
+      "comment" : "Voice Lab journal line. The first argument is the transcript, the second a duration.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entendu « %1$@ » %2$@ après le relâchement."
+          }
+        }
+      }
+    },
+    "Held" : {
+      "comment" : "Voice Lab: the shortcut is held down.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenue"
           }
         }
       }
@@ -478,6 +874,39 @@
         }
       }
     },
+    "Hold the shortcut and say a command, such as “on toto, rerun the tests”." : {
+      "comment" : "Voice Lab: how to make a first attempt. The example is a voice command in the language of the interface.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintiens le raccourci et dis une commande, par exemple « sur toto, relance les tests »."
+          }
+        }
+      }
+    },
+    "Hold to Talk" : {
+      "comment" : "Voice Lab section about the global shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenir pour parler"
+          }
+        }
+      }
+    },
+    "Installed" : {
+      "comment" : "Speech model status: on this Mac.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installé"
+          }
+        }
+      }
+    },
     "Interrupt" : {
       "comment" : "Toolbar button that stops the agent's current turn.",
       "localizations" : {
@@ -490,12 +919,23 @@
       }
     },
     "Journal" : {
-      "comment" : "Spaces Lab section listing what the app saw.",
+      "comment" : "Spaces Lab and Voice Lab section listing what the app saw.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Journal"
+          }
+        }
+      }
+    },
+    "Keep Recordings" : {
+      "comment" : "Voice Lab toggle that saves the audio of each attempt.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder les enregistrements"
           }
         }
       }
@@ -511,6 +951,83 @@
         }
       }
     },
+    "Keeps a Bluetooth headset in its music mode: no three-second switch, better sound." : {
+      "comment" : "Explanation under the built-in microphone toggle.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisse un casque Bluetooth en mode musique : pas de bascule de trois secondes, et un meilleur son."
+          }
+        }
+      }
+    },
+    "Key" : {
+      "comment" : "Voice Lab label for the shortcut's live state.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "comment" : "Voice Lab picker for the recognition language.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue"
+          }
+        }
+      }
+    },
+    "Listen for the Shortcut" : {
+      "comment" : "Voice Lab toggle that registers the global shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écouter le raccourci"
+          }
+        }
+      }
+    },
+    "Listening" : {
+      "comment" : "VoiceOver announcement when the voice panel starts listening.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoute"
+          }
+        }
+      }
+    },
+    "Listening…" : {
+      "comment" : "Voice panel placeholder before any word is recognized.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’écoute…"
+          }
+        }
+      }
+    },
+    "Loaded Parakeet in %@." : {
+      "comment" : "Voice Lab journal line. The argument is a duration.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parakeet chargé en %@."
+          }
+        }
+      }
+    },
     "Message" : {
       "comment" : "Placeholder of the field where the user writes to the agent.",
       "localizations" : {
@@ -518,6 +1035,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Message"
+          }
+        }
+      }
+    },
+    "Microphone" : {
+      "comment" : "Voice Lab label for the microphone permission.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Micro"
+          }
+        }
+      }
+    },
+    "Microphone level" : {
+      "comment" : "Accessibility label of the voice panel's level meter.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niveau du micro"
+          }
+        }
+      }
+    },
+    "Microphone: %@." : {
+      "comment" : "Voice Lab journal line. The argument is the permission status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Micro : %@."
           }
         }
       }
@@ -533,6 +1083,17 @@
         }
       }
     },
+    "NVIDIA Parakeet Ultra, run by FluidAudio on the Neural Engine. Best on mixed French and English." : {
+      "comment" : "Explanation under the engine picker when Parakeet is chosen.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NVIDIA Parakeet Ultra, exécuté par FluidAudio sur le Neural Engine. Le meilleur sur un mélange de français et d’anglais."
+          }
+        }
+      }
+    },
     "No Task Selected" : {
       "comment" : "Title of the empty state in the main area of the window. A task is a piece of work given to a coding agent.",
       "localizations" : {
@@ -540,6 +1101,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune tâche sélectionnée"
+          }
+        }
+      }
+    },
+    "No Task Understood" : {
+      "comment" : "Voice panel title when the transcript leads to no task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune tâche comprise"
           }
         }
       }
@@ -555,6 +1127,17 @@
         }
       }
     },
+    "No microphone was found." : {
+      "comment" : "Shown when the Mac has no audio input device.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun micro n’a été trouvé."
+          }
+        }
+      }
+    },
     "No output" : {
       "comment" : "Shown for a tool call that printed nothing.",
       "localizations" : {
@@ -562,6 +1145,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune sortie"
+          }
+        }
+      }
+    },
+    "No task is called “%@”." : {
+      "comment" : "Voice panel: the task heard matches no task. The argument is the word heard.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune tâche ne s’appelle « %@ »."
+          }
+        }
+      }
+    },
+    "No task understood" : {
+      "comment" : "Voice Lab: the transcript did not lead to a task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune tâche comprise"
+          }
+        }
+      }
+    },
+    "Not Asked Yet" : {
+      "comment" : "Microphone permission status before the first prompt.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore demandé"
+          }
+        }
+      }
+    },
+    "Not Downloaded" : {
+      "comment" : "Speech model status: the model must be downloaded first.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non téléchargé"
+          }
+        }
+      }
+    },
+    "Not Heard" : {
+      "comment" : "Voice panel title when listening failed.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien entendu"
+          }
+        }
+      }
+    },
+    "Not Supported" : {
+      "comment" : "Speech model status: the language has no on-device model.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non pris en charge"
           }
         }
       }
@@ -577,8 +1226,19 @@
         }
       }
     },
+    "Nothing was heard. Hold the shortcut while you speak." : {
+      "comment" : "Voice panel: the transcript is empty.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a été entendu. Maintiens le raccourci pendant que tu parles."
+          }
+        }
+      }
+    },
     "Nothing yet." : {
-      "comment" : "Spaces Lab: empty journal.",
+      "comment" : "Spaces Lab and Voice Lab: empty journal.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -621,6 +1281,61 @@
         }
       }
     },
+    "On-device recognition does not support %@." : {
+      "comment" : "Voice panel: the language is not supported. The argument is a language tag.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance sur l’appareil ne prend pas en charge %@."
+          }
+        }
+      }
+    },
+    "Open Privacy Settings" : {
+      "comment" : "Button that opens the microphone pane of System Settings.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les réglages de confidentialité"
+          }
+        }
+      }
+    },
+    "Parakeet" : {
+      "comment" : "Voice Lab engine: NVIDIA's Parakeet model run by FluidAudio. A product name, not translated.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parakeet"
+          }
+        }
+      }
+    },
+    "Parakeet Model" : {
+      "comment" : "Voice Lab label for the Parakeet model status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle Parakeet"
+          }
+        }
+      }
+    },
+    "Parakeet, %@. Press to recording: %@. Release to text: %@." : {
+      "comment" : "Voice Lab: timings of an attempt made with Parakeet. Arguments: language, two durations.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parakeet, %1$@. Appui jusqu’à l’enregistrement : %2$@. Relâchement jusqu’au texte : %3$@."
+          }
+        }
+      }
+    },
     "Permission" : {
       "comment" : "Agent state: the agent asks permission to use a tool.",
       "localizations" : {
@@ -639,6 +1354,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Widget provisoire"
+          }
+        }
+      }
+    },
+    "Play in the Panel" : {
+      "comment" : "Voice Lab button that shows the typed transcript in the voice panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouer dans le panneau"
           }
         }
       }
@@ -687,6 +1413,72 @@
         }
       }
     },
+    "Recognition" : {
+      "comment" : "Voice Lab section about speech recognition.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaissance"
+          }
+        }
+      }
+    },
+    "Recognition failed: %@" : {
+      "comment" : "Voice panel: the recognizer or the audio failed. The argument is the system's reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance a échoué : %@"
+          }
+        }
+      }
+    },
+    "Recognizing" : {
+      "comment" : "Accessibility label of the voice panel while it finishes recognition.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaissance en cours"
+          }
+        }
+      }
+    },
+    "Recognizing the last words…" : {
+      "comment" : "Voice panel hint after the shortcut is released.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaissance des derniers mots…"
+          }
+        }
+      }
+    },
+    "Recording from %@." : {
+      "comment" : "Voice Lab journal line. The argument is the name of the microphone, such as MacBook Pro Microphone.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrement depuis %@."
+          }
+        }
+      }
+    },
+    "Registered %@." : {
+      "comment" : "Voice Lab journal line. The argument is a shortcut such as ⌥Space.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ enregistré."
+          }
+        }
+      }
+    },
     "Relaunch" : {
       "comment" : "Spaces Lab section about quitting and relaunching.",
       "localizations" : {
@@ -694,6 +1486,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Relance"
+          }
+        }
+      }
+    },
+    "Release to finish" : {
+      "comment" : "Voice panel hint while the shortcut is held.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relâche pour terminer"
           }
         }
       }
@@ -720,6 +1523,39 @@
         }
       }
     },
+    "Saved the recording as “%@”." : {
+      "comment" : "Voice Lab journal line. The argument is a file name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrement gardé sous « %@ »."
+          }
+        }
+      }
+    },
+    "Saves each attempt’s audio and transcript on this Mac, to compare recognizers." : {
+      "comment" : "Explanation under the keep recordings toggle.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garde l’audio et la transcription de chaque essai sur ce Mac, pour comparer les moteurs de reconnaissance."
+          }
+        }
+      }
+    },
+    "Say what %@ should do after its name." : {
+      "comment" : "Voice panel: a task was named without instruction. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dis ce que %@ doit faire après son nom."
+          }
+        }
+      }
+    },
     "Send" : {
       "comment" : "Button that sends the message to the agent.",
       "localizations" : {
@@ -738,6 +1574,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoyez un message à Claude Code pour commencer."
+          }
+        }
+      }
+    },
+    "Separated by commas. Given to the recognizer with the task names, so that jargon is heard as it is said." : {
+      "comment" : "Explanation under the vocabulary field.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Séparés par des virgules. Donnés à la reconnaissance avec les noms des tâches, pour que le jargon soit entendu tel qu’il est dit."
+          }
+        }
+      }
+    },
+    "Separated by commas. Voice commands are matched against them." : {
+      "comment" : "Explanation under the task names field.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Séparés par des virgules. Les commandes vocales sont comparées à ces noms."
           }
         }
       }
@@ -771,6 +1629,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Session démarrée avec %@."
+          }
+        }
+      }
+    },
+    "Shortcut" : {
+      "comment" : "Voice Lab picker for the hold-to-talk shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourci"
+          }
+        }
+      }
+    },
+    "Shortcut pressed, %@ in front." : {
+      "comment" : "Voice Lab journal line. The argument is the name of the frontmost app.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourci appuyé, %@ au premier plan."
+          }
+        }
+      }
+    },
+    "Shortcut released." : {
+      "comment" : "Voice Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourci relâché."
           }
         }
       }
@@ -819,6 +1710,17 @@
         }
       }
     },
+    "Show in Finder" : {
+      "comment" : "Button that opens the folder of saved recordings.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans le Finder"
+          }
+        }
+      }
+    },
     "Showed the attention panel again." : {
       "comment" : "Spaces Lab journal line.",
       "localizations" : {
@@ -830,6 +1732,17 @@
         }
       }
     },
+    "Space" : {
+      "comment" : "Name of the space bar in a keyboard shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace"
+          }
+        }
+      }
+    },
     "Spaces Lab" : {
       "comment" : "Title of the Spaces Lab window.",
       "localizations" : {
@@ -837,6 +1750,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Banc d’essai des bureaux"
+          }
+        }
+      }
+    },
+    "Speech Model" : {
+      "comment" : "Voice Lab label for the on-device model status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle vocal"
           }
         }
       }
@@ -859,6 +1783,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarre une session, puis envoie-lui un message."
+          }
+        }
+      }
+    },
+    "Start with the task: “on toto, …” or “sur toto, …”." : {
+      "comment" : "Voice panel: the transcript names no task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commence par la tâche : « sur toto, … » ou « on toto, … »."
           }
         }
       }
@@ -896,6 +1831,39 @@
         }
       }
     },
+    "Task Names" : {
+      "comment" : "Voice Lab field listing the sample task names.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noms des tâches"
+          }
+        }
+      }
+    },
+    "Task: %@" : {
+      "comment" : "Accessibility label of the task understood by voice.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tâche : %@"
+          }
+        }
+      }
+    },
+    "Tasks" : {
+      "comment" : "Voice Lab section about the sample tasks and the parser.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tâches"
+          }
+        }
+      }
+    },
     "Tasks and their agent sessions will show up here." : {
       "comment" : "Description under the empty state in the main area of the window.",
       "localizations" : {
@@ -914,6 +1882,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminal"
+          }
+        }
+      }
+    },
+    "The Voice Lab sends nothing to an agent." : {
+      "comment" : "Voice panel: reminder that the lab does not send the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le banc d’essai n’envoie rien à un agent."
           }
         }
       }
@@ -940,6 +1919,28 @@
         }
       }
     },
+    "The audio format for Parakeet could not be made." : {
+      "comment" : "Shown when the 16 kHz audio format cannot be created.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de préparer le format audio pour Parakeet."
+          }
+        }
+      }
+    },
+    "The download failed: %@" : {
+      "comment" : "Voice Lab journal line. The argument is the reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le téléchargement a échoué : %@"
+          }
+        }
+      }
+    },
     "The message could not be sent: %@" : {
       "comment" : "Shown when writing to the Claude Code session fails. The argument is the reason.",
       "localizations" : {
@@ -947,6 +1948,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’envoyer le message : %@"
+          }
+        }
+      }
+    },
+    "The microphone's audio format cannot be converted for speech recognition." : {
+      "comment" : "Shown when the input format cannot be converted.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le format audio du micro ne peut pas être converti pour la reconnaissance vocale."
           }
         }
       }
@@ -991,6 +2003,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La session s’est arrêtée avec le code %d."
+          }
+        }
+      }
+    },
+    "The shortcut could not be registered (error %d)." : {
+      "comment" : "Shown when registering a global shortcut fails. The argument is a system error code.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le raccourci n’a pas pu être enregistré (erreur %d)."
+          }
+        }
+      }
+    },
+    "The speech model for %@ is not on this Mac yet. Download it in the Voice Lab." : {
+      "comment" : "Voice panel: the speech model is missing. The argument is a language tag such as fr-FR.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modèle vocal %@ n’est pas encore sur ce Mac. Télécharge-le dans le banc d’essai de la voix."
           }
         }
       }
@@ -1050,6 +2084,50 @@
         }
       }
     },
+    "Try a Transcript" : {
+      "comment" : "Voice Lab field to type a transcript instead of speaking.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayer une transcription"
+          }
+        }
+      }
+    },
+    "Understood" : {
+      "comment" : "Voice Lab label for what the parser understood from the typed transcript.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compris"
+          }
+        }
+      }
+    },
+    "Unregistered the shortcut." : {
+      "comment" : "Voice Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourci désenregistré."
+          }
+        }
+      }
+    },
+    "Up" : {
+      "comment" : "Voice Lab: the shortcut is not held.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relâchée"
+          }
+        }
+      }
+    },
     "Upcoming" : {
       "comment" : "Agent state: a task noted for later, not started.",
       "localizations" : {
@@ -1061,6 +2139,61 @@
         }
       }
     },
+    "Use the Mac’s Microphone" : {
+      "comment" : "Voice Lab toggle that records the built-in microphone instead of the system input.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser le micro du Mac"
+          }
+        }
+      }
+    },
+    "Vocabulary" : {
+      "comment" : "Voice Lab field listing extra words for the speech recognizer.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vocabulaire"
+          }
+        }
+      }
+    },
+    "Voice Command" : {
+      "comment" : "Accessibility title of the floating voice panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande vocale"
+          }
+        }
+      }
+    },
+    "Voice Lab" : {
+      "comment" : "Title of the Voice Lab window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banc d’essai de la voix"
+          }
+        }
+      }
+    },
+    "Voice never confirms on its own." : {
+      "comment" : "Voice panel reminder that only the screen confirms a command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La voix ne confirme jamais seule."
+          }
+        }
+      }
+    },
     "Waiting for You" : {
       "comment" : "Agent state: the agent asked the user a question.",
       "localizations" : {
@@ -1068,6 +2201,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "T’attend"
+          }
+        }
+      }
+    },
+    "While Atelier holds it, it no longer types a non-breaking space in other apps. Alfred and some launchers use it by default." : {
+      "comment" : "Known conflict of the Option-Space shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tant qu’Atelier le prend, il ne tape plus d’espace insécable dans les autres apps. Alfred et certains lanceurs l’utilisent par défaut."
+          }
+        }
+      }
+    },
+    "Works whichever app is in front and on any Space, without the Accessibility permission." : {
+      "comment" : "Explanation under the shortcut toggle.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionne quelle que soit l’app au premier plan et sur tous les bureaux, sans la permission d’Accessibilité."
           }
         }
       }
@@ -1090,6 +2245,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu as interrompu le tour."
+          }
+        }
+      }
+    },
+    "fast results" : {
+      "comment" : "Voice Lab: the attempt used fast results.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "résultats rapides"
           }
         }
       }
@@ -1123,6 +2289,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS restaure les fenêtres conservées avec leur position et leur taille, sur le bureau actif. Désactivé, le réglage système « Fermer les fenêtres à la fermeture d’une app » s’applique et l’app rouvre elle-même les widgets détachés. Quitter et conserver les fenêtres (⌥⌘Q) les conserve une fois."
+          }
+        }
+      }
+    },
+    "macOS uses it to open a Finder search window." : {
+      "comment" : "Known conflict of the Option-Command-Space shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS l’utilise pour ouvrir une fenêtre de recherche du Finder."
+          }
+        }
+      }
+    },
+    "macOS uses it to select the next input source, when that shortcut is on." : {
+      "comment" : "Known conflict of the Control-Option-Space shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS l’utilise pour choisir la source de saisie suivante, quand ce raccourci est activé."
+          }
+        }
+      }
+    },
+    "on toto, rerun the tests" : {
+      "comment" : "Placeholder of the typed transcript field: an example voice command in the language of the interface.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sur toto, relance les tests"
+          }
+        }
+      }
+    },
+    "standard results" : {
+      "comment" : "Voice Lab: the attempt did not use fast results.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "résultats standard"
+          }
+        }
+      }
+    },
+    "“%@”" : {
+      "comment" : "Voice Lab: a transcript, in quotation marks.\nVoice panel: the instruction understood, in quotation marks.\nVoice panel: what was heard, in quotation marks.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ »"
+          }
+        }
+      }
+    },
+    "“%@” could be %@. Say the full name." : {
+      "comment" : "Voice panel: several tasks match. The first argument is the word heard, the second lists task names.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %1$@ » peut être %2$@. Dis le nom complet."
           }
         }
       }
