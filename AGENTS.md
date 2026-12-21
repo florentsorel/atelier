@@ -2,7 +2,7 @@
 
 Atelier is a native macOS app for people who work with coding agents. Each task (a project, a branch, its agent sessions) owns a set of widgets: agent conversation, terminal, web preview, diff. The goal is to run several agents in parallel without losing track of which one needs you.
 
-Status: phase 0 is in progress. Spike 1 is done: the core package drives a Claude Code session, and the Session Lab window (Window menu) shows it. Spike 2 is done: the Spaces Lab window (Window menu) detaches widgets and shows what public APIs can do with Spaces, written up in `docs/phase-0/spaces.md`. Spike 3 (push-to-talk) comes next.
+Status: phase 0 is done, waiting for its gate. Spike 1 is done: the core package drives a Claude Code session, and the Session Lab window (Window menu) shows it. Spike 2 is done: the Spaces Lab window (Window menu) detaches widgets and shows what public APIs can do with Spaces, written up in `docs/phase-0/spaces.md`. Spike 3 is done: the Voice Lab window (Window menu) checks a held global shortcut, on-device recognition in French and English, and the routing of a transcript to a task, written up in `docs/phase-0/voice.md`.
 
 ## Product direction
 
@@ -43,7 +43,7 @@ Planned choices. Phase 0 exists to confirm the ones marked "to confirm".
 - Core: tasks, states, attention queue, event journal. Local storage in SQLite.
 - Terminal: SwiftTerm or libghostty (to confirm). Web preview: `WKWebView`.
 - Global shortcuts: Carbon `RegisterEventHotKey` (press and release, no Accessibility permission).
-- Voice: `SpeechAnalyzer`, on device (French to confirm).
+- Voice: the hold-to-talk gesture, the panel and the parser are confirmed. The recognizer is not settled: `SpeechAnalyzer` mishears English jargon and task names inside French, while Parakeet Ultra run by FluidAudio (a Swift package, Core ML), with the task names as custom vocabulary, did best and fastest on the same recordings, ahead of Whisper (`docs/phase-0/voice.md`). The Voice Lab already offers Parakeet through FluidAudio (Swift package, pinned) next to Apple Speech; the product's choice is made at the phase 0 gate. Record the Mac's built-in microphone: a Bluetooth headset's microphone takes seconds to open.
 - For agents: a `atelier` CLI and a local MCP server.
 
 Add a third-party dependency only when writing it ourselves is clearly worse, and say why in the PR.
@@ -91,7 +91,7 @@ Never write a comment that narrates the work or the conversation that led to the
 - Support Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
 - Every action exists as a menu item. Shortcuts are listed in one place and can be changed in Settings.
 - Windows remember their frame per task. Quitting and relaunching reopens detached widgets with their frame, on the active Space: no public API restores a window's Space (`docs/phase-0/spaces.md`).
-- Ask for a permission only at the moment it is needed, with the reason. Version 1 needs microphone and speech recognition, nothing else.
+- Ask for a permission only at the moment it is needed, with the reason. Version 1 needs the microphone, nothing else: `SpeechAnalyzer` asks for no speech recognition authorization.
 - Strings go through a String Catalog. English is the default language, French is provided.
 - No em dashes in UI copy, comments or docs.
 

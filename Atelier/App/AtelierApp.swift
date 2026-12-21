@@ -26,5 +26,11 @@ struct AtelierApp: App {
                 .frame(minWidth: 520, minHeight: 480)
         }
         .defaultSize(width: 620, height: 720)
+
+        Window("Voice Lab", id: "voice-lab") {
+            VoiceLabWindow()
+                .frame(minWidth: 520, minHeight: 480)
+        }
+        .defaultSize(width: 620, height: 760)
     }
 }
