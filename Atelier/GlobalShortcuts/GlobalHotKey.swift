@@ -15,7 +15,15 @@ final class GlobalHotKey {
     /// "Atlr", so that the handler only answers the app's own hot keys.
     private static let signature: OSType = 0x41_74_6C_72
 
-    init(keyCode: UInt32, modifiers: UInt32, onPress: @escaping () -> Void, onRelease: @escaping () -> Void) throws(GlobalHotKeyError) {
+    /// An exclusive hot key fails when another app holds the same keys, and then keeps them from
+    /// other apps. Without it, every app that registers the keys is called.
+    init(
+        keyCode: UInt32,
+        modifiers: UInt32,
+        isExclusive: Bool = false,
+        onPress: @escaping () -> Void,
+        onRelease: @escaping () -> Void = {}
+    ) throws(GlobalHotKeyError) {
         identifier = Self.nextIdentifier
         Self.nextIdentifier += 1
         self.onPress = onPress
@@ -38,7 +46,14 @@ final class GlobalHotKey {
         }
 
         let hotKeyID = EventHotKeyID(signature: Self.signature, id: identifier)
-        let registerStatus = RegisterEventHotKey(keyCode, modifiers, hotKeyID, GetApplicationEventTarget(), 0, &hotKeyRef)
+        let registerStatus = RegisterEventHotKey(
+            keyCode,
+            modifiers,
+            hotKeyID,
+            GetApplicationEventTarget(),
+            isExclusive ? OptionBits(kEventHotKeyExclusive) : 0,
+            &hotKeyRef
+        )
         guard registerStatus == noErr else {
             unregister()
             throw registerStatus == OSStatus(eventHotKeyExistsErr) ? .alreadyTaken : .registrationFailed(status: registerStatus)

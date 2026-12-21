@@ -2,7 +2,7 @@ import AtelierCore
 import SwiftUI
 
 /// Sample rows for the attention panel: each detached widget stands for a task that waits.
-struct AttentionPanelView: View {
+struct LabAttentionPanelView: View {
     let lab: SpacesLab
 
     var body: some View {

@@ -70,4 +70,28 @@ struct TranscriptTests {
 
         #expect(kinds(transcript) == [.permissionAnswered(request, allowed: false), .notice("The session ended.")])
     }
+
+    @Test func theAgentsLastTextIsItsQuestionUntilTheUserWrites() {
+        var transcript = Transcript()
+        #expect(transcript.lastAgentText == nil)
+
+        transcript.appendUser("Clean up the login")
+        #expect(transcript.lastAgentText == nil)
+
+        transcript.append(.assistant([.text("Looking."), .toolUse(listing)]))
+        transcript.append(.assistant([.text("Keep the old /login route?")]))
+        transcript.appendNotice("Turn ended")
+        #expect(transcript.lastAgentText == "Keep the old /login route?")
+
+        transcript.appendUser("Remove it")
+        #expect(transcript.lastAgentText == nil)
+    }
+
+    @Test func toolCallsAfterTheTextDoNotHideIt() {
+        var transcript = Transcript()
+
+        transcript.append(.assistant([.text("Running the tests."), .toolUse(listing)]))
+
+        #expect(transcript.lastAgentText == "Running the tests.")
+    }
 }

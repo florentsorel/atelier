@@ -1,9 +1,11 @@
 import AtelierCore
 import Observation
+import SwiftUI
 
-/// What the main window shows besides the tasks: its sheet and its confirmation.
+/// What the main window shows besides the tasks: its sidebar, its sheet and its confirmation.
 @Observable
 final class MainWindowState {
+    var columnVisibility = NavigationSplitViewVisibility.automatic
     var isCreatingTask = false
     /// The task the user asked to archive, until they confirm.
     var taskToArchive: TaskID?

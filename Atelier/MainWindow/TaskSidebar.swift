@@ -5,13 +5,15 @@ import SwiftUI
 struct TaskSidebar: View {
     @Bindable var library: TaskLibrary
     @Bindable var window: MainWindowState
+    let shortcuts: GlobalShortcuts
 
     var body: some View {
+        let numbers = TaskNumbers(library.visibleTasks)
         List(selection: $library.selection) {
             ForEach(TaskListGroup.grouped(library.visibleTasks)) { section in
                 Section {
                     ForEach(section.tasks) { task in
-                        TaskRow(task: task)
+                        TaskRow(task: task, shortcutSymbols: shortcutSymbols(of: task, in: numbers))
                             .tag(task.id)
                             .contextMenu { TaskActions(library: library, window: window, taskID: task.id) }
                     }
@@ -46,5 +48,13 @@ struct TaskSidebar: View {
             }
         }
         .navigationSplitViewColumnWidth(min: 200, ideal: 232, max: 320)
+    }
+
+    private func shortcutSymbols(of task: AtelierTask, in numbers: TaskNumbers) -> String? {
+        guard let number = numbers.number(of: task.id),
+              let shortcut = AppShortcuts.global(.task(number: number)),
+              shortcuts.problem(for: shortcut.action) == nil
+        else { return nil }
+        return shortcut.symbols
     }
 }

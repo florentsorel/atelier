@@ -26,6 +26,16 @@ public struct AttentionQueue: Sendable, Equatable {
         tasks.first
     }
 
+    /// The task to go to from `current`: the one after it in the queue, back to the head after
+    /// the last. When `current` is not in the queue, or the user is not looking at a task,
+    /// the head comes first, because it is the one that waits the most.
+    public func next(after current: TaskID?) -> AtelierTask? {
+        guard let current, let index = tasks.firstIndex(where: { $0.id == current }) else {
+            return next
+        }
+        return tasks[(index + 1) % tasks.count]
+    }
+
     /// Lower comes first, `nil` keeps the task out of the queue.
     ///
     /// Permissions come first: the agent is blocked in the middle of its turn until the user

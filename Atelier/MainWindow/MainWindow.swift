@@ -4,10 +4,14 @@ import SwiftUI
 struct MainWindow: View {
     @Bindable var library: TaskLibrary
     @Bindable var window: MainWindowState
+    let navigator: TaskNavigator
+    let shortcuts: GlobalShortcuts
+
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        NavigationSplitView {
-            TaskSidebar(library: library, window: window)
+        NavigationSplitView(columnVisibility: $window.columnVisibility) {
+            TaskSidebar(library: library, window: window, shortcuts: shortcuts)
         } detail: {
             if let task = library.selectedTask {
                 AgentWidget(task: task, library: library)
@@ -48,6 +52,12 @@ struct MainWindow: View {
             Button(String(localized: "OK", comment: "Dismisses an alert.")) {}
         } message: { problem in
             Text(problem.message)
+        }
+        .background {
+            WindowReader { navigator.window = $0 }
+        }
+        .onAppear {
+            navigator.openWindow = openWindow
         }
         .task {
             await library.load()
