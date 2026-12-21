@@ -17,6 +17,8 @@ actor VoiceTranscriber {
     private var capture: MicrophoneCapture?
     private var results: Task<String, any Error>?
     private var levels: Task<Void, Never>?
+    /// Counts the attempts, so that a finishing attempt does not clear the state of the next one.
+    private var attempt = 0
 
     init() {
         (updates, updatesContinuation) = AsyncStream.makeStream(of: Update.self, bufferingPolicy: .bufferingNewest(64))
@@ -25,6 +27,7 @@ actor VoiceTranscriber {
     /// Loads the model for the language and starts recording. Returns once audio flows.
     func start(locale: Locale, contextualStrings: [String], fastResults: Bool, device: AudioInputDevice?, savingTo fileURL: URL? = nil) async throws(VoiceCaptureError) {
         await cancel()
+        attempt += 1
         let tag = locale.identifier(.bcp47)
         guard let supported = await SpeechTranscriber.supportedLocale(equivalentTo: locale) else {
             throw .languageUnsupported(languageTag: tag)
@@ -90,9 +93,14 @@ actor VoiceTranscriber {
     /// Stops recording and waits for the recognizer to finalize the words already heard.
     func finish() async throws(VoiceCaptureError) -> String {
         guard let analyzer, let results else { return "" }
+        let current = attempt
         capture?.stop()
         capture = nil
-        defer { reset() }
+        defer {
+            if attempt == current {
+                reset()
+            }
+        }
         do {
             try await analyzer.finalizeAndFinishThroughEndOfInput()
             return try await results.value.trimmingCharacters(in: .whitespacesAndNewlines)

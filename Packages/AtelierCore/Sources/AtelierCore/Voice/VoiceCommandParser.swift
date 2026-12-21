@@ -29,7 +29,7 @@ public struct VoiceCommandParser: Sendable {
         let spoken = Array(words[(introducer + 1)...])
         let heard = String(transcript[spoken[0].range])
 
-        let matches = taskNames.compactMap { bestMatch(for: $0, in: spoken) }
+        let matches = taskNames.compactMap { bestMatch(for: $0, in: spoken, of: transcript) }
         guard let best = matches.min(by: { $0.ranks(before: $1) }) else {
             return .noTaskUnderstood(.unknownTask(heard: heard))
         }
@@ -67,8 +67,9 @@ public struct VoiceCommandParser: Sendable {
     }
 
     /// Compares the task name with the first one, two, three… spoken words joined together, which
-    /// also catches a name heard as two words ("to to") or spelled out ("billing a p i").
-    private func bestMatch(for taskName: String, in spoken: [SpokenWord]) -> Match? {
+    /// also catches a name heard as two words ("to to") or spelled out ("billing a p i"). A name
+    /// never runs over sentence punctuation: in "on atelier, core tests fail" the task is "atelier".
+    private func bestMatch(for taskName: String, in spoken: [SpokenWord], of transcript: String) -> Match? {
         let nameWords = SpokenWord.words(in: taskName).map(\.folded)
         let key = nameWords.joined()
         guard key.isEmpty == false else { return nil }
@@ -76,6 +77,9 @@ public struct VoiceCommandParser: Sendable {
         var best: Match?
         var joined = ""
         for count in 1...min(spoken.count, nameWords.count + Self.extraWords) {
+            if count > 1, Self.isSentenceBreak(in: transcript, between: spoken[count - 2], and: spoken[count - 1]) {
+                break
+            }
             joined += spoken[count - 1].folded
             let distance = EditDistance.between(joined, key)
             guard distance <= tolerance else { continue }
@@ -85,6 +89,12 @@ public struct VoiceCommandParser: Sendable {
             }
         }
         return best
+    }
+
+    private static let sentencePunctuation = CharacterSet(charactersIn: ",.;:?!…")
+
+    private static func isSentenceBreak(in transcript: String, between previous: SpokenWord, and next: SpokenWord) -> Bool {
+        transcript[previous.range.upperBound..<next.range.lowerBound].unicodeScalars.contains { sentencePunctuation.contains($0) }
     }
 
     /// How many more spoken words than the name has words can make up the name.

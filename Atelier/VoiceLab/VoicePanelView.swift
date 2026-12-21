@@ -96,6 +96,13 @@ struct VoicePanelView: View {
                     Text("Recognizing the last words…", comment: "Voice panel hint after the shortcut is released.")
                 } else {
                     Text("Release to finish", comment: "Voice panel hint while the shortcut is held.")
+                    Spacer()
+                    Button(role: .cancel) {
+                        lab.cancel()
+                    } label: {
+                        Text("Cancel", comment: "Voice panel button that stops listening or drops the understood command.")
+                    }
+                    .controlSize(.small)
                 }
             }
             .font(.callout)
@@ -125,7 +132,7 @@ struct VoicePanelView: View {
                 Button(role: .cancel) {
                     lab.cancel()
                 } label: {
-                    Text("Cancel", comment: "Voice panel button that drops the understood command.")
+                    Text("Cancel", comment: "Voice panel button that stops listening or drops the understood command.")
                 }
                 .keyboardShortcut(.cancelAction)
                 Spacer()

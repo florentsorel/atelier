@@ -325,7 +325,7 @@
       }
     },
     "Cancel" : {
-      "comment" : "Voice panel button that drops the understood command.",
+      "comment" : "Voice panel button that stops listening or drops the understood command.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -1831,6 +1831,17 @@
         }
       }
     },
+    "Stopped listening after a minute: the shortcut's release never arrived." : {
+      "comment" : "Voice Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écoute arrêtée après une minute : le relâchement du raccourci n’est jamais arrivé."
+          }
+        }
+      }
+    },
     "Task Names" : {
       "comment" : "Voice Lab field listing the sample task names.",
       "localizations" : {
@@ -1970,6 +1981,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le panneau s’affiche au-dessus des apps en plein écran, même sans les réglages de fenêtre prévus pour cela. Cette option le masque tant qu’une fenêtre couvre tout un écran."
+          }
+        }
+      }
+    },
+    "The recording could not be written." : {
+      "comment" : "Voice Lab journal line.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’enregistrement n’a pas pu être écrit."
           }
         }
       }

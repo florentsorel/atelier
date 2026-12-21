@@ -13,6 +13,9 @@ actor ParakeetTranscriber {
     private let updatesContinuation: AsyncStream<VoiceTranscriber.Update>.Continuation
 
     private var manager: AsrManager?
+    private var loading: Task<AsrManager, any Error>?
+    /// Counts the attempts, so that a finishing attempt does not clear the state of the next one.
+    private var attempt = 0
     private var capture: MicrophoneCapture?
     private var samples: [Float] = []
     private var collecting: Task<Void, Never>?
@@ -53,12 +56,17 @@ actor ParakeetTranscriber {
         guard Self.isDownloaded else {
             throw .modelNotInstalled(languageTag: "Parakeet")
         }
-        do {
+        let loading = self.loading ?? Task {
             let models = try await AsrModels.load(from: AsrModels.defaultCacheDirectory(for: Self.version), version: Self.version)
             let manager = AsrManager(config: .default)
             try await manager.loadModels(models)
-            self.manager = manager
+            return manager
+        }
+        self.loading = loading
+        do {
+            manager = try await loading.value
         } catch {
+            self.loading = nil
             throw .recognizerFailed(reason: error.localizedDescription)
         }
     }
@@ -67,6 +75,7 @@ actor ParakeetTranscriber {
 
     func start(language: VoiceCommandLanguage, vocabulary: [String], device: AudioInputDevice?, savingTo fileURL: URL?) async throws(VoiceCaptureError) {
         await cancel()
+        attempt += 1
         try await prepare()
         guard let manager else { return }
         await manager.setCustomVocabulary(vocabulary.map { CustomVocabularyTerm(text: $0) })
@@ -97,7 +106,7 @@ actor ParakeetTranscriber {
         partials = Task {
             while Task.isCancelled == false {
                 try? await Task.sleep(for: Self.partialInterval)
-                guard Task.isCancelled == false, let text = await transcribeSoFar() else { continue }
+                guard Task.isCancelled == false, let text = await transcribeSoFar(), Task.isCancelled == false else { continue }
                 updates.yield(.partial(text))
             }
         }
@@ -106,16 +115,21 @@ actor ParakeetTranscriber {
     /// Stops recording and transcribes everything that was said.
     func finish() async throws(VoiceCaptureError) -> String {
         guard let manager, capture != nil else { return "" }
+        let current = attempt
         capture?.stop()
         capture = nil
         partials?.cancel()
         await partials?.value
         await collecting?.value
-        defer { reset() }
-        guard samples.isEmpty == false else { return "" }
+        let recorded = samples
+        let language = language
+        if attempt == current {
+            reset()
+        }
+        guard recorded.isEmpty == false else { return "" }
         do {
             var state = TdtDecoderState.make()
-            let result = try await manager.transcribe(samples, decoderState: &state, language: language)
+            let result = try await manager.transcribe(recorded, decoderState: &state, language: language)
             return result.text.trimmingCharacters(in: .whitespacesAndNewlines)
         } catch {
             throw .recognizerFailed(reason: error.localizedDescription)

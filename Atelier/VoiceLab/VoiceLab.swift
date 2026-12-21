@@ -113,6 +113,11 @@ final class VoiceLab {
     @ObservationIgnored private var updates: Task<Void, Never>?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var recordingURL: URL?
+    /// Counts the attempts, so that a result or a timer of an older attempt never acts on a newer one.
+    @ObservationIgnored private var attempt = 0
+    /// The engine an attempt started with, which finishes it even if the picker changed meanwhile.
+    @ObservationIgnored private var attemptEngine = RecognitionEngine.apple
+    @ObservationIgnored private var listeningLimit: Task<Void, Never>?
 
     private static let shortcutEnabledKey = "VoiceLab.shortcutEnabled"
     private static let shortcutKey = "VoiceLab.shortcut"
@@ -120,6 +125,9 @@ final class VoiceLab {
     private static let builtInMicrophoneKey = "VoiceLab.prefersBuiltInMicrophone"
     private static let engineKey = "VoiceLab.engine"
     private static let maximumEvents = 200
+    /// Ends an attempt whose key release never arrived (screen locked, secure input), which would
+    /// otherwise keep the microphone open.
+    private static let maximumListening = Duration.seconds(60)
     static let levelHistoryCount = 24
     private static let logger = Logger(subsystem: "local.atelier.Atelier", category: "VoiceLab")
 
@@ -159,6 +167,9 @@ final class VoiceLab {
     }
 
     private func updateShortcutRegistration() {
+        if isKeyDown {
+            keyReleased()
+        }
         hotKey?.unregister()
         hotKey = nil
         shortcutProblem = nil
@@ -206,9 +217,10 @@ final class VoiceLab {
             localized: "Confirmed on screen: \(command.taskName), “\(command.instruction)”. The lab sends nothing.",
             comment: "Voice Lab journal line. The first argument is a task name, the second the instruction."
         ))
+        let confirmedAttempt = attempt
         Task {
             try? await Task.sleep(for: .seconds(2))
-            if case .confirmed = session.phase {
+            if attempt == confirmedAttempt, case .confirmed = session.phase {
                 apply(.cancelled)
             }
         }
@@ -226,20 +238,28 @@ final class VoiceLab {
         guard let effect, isSimulating == false else { return }
         switch effect {
         case .startCapture:
+            attempt += 1
+            let current = attempt
             pressedAt = .now
             pressToRecording = nil
-            capture = Task { await startCapture() }
+            capture = Task { await startCapture(attempt: current) }
+            limitListening(of: current)
         case .finishCapture:
+            listeningLimit?.cancel()
+            let current = attempt
             let releasedAt = ContinuousClock.now
             let started = capture
             Task {
                 await started?.value
-                await finishCapture(releasedAt: releasedAt)
+                await finishCapture(attempt: current, releasedAt: releasedAt)
             }
         case .cancelCapture:
+            listeningLimit?.cancel()
+            let current = attempt
             let started = capture
             Task {
                 await started?.value
+                guard attempt == current else { return }
                 await transcriber.cancel()
                 await parakeet.cancel()
                 listeningSince = nil
@@ -247,11 +267,23 @@ final class VoiceLab {
         }
     }
 
-    private func startCapture() async {
+    private func limitListening(of current: Int) {
+        listeningLimit?.cancel()
+        listeningLimit = Task {
+            try? await Task.sleep(for: Self.maximumListening)
+            guard Task.isCancelled == false, attempt == current, case .listening = session.phase else { return }
+            record(String(localized: "Stopped listening after a minute: the shortcut's release never arrived.", comment: "Voice Lab journal line."))
+            isKeyDown = false
+            apply(.keyReleased)
+        }
+    }
+
+    private func startCapture(attempt current: Int) async {
         if microphoneAccess == .notDetermined {
             record(String(localized: "Asking for the microphone.", comment: "Voice Lab journal line."))
             microphoneAccess = await MicrophoneAccess.request()
             record(String(localized: "Microphone: \(microphoneAccess.title).", comment: "Voice Lab journal line. The argument is the permission status."))
+            guard attempt == current else { return }
             // The prompt took the key's release with it: the user answered instead of speaking.
             guard microphoneAccess == .granted, case .listening = session.phase else {
                 apply(.failed(microphoneAccess == .granted ? .nothingHeard : .microphoneDenied))
@@ -265,12 +297,14 @@ final class VoiceLab {
         do {
             let device = prefersBuiltInMicrophone ? (AudioInputDevice.builtIn ?? AudioInputDevice.systemDefault) : AudioInputDevice.systemDefault
             recordingURL = keepsRecordings ? newRecordingURL() : nil
+            attemptEngine = engine
             switch engine {
             case .apple:
                 try await transcriber.start(locale: language.locale, contextualStrings: parser.recognitionHints + vocabulary, fastResults: usesFastResults, device: device, savingTo: recordingURL)
             case .parakeet:
                 try await parakeet.start(language: language, vocabulary: taskNames + vocabulary, device: device, savingTo: recordingURL)
             }
+            guard attempt == current else { return }
             listeningSince = .now
             if let pressedAt {
                 pressToRecording = .now - pressedAt
@@ -278,18 +312,21 @@ final class VoiceLab {
             let microphone = device?.name ?? "?"
             record(String(localized: "Recording from \(microphone).", comment: "Voice Lab journal line. The argument is the name of the microphone, such as MacBook Pro Microphone."))
         } catch {
+            guard attempt == current else { return }
             record(String(localized: "Could not listen: \(PushToTalkFailure(error).message)", comment: "Voice Lab journal line. The argument is the reason."))
             apply(.failed(PushToTalkFailure(error)))
         }
     }
 
-    private func finishCapture(releasedAt: ContinuousClock.Instant) async {
-        guard case .recognizing = session.phase else { return }
+    private func finishCapture(attempt current: Int, releasedAt: ContinuousClock.Instant) async {
+        guard attempt == current, case .recognizing = session.phase else { return }
+        let engine = attemptEngine
         do {
             let transcript = switch engine {
             case .apple: try await transcriber.finish()
             case .parakeet: try await parakeet.finish()
             }
+            guard attempt == current else { return }
             let latency = ContinuousClock.now - releasedAt
             listeningSince = nil
             let routing = parser.route(transcript)
@@ -311,6 +348,7 @@ final class VoiceLab {
                 comment: "Voice Lab journal line. The first argument is the transcript, the second a duration."
             ))
         } catch {
+            guard attempt == current else { return }
             listeningSince = nil
             apply(.failed(PushToTalkFailure(error)))
         }
@@ -338,9 +376,13 @@ final class VoiceLab {
         return Self.recordingsFolder.appending(component: "\(name) \(language.rawValue).wav")
     }
 
-    /// Writes Apple's transcript next to the audio, with the same name.
+    /// Writes the transcript next to the audio, with the same name.
     private func saveTranscriptNextToRecording(_ transcript: String) {
         guard let recordingURL else { return }
+        guard FileManager.default.fileExists(atPath: recordingURL.path(percentEncoded: false)) else {
+            record(String(localized: "The recording could not be written.", comment: "Voice Lab journal line."))
+            return
+        }
         let textURL = recordingURL.deletingPathExtension().appendingPathExtension("txt")
         try? Data((transcript + "\n").utf8).write(to: textURL)
         record(String(localized: "Saved the recording as “\(recordingURL.lastPathComponent)”.", comment: "Voice Lab journal line. The argument is a file name."))

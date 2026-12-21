@@ -1,4 +1,5 @@
 import AVFoundation
+import os
 
 /// Records an input device and hands its audio to a recognizer, converted to the format the
 /// recognizer asks for and wrapped the way it takes it, along with a level for the panel's meter.
@@ -39,7 +40,7 @@ nonisolated final class MicrophoneCapture {
         finishInputs = { inputsContinuation.finish() }
         self.levelsContinuation = levelsContinuation
 
-        let file = fileURL.flatMap { try? AVAudioFile(forWriting: $0, settings: analyzerFormat.settings, commonFormat: analyzerFormat.commonFormat, interleaved: analyzerFormat.isInterleaved) }
+        let file = fileURL.flatMap { Self.recording(at: $0, format: analyzerFormat) }
         let ratio = analyzerFormat.sampleRate / inputFormat.sampleRate
         input.installTap(onBus: 0, bufferSize: 1024, format: inputFormat) { buffer, _ in
             levelsContinuation.yield(Self.level(of: buffer))
@@ -70,6 +71,17 @@ nonisolated final class MicrophoneCapture {
             throw .microphoneUnavailable(reason: error.localizedDescription)
         }
         return (inputs, levels)
+    }
+
+    private static let logger = Logger(subsystem: "local.atelier.Atelier", category: "Microphone")
+
+    private static func recording(at url: URL, format: AVAudioFormat) -> AVAudioFile? {
+        do {
+            return try AVAudioFile(forWriting: url, settings: format.settings, commonFormat: format.commonFormat, interleaved: format.isInterleaved)
+        } catch {
+            logger.error("Could not create the recording: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
     }
 
     func stop() {

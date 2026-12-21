@@ -5,7 +5,7 @@ import Speech
 enum SpeechModelCatalog {
     /// `AssetInventory.status(forModules:)` answers "supported" even for an installed model on
     /// macOS 27.2, so the list of installed locales and the need for an installation request are
-    /// used instead.
+    /// used instead. Go back to `status(forModules:)` once it reports installed models.
     static func status(for locale: Locale) async -> SpeechModelStatus {
         guard let supported = await SpeechTranscriber.supportedLocale(equivalentTo: locale) else {
             return .unsupported

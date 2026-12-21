@@ -151,4 +151,21 @@ struct VoiceCommandParserTests {
         #expect(parser.route("Sur atelier corps, relance les tests.") == .noTaskUnderstood(.ambiguousTask(heard: "atelier", candidates: ["atelier", "atelier-core"])))
         #expect(parser.route("Sur atelier, relance les tests.") == .command(VoiceCommand(taskName: "atelier", instruction: "relance les tests")))
     }
+
+    @Test(arguments: [
+        ("on atelier, core tests fail", "atelier", "core tests fail"),
+        ("sur atelier, core data plante", "atelier", "core data plante"),
+        ("on atelier core, rerun the tests", "atelier-core", "rerun the tests"),
+    ])
+    func taskNameStopsAtSentencePunctuation(transcript: String, task: String, instruction: String) {
+        let language: VoiceCommandLanguage = transcript.hasPrefix("sur") ? .french : .english
+        #expect(route(transcript, language) == command(task, instruction))
+    }
+
+    @Test func longerNameIsNotJoinedAcrossAComma() {
+        let english = VoiceCommandParser(taskNames: ["docs", "docs-site", "front", "frontend"], language: .english)
+        #expect(english.route("on docs, site is down") == .command(VoiceCommand(taskName: "docs", instruction: "site is down")))
+        #expect(english.route("on front, end the build") == .command(VoiceCommand(taskName: "front", instruction: "end the build")))
+        #expect(english.route("on docs site, it is down") == .command(VoiceCommand(taskName: "docs-site", instruction: "it is down")))
+    }
 }

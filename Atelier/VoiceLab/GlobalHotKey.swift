@@ -45,8 +45,11 @@ final class GlobalHotKey {
         }
     }
 
-    /// Must be called before the hot key is released: the event handler holds an unretained
-    /// reference to it.
+    /// The event handler holds an unretained reference to the hot key, so it goes with it.
+    isolated deinit {
+        unregister()
+    }
+
     func unregister() {
         if let hotKeyRef {
             UnregisterEventHotKey(hotKeyRef)
