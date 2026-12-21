@@ -2,7 +2,7 @@
 
 Atelier is a native macOS app for people who work with coding agents. Each task (a project, a branch, its agent sessions) owns a set of widgets: agent conversation, terminal, web preview, diff. The goal is to run several agents in parallel without losing track of which one needs you.
 
-Status: phase 0 is done. Phase 1 has started: the core model and its storage are done (`Packages/AtelierCore`: `AtelierTask`, `TaskState`, `TaskStateMachine`, `AttentionQueue`, the event journal and `TaskStore` on SQLite). No screen uses them yet. Phase 0 left three spikes, each with a window in the Window menu: the Session Lab drives a Claude Code session, the Spaces Lab detaches widgets and shows what public APIs can do with Spaces (`docs/phase-0/spaces.md`), and the Voice Lab checks a held global shortcut, on-device recognition in French and English, and the routing of a transcript to a task (`docs/phase-0/voice.md`).
+Status: phase 0 is done. Phase 1, steps 1 and 2 are done. Step 1 is the core model and its storage (`Packages/AtelierCore`: `AtelierTask`, `TaskState`, `TaskStateMachine`, `AttentionQueue`, the event journal and `TaskStore` on SQLite). Step 2 is the main window: the task list grouped by state, the New Task sheet, a Git worktree per task under the app's data folder, the agent widget (conversation, permissions, Interrupt and Stop) and the Task menu. Next is step 3: the attention panel, the menu bar item and global shortcuts. Phase 0 left three spikes, each with a window in the Window menu: the Session Lab drives a Claude Code session, the Spaces Lab detaches widgets and shows what public APIs can do with Spaces (`docs/phase-0/spaces.md`), and the Voice Lab checks a held global shortcut, on-device recognition in French and English, and the routing of a transcript to a task (`docs/phase-0/voice.md`).
 
 ## Product direction
 
@@ -93,6 +93,8 @@ Never write a comment that narrates the work or the conversation that led to the
 - Windows remember their frame per task. Quitting and relaunching reopens detached widgets with their frame, on the active Space: no public API restores a window's Space (`docs/phase-0/spaces.md`).
 - Ask for a permission only at the moment it is needed, with the reason. Version 1 needs the microphone, nothing else: `SpeechAnalyzer` asks for no speech recognition authorization.
 - Strings go through a String Catalog. English is the default language, French is provided.
+- The app keeps its data in `~/Library/Application Support/local.atelier.Atelier` (`Atelier.sqlite`, and `Worktrees/` for the task worktrees). To try the app without touching that data, launch it with `-AtelierDataFolder <folder>`.
+- Keyboard shortcuts are listed in `Atelier/App/AppShortcuts.swift`. Menu items and buttons take their shortcut from there; only the default and cancel actions of a dialog use `.defaultAction` and `.cancelAction` directly.
 - No em dashes in UI copy, comments or docs.
 
 ## Safety rules of the product

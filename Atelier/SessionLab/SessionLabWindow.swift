@@ -31,7 +31,7 @@ struct SessionLabWindow: View {
 
     private var transcript: some View {
         ScrollViewReader { proxy in
-            List(model.transcript) { entry in
+            List(model.transcript.entries) { entry in
                 TranscriptRow(entry: entry)
                     .id(entry.id)
             }
@@ -40,7 +40,7 @@ struct SessionLabWindow: View {
                     emptyState
                 }
             }
-            .onChange(of: model.transcript.last?.id) { _, last in
+            .onChange(of: model.transcript.entries.last?.id) { _, last in
                 if let last {
                     proxy.scrollTo(last, anchor: .bottom)
                 }
@@ -106,7 +106,7 @@ struct SessionLabWindow: View {
                     .disabled(model.isRunning == false)
                     .onSubmit { Task { await model.send() } }
                 Button("Send") { Task { await model.send() } }
-                    .keyboardShortcut(.return, modifiers: .command)
+                    .keyboardShortcut(AppShortcuts.sendMessage)
                     .disabled(model.canSend == false)
             }
         }
@@ -129,7 +129,7 @@ struct SessionLabWindow: View {
                 .disabled(model.isRunning)
             if model.isRunning {
                 Button("Interrupt", systemImage: "pause") { Task { await model.interrupt() } }
-                    .keyboardShortcut(".", modifiers: .command)
+                    .keyboardShortcut(AppShortcuts.interruptTurn)
                     .disabled(model.canInterrupt == false)
                 Button("Stop Session", systemImage: "stop") { Task { await model.stop() } }
             } else {

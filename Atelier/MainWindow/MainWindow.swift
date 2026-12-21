@@ -1,23 +1,88 @@
+import AtelierCore
 import SwiftUI
 
 struct MainWindow: View {
+    @Bindable var library: TaskLibrary
+    @Bindable var window: MainWindowState
+
     var body: some View {
         NavigationSplitView {
-            List {}
-                .overlay {
-                    ContentUnavailableView("No Tasks", systemImage: "tray")
-                }
-                .navigationSplitViewColumnWidth(min: 200, ideal: 232, max: 320)
+            TaskSidebar(library: library, window: window)
         } detail: {
-            ContentUnavailableView(
-                "No Task Selected",
-                systemImage: "sidebar.left",
-                description: Text("Tasks and their agent sessions will show up here.")
-            )
+            if let task = library.selectedTask {
+                AgentWidget(task: task, library: library)
+                    .id(task.id)
+                    .navigationTitle(task.name)
+                    .toolbar(removing: .title)
+                    .toolbar { TaskToolbar(task: task, library: library, window: window) }
+            } else {
+                ContentUnavailableView {
+                    Label(String(localized: "No Task Selected", comment: "Detail title when no task is selected."), systemImage: "sidebar.left")
+                } description: {
+                    Text("Choose a task in the sidebar, or create one with New Task.", comment: "Detail explanation when no task is selected.")
+                }
+                .navigationTitle("Atelier")
+            }
+        }
+        .sheet(isPresented: $window.isCreatingTask) {
+            NewTaskSheet(library: library)
+        }
+        .confirmationDialog(
+            archiveTitle,
+            isPresented: isConfirmingArchive,
+            titleVisibility: .visible
+        ) {
+            Button(String(localized: "Archive", comment: "Confirms archiving a task.")) {
+                guard let id = window.taskToArchive else { return }
+                Task { await library.archive(id) }
+            }
+            Button(String(localized: "Cancel", comment: "Cancels archiving a task."), role: .cancel) {}
+        } message: {
+            Text(archiveMessage)
+        }
+        .alert(
+            library.alert?.title ?? "",
+            isPresented: isShowingAlert,
+            presenting: library.alert
+        ) { _ in
+            Button(String(localized: "OK", comment: "Dismisses an alert.")) {}
+        } message: { problem in
+            Text(problem.message)
+        }
+        .task {
+            await library.load()
         }
     }
-}
 
-#Preview {
-    MainWindow()
+    private var isConfirmingArchive: Binding<Bool> {
+        Binding {
+            window.taskToArchive != nil
+        } set: { isPresented in
+            if isPresented == false {
+                window.taskToArchive = nil
+            }
+        }
+    }
+
+    private var isShowingAlert: Binding<Bool> {
+        Binding {
+            library.alert != nil
+        } set: { isPresented in
+            if isPresented == false {
+                library.alert = nil
+            }
+        }
+    }
+
+    private var archiveTitle: String {
+        let name = window.taskToArchive.flatMap(library.task)?.name ?? ""
+        return String(localized: "Archive “\(name)”?", comment: "Title of the archive confirmation. The argument is the task name.")
+    }
+
+    private var archiveMessage: String {
+        let isRunning = window.taskToArchive.map { library.conversation(for: $0).isRunning } ?? false
+        let base = String(localized: "The task leaves the list. Its branch, worktree and history stay on this Mac.", comment: "Message of the archive confirmation.")
+        guard isRunning else { return base }
+        return String(localized: "Its agent is running and will be stopped.", comment: "Added to the archive confirmation when the agent runs.") + " " + base
+    }
 }

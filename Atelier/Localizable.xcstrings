@@ -1,6 +1,39 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ could not be opened: %@" : {
+      "comment" : "Shown when the task database cannot be opened. Arguments: the file path and SQLite's message.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ n’a pas pu être ouvert : %2$@"
+          }
+        }
+      }
+    },
+    "%@ failed: %@" : {
+      "comment" : "Shown when a git command fails. Arguments: the command and Git's message.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ a échoué : %2$@"
+          }
+        }
+      }
+    },
+    "%@ is not in a Git repository. Choose the folder of a Git project." : {
+      "comment" : "Shown when the chosen project folder is not a Git repository. The argument is the folder.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’est pas dans un dépôt Git. Choisis le dossier d’un projet Git."
+          }
+        }
+      }
+    },
     "%@ is now %@." : {
       "comment" : "Spaces Lab journal line. The second argument says where the window is.",
       "localizations" : {
@@ -52,6 +85,80 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld appuis, %2$lld relâchements"
+          }
+        }
+      }
+    },
+    "%lld tasks could not be read and are not shown. A newer version of Atelier may have written them. They stay in the file." : {
+      "comment" : "Alert message when stored tasks are skipped. The argument is how many.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld task could not be read and is not shown. A newer version of Atelier may have written it. It stays in the file."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tasks could not be read and are not shown. A newer version of Atelier may have written them. They stay in the file."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tâche n’a pas pu être lue et n’est pas affichée. Une version plus récente d’Atelier l’a peut-être écrite. Elle reste dans le fichier."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tâches n’ont pas pu être lues et ne sont pas affichées. Une version plus récente d’Atelier les a peut-être écrites. Elles restent dans le fichier."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "< 1 min" : {
+      "comment" : "Time in a state, shorter than a minute.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "< 1 min"
+          }
+        }
+      }
+    },
+    "A task runs an agent on a branch of its own." : {
+      "comment" : "Empty task list explanation.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une tâche fait travailler un agent sur sa propre branche."
+          }
+        }
+      }
+    },
+    "A value could not be stored (%@: %@)." : {
+      "comment" : "Shown when a task value cannot be written. Arguments: the column and the reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une valeur n’a pas pu être enregistrée (%1$@ : %2$@)."
           }
         }
       }
@@ -151,6 +258,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reconnaissance Apple"
+          }
+        }
+      }
+    },
+    "Archive" : {
+      "comment" : "Confirms archiving a task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiver"
+          }
+        }
+      }
+    },
+    "Archive the task" : {
+      "comment" : "Help tag of the toolbar Archive button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiver la tâche"
+          }
+        }
+      }
+    },
+    "Archive “%@”?" : {
+      "comment" : "Title of the archive confirmation. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiver « %@ » ?"
+          }
+        }
+      }
+    },
+    "Archive…" : {
+      "comment" : "Menu item that archives a task after a confirmation.\nToolbar button that archives the task after a confirmation.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiver…"
           }
         }
       }
@@ -280,6 +431,17 @@
         }
       }
     },
+    "Branch" : {
+      "comment" : "New Task field: the Git branch.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branche"
+          }
+        }
+      }
+    },
     "Bring %@ to This Space" : {
       "comment" : "Accessibility label of the Bring Here button.",
       "localizations" : {
@@ -346,6 +508,17 @@
         }
       }
     },
+    "Choose" : {
+      "comment" : "Open panel button that picks the project folder.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir"
+          }
+        }
+      }
+    },
     "Choose Folder…" : {
       "comment" : "Button that opens a panel to choose the folder Claude Code runs in.",
       "localizations" : {
@@ -364,6 +537,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisir un dossier"
+          }
+        }
+      }
+    },
+    "Choose a task in the sidebar, or create one with New Task." : {
+      "comment" : "Detail explanation when no task is selected.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis une tâche dans la barre latérale, ou crées-en une avec Nouvelle tâche."
+          }
+        }
+      }
+    },
+    "Choose the folder of a Git project." : {
+      "comment" : "Open panel message when picking the project folder.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis le dossier d’un projet Git."
+          }
+        }
+      }
+    },
+    "Choose…" : {
+      "comment" : "Opens a panel to choose the project folder.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir…"
+          }
+        }
+      }
+    },
+    "Claude Code" : {
+      "comment" : "Under the message field: the agent, before it reports its model.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code"
+          }
+        }
+      }
+    },
+    "Claude Code Is Ready" : {
+      "comment" : "Shown when the agent runs and no message was sent yet.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code est prêt"
           }
         }
       }
@@ -397,6 +625,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code est introuvable. Installe-le, puis vérifie que la commande claude fonctionne dans Terminal."
+          }
+        }
+      }
+    },
+    "Claude Code · %@" : {
+      "comment" : "Under the message field: the agent and its model.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code · %@"
           }
         }
       }
@@ -485,6 +724,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’enregistrer %1$@ : %2$@"
+          }
+        }
+      }
+    },
+    "Create" : {
+      "comment" : "Creates the task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer"
+          }
+        }
+      }
+    },
+    "Creating the worktree, then starting Claude Code…" : {
+      "comment" : "Shown while a task is launched for the first time.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Création du worktree, puis lancement de Claude Code…"
           }
         }
       }
@@ -764,6 +1025,17 @@
         }
       }
     },
+    "Failed" : {
+      "comment" : "A tool call that returned an error.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec"
+          }
+        }
+      }
+    },
     "Failed: %@" : {
       "comment" : "Speech model status after an error. The argument is the system's reason.",
       "localizations" : {
@@ -793,6 +1065,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Français"
+          }
+        }
+      }
+    },
+    "Git could not be launched: %@" : {
+      "comment" : "Shown when running git fails. The argument is the system's reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git n’a pas pu être lancé : %@"
+          }
+        }
+      }
+    },
+    "Git was not found. Install the Xcode Command Line Tools, then try again." : {
+      "comment" : "Shown when the git command cannot be found.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git est introuvable. Installe les outils en ligne de commande de Xcode, puis réessaie."
           }
         }
       }
@@ -918,6 +1212,28 @@
         }
       }
     },
+    "Interrupt the turn" : {
+      "comment" : "Help tag of the toolbar Interrupt button.\nHelp tag of the composer's Interrupt button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompre le tour"
+          }
+        }
+      }
+    },
+    "Its agent is running and will be stopped." : {
+      "comment" : "Added to the archive confirmation when the agent runs.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son agent travaille et sera arrêté."
+          }
+        }
+      }
+    },
     "Journal" : {
       "comment" : "Spaces Lab and Voice Lab section listing what the app saw.",
       "localizations" : {
@@ -984,6 +1300,61 @@
         }
       }
     },
+    "Launch" : {
+      "comment" : "Menu item that starts a task's agent.\nStarts a task's agent.\nToolbar button that starts the task's agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer"
+          }
+        }
+      }
+    },
+    "Launch the agent" : {
+      "comment" : "Help tag of the toolbar Launch button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer l’agent"
+          }
+        }
+      }
+    },
+    "Launch the agent now" : {
+      "comment" : "New Task option: launch Claude Code right after creating the task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer l’agent tout de suite"
+          }
+        }
+      }
+    },
+    "Launching checks out %@ in a worktree of its own, then starts Claude Code there." : {
+      "comment" : "Shown for a task that was never launched. The argument is the branch.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lancement extrait %@ dans son propre worktree, puis y démarre Claude Code."
+          }
+        }
+      }
+    },
+    "Launching starts Claude Code for this task." : {
+      "comment" : "Shown for a task without branch that was never launched.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lancement démarre Claude Code pour cette tâche."
+          }
+        }
+      }
+    },
     "Listen for the Shortcut" : {
       "comment" : "Voice Lab toggle that registers the global shortcut.",
       "localizations" : {
@@ -1035,6 +1406,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Message"
+          }
+        }
+      }
+    },
+    "Message %@" : {
+      "comment" : "Accessibility label of the field to write to a task's agent. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message à %@"
+          }
+        }
+      }
+    },
+    "Message %@…" : {
+      "comment" : "Placeholder of the field to write to a task's agent. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire à %@…"
           }
         }
       }
@@ -1094,6 +1487,39 @@
         }
       }
     },
+    "Name" : {
+      "comment" : "New Task field: the task's name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        }
+      }
+    },
+    "New Task" : {
+      "comment" : "Title of the New Task sheet.\nSidebar button that opens the New Task sheet.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle tâche"
+          }
+        }
+      }
+    },
+    "New Task…" : {
+      "comment" : "Menu item that opens the New Task sheet.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle tâche…"
+          }
+        }
+      }
+    },
     "No Task Selected" : {
       "comment" : "Title of the empty state in the main area of the window. A task is a piece of work given to a coding agent.",
       "localizations" : {
@@ -1138,17 +1564,6 @@
         }
       }
     },
-    "No output" : {
-      "comment" : "Shown for a tool call that printed nothing.",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucune sortie"
-          }
-        }
-      }
-    },
     "No task is called “%@”." : {
       "comment" : "Voice panel: the task heard matches no task. The argument is the word heard.",
       "localizations" : {
@@ -1167,6 +1582,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune tâche comprise"
+          }
+        }
+      }
+    },
+    "None" : {
+      "comment" : "No project folder chosen yet.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun"
           }
         }
       }
@@ -1244,6 +1670,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rien pour l’instant."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "comment" : "Dismisses an alert.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -1376,6 +1813,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aperçu"
+          }
+        }
+      }
+    },
+    "Project" : {
+      "comment" : "New Task field: the project folder.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projet"
           }
         }
       }
@@ -1699,6 +2147,17 @@
         }
       }
     },
+    "Show All" : {
+      "comment" : "Expands a tool call's output.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout afficher"
+          }
+        }
+      }
+    },
     "Show Attention Panel" : {
       "comment" : "Spaces Lab toggle for the floating panel.",
       "localizations" : {
@@ -1706,6 +2165,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher le panneau d’attention"
+          }
+        }
+      }
+    },
+    "Show Less" : {
+      "comment" : "Collapses a tool call's output.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher moins"
           }
         }
       }
@@ -1728,6 +2198,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Panneau d’attention de nouveau affiché."
+          }
+        }
+      }
+    },
+    "Some Tasks Are Missing" : {
+      "comment" : "Alert title when some stored tasks cannot be read.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des tâches manquent"
           }
         }
       }
@@ -1809,6 +2290,17 @@
         }
       }
     },
+    "Stop Agent" : {
+      "comment" : "Menu item that ends a task's agent session.\nToolbar button that ends the agent session.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter l’agent"
+          }
+        }
+      }
+    },
     "Stop Session" : {
       "comment" : "Toolbar button that ends the Claude Code process.",
       "localizations" : {
@@ -1816,6 +2308,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrêter la session"
+          }
+        }
+      }
+    },
+    "Stop the agent" : {
+      "comment" : "Help tag of the toolbar Stop button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter l’agent"
           }
         }
       }
@@ -1838,6 +2341,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écoute arrêtée après une minute : le relâchement du raccourci n’est jamais arrivé."
+          }
+        }
+      }
+    },
+    "Task" : {
+      "comment" : "Menu bar menu with the actions on tasks.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tâche"
           }
         }
       }
@@ -1875,13 +2389,13 @@
         }
       }
     },
-    "Tasks and their agent sessions will show up here." : {
-      "comment" : "Description under the empty state in the main area of the window.",
+    "Tasks Could Not Be Opened" : {
+      "comment" : "Alert title when the task database cannot be opened.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les tâches et leurs sessions d’agent s’afficheront ici."
+            "value" : "Les tâches n’ont pas pu être ouvertes"
           }
         }
       }
@@ -1893,6 +2407,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminal"
+          }
+        }
+      }
+    },
+    "The Agent Did Not Get It" : {
+      "comment" : "Title when writing to the agent session fails.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’agent n’a rien reçu"
+          }
+        }
+      }
+    },
+    "The Task Could Not Be Launched" : {
+      "comment" : "Title of a launch failure.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tâche n’a pas pu être lancée"
+          }
+        }
+      }
+    },
+    "The Task Was Not Saved" : {
+      "comment" : "Alert title when saving a task fails.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tâche n’a pas été enregistrée"
           }
         }
       }
@@ -1930,6 +2477,28 @@
         }
       }
     },
+    "The agent continues its previous conversation." : {
+      "comment" : "Transcript notice when a task's session is resumed.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’agent reprend sa conversation précédente."
+          }
+        }
+      }
+    },
+    "The agent is not running. Launch it to go on with the task in its worktree." : {
+      "comment" : "Shown for a task that was launched before and whose agent is not running.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’agent ne tourne pas. Lance-le pour reprendre la tâche dans son worktree."
+          }
+        }
+      }
+    },
     "The audio format for Parakeet could not be made." : {
       "comment" : "Shown when the 16 kHz audio format cannot be created.",
       "localizations" : {
@@ -1937,6 +2506,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible de préparer le format audio pour Parakeet."
+          }
+        }
+      }
+    },
+    "The branch is checked out in a worktree of its own, created from the project’s current commit if it does not exist yet." : {
+      "comment" : "Explanation under the New Task fields.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La branche est extraite dans son propre worktree. Si elle n’existe pas encore, elle part du commit actuel du projet."
           }
         }
       }
@@ -2051,6 +2631,50 @@
         }
       }
     },
+    "The task database refused the change: %@" : {
+      "comment" : "Shown when SQLite refuses a statement. The argument is SQLite's message.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La base des tâches a refusé la modification : %@"
+          }
+        }
+      }
+    },
+    "The task leaves the list. Its branch, worktree and history stay on this Mac." : {
+      "comment" : "Message of the archive confirmation.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tâche quitte la liste. Sa branche, son worktree et son historique restent sur ce Mac."
+          }
+        }
+      }
+    },
+    "The task list was written by a newer version of Atelier. Update Atelier to open it." : {
+      "comment" : "Shown when the task database comes from a newer app.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La liste des tâches a été écrite par une version plus récente d’Atelier. Mets Atelier à jour pour l’ouvrir."
+          }
+        }
+      }
+    },
+    "The task’s worktree was removed outside Atelier: %@" : {
+      "comment" : "Shown when a task's worktree folder is gone. The argument is its path.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le worktree de la tâche a été supprimé en dehors d’Atelier : %@"
+          }
+        }
+      }
+    },
     "The turn stopped: %@." : {
       "comment" : "Transcript notice when a turn ends on an error. The argument is Claude Code's error code.",
       "localizations" : {
@@ -2058,6 +2682,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le tour s’est arrêté : %@."
+          }
+        }
+      }
+    },
+    "This task has no branch, so it has no worktree to run in." : {
+      "comment" : "Shown when a task without branch is launched.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette tâche n’a pas de branche, donc pas de worktree où travailler."
           }
         }
       }
@@ -2084,24 +2719,13 @@
         }
       }
     },
-    "Tool call" : {
-      "comment" : "Label of a tool call made by the agent, read by VoiceOver.",
+    "Try Again" : {
+      "comment" : "Launches a task again after a failure.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appel d’outil"
-          }
-        }
-      }
-    },
-    "Tool result" : {
-      "comment" : "Label of the result of a tool call, read by VoiceOver.",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Résultat d’outil"
+            "value" : "Réessayer"
           }
         }
       }
@@ -2249,13 +2873,24 @@
         }
       }
     },
-    "You" : {
-      "comment" : "Label of a message written by the user, read by VoiceOver.",
+    "Write to it below to start the task." : {
+      "comment" : "Shown when the agent runs and no message was sent yet.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toi"
+            "value" : "Écris-lui ci-dessous pour commencer la tâche."
+          }
+        }
+      }
+    },
+    "You stopped the agent." : {
+      "comment" : "Transcript notice after the user stops the session.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu as arrêté l’agent."
           }
         }
       }
@@ -2271,6 +2906,17 @@
         }
       }
     },
+    "You: %@" : {
+      "comment" : "VoiceOver label of a message the user sent to the agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toi : %@"
+          }
+        }
+      }
+    },
     "fast results" : {
       "comment" : "Voice Lab: the attempt used fast results.",
       "localizations" : {
@@ -2281,6 +2927,10 @@
           }
         }
       }
+    },
+    "feat/passkeys" : {
+      "comment" : "Example branch name in the New Task sheet.",
+      "shouldTranslate" : false
     },
     "lab · %@" : {
       "comment" : "Title of a detached widget window: the task name, then the widget kind.",
@@ -2348,6 +2998,27 @@
         }
       }
     },
+    "passkeys" : {
+      "comment" : "Example task name in the New Task sheet.",
+      "shouldTranslate" : false
+    },
+    "sidebar.group.needsYou" : {
+      "comment" : "Task list section: tasks whose agent asks a permission or a question. Plural in French.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for You"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "T’attendent"
+          }
+        }
+      }
+    },
     "standard results" : {
       "comment" : "Voice Lab: the attempt did not use fast results.",
       "localizations" : {
@@ -2377,6 +3048,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "« %1$@ » peut être %2$@. Dis le nom complet."
+          }
+        }
+      }
+    },
+    "“%@” is not a valid branch name. Use letters, digits, dashes and slashes, without spaces." : {
+      "comment" : "Shown when the branch name is refused by Git. The argument is the name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » n’est pas un nom de branche valide. Utilise des lettres, des chiffres, des tirets et des barres obliques, sans espace."
           }
         }
       }
