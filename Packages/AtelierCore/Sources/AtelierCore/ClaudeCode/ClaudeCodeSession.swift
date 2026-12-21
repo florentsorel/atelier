@@ -63,8 +63,8 @@ public actor ClaudeCodeSession {
 
         let messages = standardOutput.fileHandleForReading
         let diagnostics = standardError.fileHandleForReading
-        Task { await self.readMessages(from: messages, exitStatuses: exitStatuses) }
-        Task { await self.readDiagnostics(from: diagnostics) }
+        let diagnosticsRead = Task { await self.readDiagnostics(from: diagnostics) }
+        Task { await self.readMessages(from: messages, exitStatuses: exitStatuses, thenWaitFor: diagnosticsRead) }
 
         try write(.initialize(requestID: UUID().uuidString))
     }
@@ -113,7 +113,9 @@ public actor ClaudeCodeSession {
         }
     }
 
-    private func readMessages(from handle: FileHandle, exitStatuses: AsyncStream<Int32>) async {
+    /// Reads the event stream, then ends the output once the process has exited and its last
+    /// diagnostics are read, so that no stderr line comes after `.exited`.
+    private func readMessages(from handle: FileHandle, exitStatuses: AsyncStream<Int32>, thenWaitFor diagnosticsRead: Task<Void, Never>) async {
         for await line in handle.lines() where line.isEmpty == false {
             receive(line)
         }
@@ -122,6 +124,7 @@ public actor ClaudeCodeSession {
         for await exitStatus in exitStatuses {
             status = exitStatus
         }
+        await diagnosticsRead.value
         process = nil
         input = nil
         continuation.yield(.exited(status: status))
