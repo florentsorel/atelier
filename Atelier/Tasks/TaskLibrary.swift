@@ -82,8 +82,10 @@ final class TaskLibrary {
         isStoreAvailable = true
         tasks = loaded.records
         for index in tasks.indices {
-            if let entry = tasks[index].settleLostSession(at: .now) {
-                persist(tasks[index], entries: [entry])
+            let entry = tasks[index].settleLostSession(at: .now)
+            let widgetsChanged = tasks[index].settleWidgets()
+            if entry != nil || widgetsChanged {
+                persist(tasks[index], entries: entry.map { [$0] } ?? [])
             }
         }
         if loaded.skippedCount > 0 {
@@ -148,7 +150,7 @@ final class TaskLibrary {
             guard let current = task(id)?.adoptingWorktree(of: prepared) else {
                 return conversation.cancelLaunch()
             }
-            if current.worktree != task(id)?.worktree {
+            if current != task(id) {
                 replace(current)
                 persist(current, entries: [])
             }
@@ -231,6 +233,38 @@ final class TaskLibrary {
             }
         }
         await pendingWrite?.value
+    }
+
+    // MARK: - Widgets
+
+    func canDetach(_ id: TaskID, _ widget: WidgetKind) -> Bool {
+        task(id)?.canDetach(widget) == true
+    }
+
+    func isDetached(_ id: TaskID, _ widget: WidgetKind) -> Bool {
+        task(id)?.widgets.placement(of: widget) == .detached
+    }
+
+    /// Moves the widget into a window of its own. `WidgetWindows` opens the window.
+    func detach(_ id: TaskID, _ widget: WidgetKind) {
+        guard canDetach(id, widget) else { return }
+        updateWidgets(of: id) { $0.detach(widget) }
+    }
+
+    /// Puts the widget back in the main window. `WidgetWindows` closes its window.
+    func attach(_ id: TaskID, _ widget: WidgetKind) {
+        updateWidgets(of: id) { $0.attach(widget) }
+    }
+
+    /// Remembers where the widget's window is, per task and per widget.
+    func setFrame(_ frame: WidgetFrame, of widget: WidgetKind, for id: TaskID) {
+        updateWidgets(of: id) { $0.setFrame(frame, of: widget) }
+    }
+
+    private func updateWidgets(of id: TaskID, _ change: (inout WidgetBoard) -> Bool) {
+        guard var task = task(id), change(&task.widgets) else { return }
+        replace(task)
+        persist(task, entries: [])
     }
 
     // MARK: - Permissions

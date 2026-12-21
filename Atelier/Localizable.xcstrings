@@ -34,6 +34,17 @@
         }
       }
     },
+    "%@ in Its Own Window" : {
+      "comment" : "Main window title for a widget that is detached. The argument is the widget kind, such as Agent.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dans sa propre fenêtre"
+          }
+        }
+      }
+    },
     "%@ is not in a Git repository. Choose the folder of a Git project." : {
       "comment" : "Shown when the chosen project folder is not a Git repository. The argument is the folder.",
       "localizations" : {
@@ -68,7 +79,7 @@
       }
     },
     "%@ · %@" : {
-      "comment" : "Subtitle of a task in the menu bar item's menu: the state and how long it has waited.",
+      "comment" : "Subtitle of a task in the menu bar item's menu: the state and how long it has waited. Also the title of a detached widget window: the task name, then the widget kind.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -494,6 +505,39 @@
         }
       }
     },
+    "Attach Agent to Main Window" : {
+      "comment" : "Menu item that puts a task's detached agent back in the main window.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher l’agent à la fenêtre principale"
+          }
+        }
+      }
+    },
+    "Attach the agent to the main window" : {
+      "comment" : "Help tag of the toolbar Attach button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher l’agent à la fenêtre principale"
+          }
+        }
+      }
+    },
+    "Attach to Main Window" : {
+      "comment" : "Button that puts a detached widget back in the main window, in the main window and in the widget's title bar.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher à la fenêtre principale"
+          }
+        }
+      }
+    },
     "Attach to the Lab Window" : {
       "comment" : "Help tag of the button that attaches a widget.",
       "localizations" : {
@@ -501,6 +545,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rattacher à la fenêtre du banc d’essai"
+          }
+        }
+      }
+    },
+    "Attach to the main window" : {
+      "comment" : "Help tag of the title bar button that attaches a detached widget.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher à la fenêtre principale"
           }
         }
       }
@@ -593,13 +648,13 @@
         }
       }
     },
-    "Brings the main window forward with this task selected." : {
+    "Brings the task's agent forward, in the main window or in its own window." : {
       "comment" : "Accessibility hint of a row of the attention panel.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Affiche la fenêtre principale avec cette tâche sélectionnée."
+            "value" : "Fait passer l’agent de la tâche au premier plan, dans la fenêtre principale ou dans sa propre fenêtre."
           }
         }
       }
@@ -978,6 +1033,17 @@
         }
       }
     },
+    "Detach Agent" : {
+      "comment" : "Menu item that moves a task's agent into a window of its own.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détacher l’agent"
+          }
+        }
+      }
+    },
     "Detach a widget in the Spaces Lab to see it here." : {
       "comment" : "Empty attention panel description.",
       "localizations" : {
@@ -996,6 +1062,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détachez un widget, puis déplacez sa fenêtre sur un autre bureau avec Mission Control."
+          }
+        }
+      }
+    },
+    "Detach the agent into its own window" : {
+      "comment" : "Help tag of the toolbar Detach button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détacher l’agent dans sa propre fenêtre"
           }
         }
       }
@@ -2463,6 +2540,17 @@
         }
       }
     },
+    "Show Agent Window" : {
+      "comment" : "Menu item that brings a task's detached agent window forward.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la fenêtre de l’agent"
+          }
+        }
+      }
+    },
     "Show All" : {
       "comment" : "Expands a tool call's output.",
       "localizations" : {
@@ -2492,6 +2580,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher moins"
+          }
+        }
+      }
+    },
+    "Show Window" : {
+      "comment" : "Button that brings a detached widget's window forward.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la fenêtre"
           }
         }
       }
@@ -3090,6 +3189,17 @@
         }
       }
     },
+    "The window can be on another desktop. Showing it takes you there." : {
+      "comment" : "Main window explanation for a detached widget.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fenêtre peut être sur un autre bureau. L’afficher t’y emmène."
+          }
+        }
+      }
+    },
     "This task has no branch, so it has no worktree to run in." : {
       "comment" : "Shown when a task without branch is launched.",
       "localizations" : {
@@ -3273,6 +3383,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tant qu’Atelier le prend, il ne tape plus d’espace insécable dans les autres apps. Alfred et certains lanceurs l’utilisent par défaut."
+          }
+        }
+      }
+    },
+    "Widget" : {
+      "comment" : "Menu bar menu with the actions on widgets.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget"
           }
         }
       }

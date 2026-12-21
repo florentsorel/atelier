@@ -21,7 +21,7 @@ struct AttentionRowView: View {
             }
             .buttonStyle(.plain)
             .help(Text("Go to the task", comment: "Help tag of a row of the attention panel."))
-            .accessibilityHint(Text("Brings the main window forward with this task selected.", comment: "Accessibility hint of a row of the attention panel."))
+            .accessibilityHint(Text("Brings the task's agent forward, in the main window or in its own window.", comment: "Accessibility hint of a row of the attention panel."))
 
             if case .permission(let request?) = row.reason {
                 AttentionPermissionView(

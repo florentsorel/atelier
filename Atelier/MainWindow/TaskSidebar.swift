@@ -6,6 +6,8 @@ struct TaskSidebar: View {
     @Bindable var library: TaskLibrary
     @Bindable var window: MainWindowState
     let shortcuts: GlobalShortcuts
+    let widgets: WidgetWindows
+    let navigator: TaskNavigator
 
     var body: some View {
         let numbers = TaskNumbers(library.visibleTasks)
@@ -15,7 +17,11 @@ struct TaskSidebar: View {
                     ForEach(section.tasks) { task in
                         TaskRow(task: task, shortcutSymbols: shortcutSymbols(of: task, in: numbers))
                             .tag(task.id)
-                            .contextMenu { TaskActions(library: library, window: window, taskID: task.id) }
+                            .contextMenu {
+                                TaskActions(library: library, navigator: navigator, taskID: task.id)
+                                Divider()
+                                WidgetActions(library: library, widgets: widgets, taskID: task.id)
+                            }
                     }
                 } header: {
                     Text(section.group.title)

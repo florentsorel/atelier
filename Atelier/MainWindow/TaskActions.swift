@@ -5,7 +5,7 @@ import SwiftUI
 /// show the same ones.
 struct TaskActions: View {
     let library: TaskLibrary
-    let window: MainWindowState
+    let navigator: TaskNavigator
     let taskID: TaskID?
     var showsShortcuts = false
 
@@ -38,7 +38,8 @@ struct TaskActions: View {
         Divider()
 
         Button(String(localized: "Archive…", comment: "Menu item that archives a task after a confirmation.")) {
-            window.taskToArchive = taskID
+            guard let taskID else { return }
+            navigator.confirmArchive(taskID)
         }
         .keyboardShortcut(showsShortcuts ? AppShortcuts.archiveTask : nil)
         .disabled(taskID.map(library.canArchive) != true)

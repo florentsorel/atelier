@@ -5,7 +5,8 @@ import SwiftUI
 struct TaskToolbar: ToolbarContent {
     let task: AtelierTask
     let library: TaskLibrary
-    let window: MainWindowState
+    let navigator: TaskNavigator
+    let widgets: WidgetWindows
 
     private var conversation: AgentConversation {
         library.conversation(for: task.id)
@@ -56,8 +57,24 @@ struct TaskToolbar: ToolbarContent {
                 .help(Text("Launch the agent", comment: "Help tag of the toolbar Launch button."))
                 .disabled(library.canLaunch(task.id) == false)
             }
+            if task.widgets.placement(of: .agent) == .detached {
+                Button {
+                    widgets.attach(task.id, .agent)
+                } label: {
+                    Label(String(localized: "Attach", comment: "Toolbar button that puts the detached agent back in the main window."), systemImage: WidgetPlacement.docked.actionSymbolName)
+                }
+                .help(Text("Attach the agent to the main window", comment: "Help tag of the toolbar Attach button."))
+            } else {
+                Button {
+                    widgets.detach(task.id, .agent)
+                } label: {
+                    Label(String(localized: "Detach", comment: "Toolbar button that moves the agent into a window of its own."), systemImage: WidgetPlacement.detached.actionSymbolName)
+                }
+                .help(Text("Detach the agent into its own window", comment: "Help tag of the toolbar Detach button."))
+                .disabled(library.canDetach(task.id, .agent) == false)
+            }
             Button {
-                window.taskToArchive = task.id
+                navigator.confirmArchive(task.id)
             } label: {
                 Label(String(localized: "Archive…", comment: "Toolbar button that archives the task after a confirmation."), systemImage: "archivebox")
             }

@@ -5,12 +5,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let library = TaskLibrary()
     let mainWindow = MainWindowState()
     let shortcuts = GlobalShortcuts()
+    let widgets: WidgetWindows
     let navigator: TaskNavigator
     let attentionPanel: AttentionPanel
 
     override init() {
-        let navigator = TaskNavigator(library: library, mainWindow: mainWindow)
+        let widgets = WidgetWindows(library: library)
+        self.widgets = widgets
+        let navigator = TaskNavigator(library: library, mainWindow: mainWindow, widgets: widgets)
         self.navigator = navigator
+        widgets.anchorFrame = { [weak navigator] in navigator?.window?.frame }
         attentionPanel = AttentionPanel { [library, shortcuts] in
             AttentionPanelView(library: library, navigator: navigator, shortcuts: shortcuts)
         }
@@ -22,7 +26,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        Task { await library.load() }
+        Task {
+            await library.load()
+            widgets.start()
+        }
+        navigator.followAlerts()
         shortcuts.register { [navigator] action in navigator.perform(action) }
         attentionPanel.restore()
         SpacesLab.shared.reopenWindowsNotRestored()
@@ -38,6 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         SpacesLab.shared.appWillTerminate()
         attentionPanel.appWillTerminate()
+        widgets.appWillTerminate()
         // The app waits for launches in progress, the agents' exit and the last writes, so
         // that no task is left with an unsaved worktree, a running agent or a lost change.
         Task {

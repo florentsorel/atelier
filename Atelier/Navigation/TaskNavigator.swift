@@ -3,11 +3,13 @@ import AtelierCore
 import SwiftUI
 import os
 
-/// Takes the user to a task from anywhere: the main window comes forward with the task
-/// selected, and macOS switches to the Space the window is on.
+/// Takes the user to a task from anywhere: its agent comes forward, in its own window when it
+/// is detached and in the main window otherwise, and macOS switches to the Space that window is
+/// on. The main window selects the task either way.
 final class TaskNavigator {
     private let library: TaskLibrary
     private let mainWindow: MainWindowState
+    private let widgets: WidgetWindows
 
     /// The main window while it exists, reported by the window itself.
     weak var window: NSWindow?
@@ -18,9 +20,10 @@ final class TaskNavigator {
     static let mainWindowID = "main"
     private static let logger = Logger(subsystem: "local.atelier.Atelier", category: "TaskNavigator")
 
-    init(library: TaskLibrary, mainWindow: MainWindowState) {
+    init(library: TaskLibrary, mainWindow: MainWindowState, widgets: WidgetWindows) {
         self.library = library
         self.mainWindow = mainWindow
+        self.widgets = widgets
     }
 
     func perform(_ action: GlobalShortcut.Action) {
@@ -32,19 +35,22 @@ final class TaskNavigator {
         }
     }
 
+    /// The plan's "go to a task" brings the task's agent widget forward: in its own window when
+    /// it is detached, which can switch Space, and in the main window otherwise.
     func show(_ id: TaskID) {
         library.selection = id
+        if library.isDetached(id, .agent), widgets.bringForward(id, .agent) {
+            return
+        }
         bringMainWindowForward()
     }
 
     /// From another app, the head of the queue: the task that waits the most. From the main
-    /// window or its sheet, the task after the selected one, so that pressing again walks the
-    /// queue.
+    /// window, its sheet or a detached widget, the task after the one in view, so that pressing
+    /// again walks the queue.
     func showNextWaitingTask() {
-        let isLookingAtTask = NSApp.isActive
-            && (window?.isKeyWindow == true || window?.attachedSheet?.isKeyWindow == true)
         let queue = AttentionQueue(from: library.visibleTasks)
-        guard let next = queue.next(after: isLookingAtTask ? library.selection : nil) else {
+        guard let next = queue.next(after: taskInView) else {
             NSSound.beep()
             return
         }
@@ -71,6 +77,38 @@ final class TaskNavigator {
         bringMainWindowForward()
         guard library.isStoreAvailable, isPresentingSomething == false else { return }
         mainWindow.isCreatingTask = true
+    }
+
+    /// The archive confirmation shows in the main window, which may be closed, behind a
+    /// detached widget or on another Space when the Task menu asks for it.
+    func confirmArchive(_ id: TaskID) {
+        guard library.canArchive(id) else { return }
+        bringMainWindowForward()
+        guard isPresentingSomething == false else { return }
+        mainWindow.taskToArchive = id
+    }
+
+    /// Alerts show in the main window too, and a save can fail while the user is in a
+    /// detached widget: the main window comes forward with the alert.
+    func followAlerts() {
+        let isAlerting = withObservationTracking {
+            library.alert != nil
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.followAlerts() }
+        }
+        if isAlerting {
+            bringMainWindowForward()
+        }
+    }
+
+    /// The task the user is looking at in Atelier, or nil when Atelier is not active.
+    private var taskInView: TaskID? {
+        guard NSApp.isActive else { return nil }
+        if let id = widgets.keyTaskID {
+            return id
+        }
+        let isInMainWindow = window?.isKeyWindow == true || window?.attachedSheet?.isKeyWindow == true
+        return isInMainWindow ? library.selection : nil
     }
 
     private var isPresentingSomething: Bool {

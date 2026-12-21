@@ -53,13 +53,16 @@ public struct AtelierTask: Sendable, Equatable, Identifiable {
 
     /// Moves the task to `state`. Returns the state it left, or `nil` when it did not move:
     /// staying in a state keeps its date, so the task keeps its place in the queue, and a done
-    /// task stays done.
+    /// task stays done. A done task closes its widgets.
     @discardableResult
     public mutating func enter(_ state: TaskState, at date: Date) -> TaskState? {
         guard state != self.state, self.state != .done else { return nil }
         let previous = self.state
         self.state = state
         stateEnteredAt = date
+        if state == .done {
+            widgets.attachAll()
+        }
         return previous
     }
 
