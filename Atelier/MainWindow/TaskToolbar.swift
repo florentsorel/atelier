@@ -1,0 +1,74 @@
+import AtelierCore
+import SwiftUI
+
+/// The selected task's name, project, branch and state, then its actions.
+struct TaskToolbar: ToolbarContent {
+    let task: AtelierTask
+    let library: TaskLibrary
+    let window: MainWindowState
+
+    private var conversation: AgentConversation {
+        library.conversation(for: task.id)
+    }
+
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .navigation) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(task.name)
+                        .font(.headline)
+                    Text(location)
+                        .font(.caption.monospaced())
+                        .foregroundStyle(.secondary)
+                }
+                .lineLimit(1)
+                .fixedSize()
+                AgentStateBadge(state: AgentState(task.state))
+            }
+            .padding(.leading, 8)
+            .accessibilityElement(children: .combine)
+        }
+        .sharedBackgroundVisibility(.hidden)
+
+        ToolbarSpacer(.flexible)
+
+        ToolbarItemGroup(placement: .primaryAction) {
+            if conversation.isRunning {
+                Button {
+                    Task { await library.interrupt(task.id) }
+                } label: {
+                    Label(String(localized: "Interrupt", comment: "Toolbar button that stops the agent's current turn."), systemImage: "pause")
+                }
+                .help(Text("Interrupt the turn", comment: "Help tag of the toolbar Interrupt button."))
+                .disabled(library.canInterrupt(task.id) == false)
+                Button {
+                    Task { await library.stop(task.id) }
+                } label: {
+                    Label(String(localized: "Stop Agent", comment: "Toolbar button that ends the agent session."), systemImage: "stop")
+                }
+                .help(Text("Stop the agent", comment: "Help tag of the toolbar Stop button."))
+            } else {
+                Button {
+                    Task { await library.launch(task.id) }
+                } label: {
+                    Label(String(localized: "Launch", comment: "Toolbar button that starts the task's agent."), systemImage: "play")
+                }
+                .help(Text("Launch the agent", comment: "Help tag of the toolbar Launch button."))
+                .disabled(library.canLaunch(task.id) == false)
+            }
+            Button {
+                window.taskToArchive = task.id
+            } label: {
+                Label(String(localized: "Archive…", comment: "Toolbar button that archives the task after a confirmation."), systemImage: "archivebox")
+            }
+            .help(Text("Archive the task", comment: "Help tag of the toolbar Archive button."))
+        }
+    }
+
+    /// The project, then the branch, as the user would read them in a terminal.
+    private var location: String {
+        [task.projectFolder.lastPathComponent, task.branch]
+            .compactMap(\.self)
+            .joined(separator: " · ")
+    }
+}

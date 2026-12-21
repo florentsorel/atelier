@@ -79,6 +79,40 @@ struct ClaudeCodeSessionTests {
         #expect(failed.status == .failed(exitStatus: SIGTERM))
     }
 
+    @Test func killEndsASessionThatIgnoresTerminateAndItsTools() async throws {
+        // Ignores SIGTERM like a stuck agent, and starts a "tool" that keeps its output open.
+        let stubborn = ClaudeCodeConfiguration(
+            executable: URL(filePath: "/bin/sh"),
+            leadingArguments: ["-c", "trap '' TERM; sleep 60 & echo \"tool $!\"; wait"],
+            workingDirectory: FileManager.default.temporaryDirectory
+        )
+        let session = ClaudeCodeSession(configuration: stubborn)
+        var outputs = session.output.makeAsyncIterator()
+        try await session.start()
+
+        var tool: pid_t?
+        while tool == nil, let output = await outputs.next() {
+            if case .undecodableLine(let line, _) = output, line.hasPrefix("tool ") {
+                tool = pid_t(line.dropFirst("tool ".count))
+            }
+        }
+        let toolPID = try #require(tool)
+
+        await session.terminate()
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(Darwin.kill(toolPID, 0) == 0)
+
+        await session.kill()
+        var exit: Int32?
+        while let output = await outputs.next() {
+            if case .exited(let status) = output {
+                exit = status
+            }
+        }
+        #expect(exit == SIGKILL)
+        #expect(Darwin.kill(toolPID, 0) == -1)
+    }
+
     @Test func startingTwiceThrows() async throws {
         let session = ClaudeCodeSession(configuration: configuration)
         try await session.start()

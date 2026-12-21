@@ -1,6 +1,8 @@
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    let library = TaskLibrary()
+
     func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
         true
     }
@@ -12,6 +14,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         SpacesLab.shared.appWillTerminate()
-        return .terminateNow
+        // The app waits for launches in progress, the agents' exit and the last writes, so
+        // that no task is left with an unsaved worktree, a running agent or a lost change.
+        Task {
+            await library.prepareForQuit()
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
     }
 }

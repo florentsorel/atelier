@@ -10,7 +10,7 @@ final class SessionLabModel {
     var workingDirectory: URL?
     var draft = ""
     private(set) var state = SessionState()
-    private(set) var transcript: [TranscriptEntry] = []
+    private(set) var transcript = Transcript()
     private(set) var problem: SessionLabProblem?
     private(set) var isLaunching = false
     /// Whether a session was launched in this window, so that its state is worth showing.
@@ -41,7 +41,7 @@ final class SessionLabModel {
         isLaunching = true
         defer { isLaunching = false }
         problem = nil
-        transcript = []
+        transcript = Transcript()
         state = SessionState()
         hasReportedSession = false
 
@@ -83,7 +83,7 @@ final class SessionLabModel {
         guard let session, text.isEmpty == false else { return }
         draft = ""
         state.apply(.sentMessage)
-        transcript.append(TranscriptEntry(kind: .user(text)))
+        transcript.appendUser(text)
         do {
             try await session.send(text)
         } catch {
@@ -92,9 +92,9 @@ final class SessionLabModel {
     }
 
     func answer(_ request: PermissionRequest, allow: Bool) async {
-        guard let session else { return }
+        guard let session, state.canAnswer(requestID: request.id) else { return }
         state.apply(.answeredPermission(requestID: request.id))
-        transcript.append(TranscriptEntry(kind: .permissionAnswered(request, allowed: allow)))
+        transcript.appendDecision(on: request, allowed: allow)
         do {
             try await session.answer(request, with: allow ? .allow : .deny(reason: Self.denialReason))
         } catch {
@@ -134,7 +134,7 @@ final class SessionLabModel {
             let notice = status == 0
                 ? String(localized: "The session ended.", comment: "Transcript notice when the Claude Code process exits normally.")
                 : String(localized: "The session stopped with status \(status).", comment: "Transcript notice when the Claude Code process exits with an error. The argument is the exit status.")
-            transcript.append(TranscriptEntry(kind: .notice(notice)))
+            transcript.appendNotice(notice)
         }
     }
 
@@ -143,27 +143,20 @@ final class SessionLabModel {
         case .sessionStarted(let info) where hasReportedSession == false:
             hasReportedSession = true
             let model = info.model ?? "?"
-            transcript.append(TranscriptEntry(kind: .notice(
+            transcript.appendNotice(
                 String(localized: "Session started with \(model).", comment: "Transcript notice when Claude Code reports its session. The argument is the model name.")
-            )))
-        case .assistant(let blocks):
-            for block in blocks {
-                switch block {
-                case .text(let text): transcript.append(TranscriptEntry(kind: .assistant(text)))
-                case .toolUse(let toolUse): transcript.append(TranscriptEntry(kind: .toolUse(toolUse)))
-                }
-            }
-        case .toolResults(let results):
-            transcript += results.map { TranscriptEntry(kind: .toolResult($0)) }
+            )
+        case .assistant, .toolResults:
+            transcript.append(message)
         case .turnEnded(let result):
             if state.status == .interrupted {
-                transcript.append(TranscriptEntry(kind: .notice(
+                transcript.appendNotice(
                     String(localized: "You stopped the turn.", comment: "Transcript notice after the user interrupts the agent.")
-                )))
+                )
             } else if case .error(let subtype) = result.outcome {
-                transcript.append(TranscriptEntry(kind: .notice(
+                transcript.appendNotice(
                     String(localized: "The turn stopped: \(subtype).", comment: "Transcript notice when a turn ends on an error. The argument is Claude Code's error code.")
-                )))
+                )
             }
         default:
             break

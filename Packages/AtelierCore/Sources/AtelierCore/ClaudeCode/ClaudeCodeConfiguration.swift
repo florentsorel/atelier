@@ -10,19 +10,24 @@ public struct ClaudeCodeConfiguration: Sendable, Equatable {
     public var environment: [String: String]?
     /// `nil` uses the model from the user's Claude Code settings.
     public var model: String?
+    /// A session to continue, so that the agent keeps its earlier conversation. `nil` starts a
+    /// new one.
+    public var resumeSessionID: String?
 
     public init(
         executable: URL,
         leadingArguments: [String] = [],
         workingDirectory: URL,
         environment: [String: String]? = nil,
-        model: String? = nil
+        model: String? = nil,
+        resumeSessionID: String? = nil
     ) {
         self.executable = executable
         self.leadingArguments = leadingArguments
         self.workingDirectory = workingDirectory
         self.environment = environment
         self.model = model
+        self.resumeSessionID = resumeSessionID
     }
 
     public var arguments: [String] {
@@ -37,6 +42,9 @@ public struct ClaudeCodeConfiguration: Sendable, Equatable {
         ]
         if let model {
             arguments += ["--model", model]
+        }
+        if let resumeSessionID {
+            arguments += ["--resume", resumeSessionID]
         }
         return arguments
     }
