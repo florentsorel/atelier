@@ -11,7 +11,9 @@ struct ShortcutsSettingsTab: View {
     ]
     private static let inAtelier: [ShortcutAction] = [
         .newTask, .launchTask, .interruptTurn, .stopSession, .archiveTask, .allowPermission,
-        .denyPermission, .sendMessage, .detachAgent, .attachAgent, .toggleAttentionPanel,
+        .denyPermission, .sendMessage, .detachAgent, .attachAgent, .showTerminal, .clearTerminal,
+        .findInTerminal, .biggerTerminalText, .smallerTerminalText, .actualSizeTerminalText,
+        .detachTerminal, .attachTerminal, .closeTerminal, .toggleAttentionPanel,
     ]
 
     var body: some View {

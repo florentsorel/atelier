@@ -11,6 +11,7 @@ final class TaskLibrary {
     /// A problem that is not tied to one conversation, shown as an alert.
     var alert: TaskProblem?
     private(set) var isStoreAvailable = false
+    let terminals = TerminalSessions(settings: .shared)
 
     /// Created on first use. The objects observe themselves, so the cache does not need to.
     @ObservationIgnored private var conversations: [TaskID: AgentConversation] = [:]
@@ -87,6 +88,9 @@ final class TaskLibrary {
             if entry != nil || widgetsChanged {
                 persist(tasks[index], entries: entry.map { [$0] } ?? [])
             }
+        }
+        for task in tasks where task.canShowTerminal && task.widgets.placement(of: .terminal) != nil {
+            _ = terminals.session(for: task)
         }
         if loaded.skippedCount > 0 {
             alert = .skippedTasks(count: loaded.skippedCount)
@@ -212,6 +216,9 @@ final class TaskLibrary {
             alert = .agentDidNotStop(taskName: task(id)?.name ?? "")
             return
         }
+        // The widget goes first, so that no view shows the terminal while its shell ends.
+        updateWidgets(of: id) { $0.remove(.terminal) }
+        await terminals.end(id)
         guard var task = task(id), let entry = task.move(to: .done, at: .now) else { return }
         replace(task)
         persist(task, entries: [entry])
@@ -231,6 +238,7 @@ final class TaskLibrary {
             for conversation in conversations.values where conversation.isRunning {
                 group.addTask { _ = await conversation.end(grace: Self.stopGrace) }
             }
+            group.addTask { await self.terminals.endAll() }
         }
         await pendingWrite?.value
     }
@@ -259,6 +267,42 @@ final class TaskLibrary {
     /// Remembers where the widget's window is, per task and per widget.
     func setFrame(_ frame: WidgetFrame, of widget: WidgetKind, for id: TaskID) {
         updateWidgets(of: id) { $0.setFrame(frame, of: widget) }
+    }
+
+    // MARK: - Terminal
+
+    func canShowTerminal(_ id: TaskID) -> Bool {
+        task(id)?.canShowTerminal == true
+    }
+
+    func hasTerminal(_ id: TaskID) -> Bool {
+        canShowTerminal(id) && task(id)?.widgets.placement(of: .terminal) != nil
+    }
+
+    /// The task's terminal, if it has one. Views only look it up: a terminal is made by
+    /// `openTerminal(for:)`, or at launch for the terminals the tasks had.
+    func terminal(for id: TaskID) -> TerminalSession? {
+        guard canShowTerminal(id) else { return nil }
+        return terminals.existing(id)
+    }
+
+    /// The task's terminal, made if needed. Its shell starts when it is first shown.
+    func openTerminal(for id: TaskID) -> TerminalSession? {
+        guard let task = task(id), task.canShowTerminal else { return nil }
+        return terminals.session(for: task)
+    }
+
+    /// Gives the task its terminal widget, docked, if it has none.
+    func addTerminal(_ id: TaskID) {
+        guard canShowTerminal(id) else { return }
+        updateWidgets(of: id) { $0.add(.terminal) }
+    }
+
+    /// Ends the task's shell and takes its terminal widget away. The widget keeps its frame
+    /// for the next time.
+    func closeTerminal(_ id: TaskID) async {
+        updateWidgets(of: id) { $0.remove(.terminal) }
+        await terminals.end(id)
     }
 
     private func updateWidgets(of id: TaskID, _ change: (inout WidgetBoard) -> Bool) {

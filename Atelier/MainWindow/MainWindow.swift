@@ -17,11 +17,14 @@ struct MainWindow: View {
             TaskSidebar(library: library, window: window, shortcuts: shortcuts, widgets: widgets, navigator: navigator)
         } detail: {
             if let task = library.selectedTask {
-                Group {
-                    if task.widgets.placement(of: .agent) == .detached {
-                        DetachedWidgetPlaceholder(task: task, kind: .agent, widgets: widgets)
-                    } else {
-                        AgentWidget(task: task, library: library)
+                // The agent keeps its place in the split view whether the terminal shows or
+                // not: moving it would make its view again, and its composer take the keyboard.
+                HSplitView {
+                    agentArea(task)
+                        .frame(minWidth: 360, maxWidth: .infinity, maxHeight: .infinity)
+                    if task.canShowTerminal, task.widgets.placement(of: .terminal) == .docked {
+                        TerminalPane(task: task, library: library, widgets: widgets, navigator: navigator)
+                            .frame(minWidth: 280, idealWidth: 420, maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }
                 .id(task.id)
@@ -79,6 +82,15 @@ struct MainWindow: View {
         }
     }
 
+    @ViewBuilder
+    private func agentArea(_ task: AtelierTask) -> some View {
+        if task.widgets.placement(of: .agent) == .detached {
+            DetachedWidgetPlaceholder(task: task, kind: .agent, widgets: widgets)
+        } else {
+            AgentWidget(task: task, library: library)
+        }
+    }
+
     private var isConfirmingArchive: Binding<Bool> {
         Binding {
             window.taskToArchive != nil
@@ -106,8 +118,15 @@ struct MainWindow: View {
 
     private var archiveMessage: String {
         let isRunning = window.taskToArchive.map { library.conversation(for: $0).isRunning } ?? false
-        let base = String(localized: "The task leaves the list. Its branch, worktree and history stay on this Mac.", comment: "Message of the archive confirmation.")
-        guard isRunning else { return base }
-        return String(localized: "Its agent is running and will be stopped.", comment: "Added to the archive confirmation when the agent runs.") + " " + base
+        let hasShell = window.taskToArchive.flatMap { library.terminals.existing($0)?.isRunning } ?? false
+        var parts: [String] = []
+        if isRunning {
+            parts.append(String(localized: "Its agent is running and will be stopped.", comment: "Added to the archive confirmation when the agent runs."))
+        }
+        if hasShell {
+            parts.append(String(localized: "Its terminal will be closed.", comment: "Added to the archive confirmation when the task's terminal runs."))
+        }
+        parts.append(String(localized: "The task leaves the list. Its branch, worktree and history stay on this Mac.", comment: "Message of the archive confirmation."))
+        return parts.joined(separator: " ")
     }
 }

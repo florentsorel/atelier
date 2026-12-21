@@ -38,6 +38,16 @@ public struct WidgetBoard: Sendable, Equatable {
         return true
     }
 
+    /// Takes the widget away from the task, and closes its window if it had one. Its frame is
+    /// kept, so that the widget comes back where the user left it. Returns whether the task had it.
+    @discardableResult
+    public mutating func remove(_ widget: WidgetKind) -> Bool {
+        guard let index = widgets.firstIndex(of: widget) else { return false }
+        widgets.remove(at: index)
+        detached.remove(widget)
+        return true
+    }
+
     /// Returns whether the widget moved, so that the caller opens a window only once.
     @discardableResult
     public mutating func detach(_ widget: WidgetKind) -> Bool {

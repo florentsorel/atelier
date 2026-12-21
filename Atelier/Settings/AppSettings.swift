@@ -21,6 +21,11 @@ final class AppSettings {
         didSet { saveShortcuts() }
     }
 
+    /// The size of the text in every terminal. Bigger, Smaller and Actual Size change it.
+    var terminalTextSize: TerminalTextSize {
+        didSet { defaults.set(terminalTextSize.points, forKey: Keys.terminalTextSize) }
+    }
+
     /// The user finished or skipped the setup once: it no longer opens at launch.
     var isSetupDone: Bool {
         didSet { defaults.set(isSetupDone, forKey: Keys.setupDone) }
@@ -33,6 +38,7 @@ final class AppSettings {
         static let defaultAgent = "Settings.defaultAgent"
         static let shortcuts = "Settings.shortcuts"
         static let setupDone = "Settings.setupDone"
+        static let terminalTextSize = "Settings.terminalTextSize"
     }
 
     private static let logger = Logger(subsystem: "local.atelier.Atelier", category: "Settings")
@@ -44,6 +50,8 @@ final class AppSettings {
         defaultAgent = savedAgent.flatMap { $0.canBeDriven ? $0 : nil } ?? .claudeCode
         isSetupDone = defaults.bool(forKey: Keys.setupDone)
         shortcuts = Self.loadShortcuts(from: defaults)
+        let savedTextSize = defaults.double(forKey: Keys.terminalTextSize)
+        terminalTextSize = savedTextSize > 0 ? TerminalTextSize(points: savedTextSize) : .standard
     }
 
     private static func loadShortcuts(from defaults: UserDefaults) -> ShortcutBindings {

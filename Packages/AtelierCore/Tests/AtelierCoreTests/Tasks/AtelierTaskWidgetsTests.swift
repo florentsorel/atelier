@@ -69,4 +69,28 @@ struct AtelierTaskWidgetsTests {
 
         #expect(task.canDetach(.agent) == false)
     }
+
+    @Test func onlyALaunchedTaskThatIsNotArchivedCanShowATerminal() {
+        var launched = AtelierTask(name: "x", projectFolder: project, worktree: worktree)
+        let upcoming = AtelierTask(name: "y", projectFolder: project)
+
+        #expect(launched.canShowTerminal)
+        #expect(upcoming.canShowTerminal == false)
+
+        _ = launched.move(to: .done, at: .now)
+
+        #expect(launched.canShowTerminal == false)
+    }
+
+    @Test func settlingKeepsATerminalTheUserOpened() {
+        var task = AtelierTask(name: "x", projectFolder: project, worktree: worktree)
+        task.settleWidgets()
+        task.widgets.add(.terminal)
+        task.widgets.detach(.terminal)
+
+        let changed = task.settleWidgets()
+
+        #expect(changed == false)
+        #expect(task.widgets.placement(of: .terminal) == .detached)
+    }
 }

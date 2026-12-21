@@ -23,6 +23,17 @@
         }
       }
     },
+    "%@ could not start in %@: %@." : {
+      "comment" : "Shown when the shell could not start. The arguments are the shell, the folder and the system's error message.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ n’a pas pu démarrer dans %2$@ : %3$@."
+          }
+        }
+      }
+    },
     "%@ failed: %@" : {
       "comment" : "Shown when a git command fails. Arguments: the command and Git's message.",
       "localizations" : {
@@ -34,6 +45,17 @@
         }
       }
     },
+    "%@ in %@" : {
+      "comment" : "A command running in a task's terminal, in the quit confirmation. The arguments are the command and the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ dans %2$@"
+          }
+        }
+      }
+    },
     "%@ in Its Own Window" : {
       "comment" : "Main window title for a widget that is detached. The argument is the widget kind, such as Agent.",
       "localizations" : {
@@ -41,6 +63,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ dans sa propre fenêtre"
+          }
+        }
+      }
+    },
+    "%@ in the background" : {
+      "comment" : "A command started in the background of a terminal, such as npm run dev &, in the confirmations shown before a terminal ends. The argument is the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en arrière-plan"
+          }
+        }
+      }
+    },
+    "%@ in the background in %@" : {
+      "comment" : "A command started in the background of a task's terminal, in the quit confirmation. The arguments are the command and the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ en arrière-plan dans %2$@"
           }
         }
       }
@@ -177,6 +221,69 @@
         }
       }
     },
+    "%lld matches" : {
+      "comment" : "Number of matches in the terminal's find bar when none is selected.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld match"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld matches"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultat"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultats"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "comment" : "Position of the selected match in the terminal's find bar, such as 3 of 12.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld+" : {
+      "comment" : "Position of the selected match in the terminal's find bar when there are more matches than counted, such as 3 of 1000+.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sur %2$lld+"
+          }
+        }
+      }
+    },
     "%lld presses, %lld releases" : {
       "comment" : "Voice Lab: how many times the shortcut was pressed and released.",
       "localizations" : {
@@ -270,6 +377,17 @@
         }
       }
     },
+    "%lld+ matches" : {
+      "comment" : "Number of matches in the terminal's find bar when there are more than counted.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld+ résultats"
+          }
+        }
+      }
+    },
     "< 1 min" : {
       "comment" : "Time in a state, shorter than a minute.",
       "localizations" : {
@@ -277,6 +395,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "< 1 min"
+          }
+        }
+      }
+    },
+    "A command" : {
+      "comment" : "Stands for a command running in a terminal whose name is unknown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une commande"
           }
         }
       }
@@ -332,6 +461,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ activé, il était %2$@."
+          }
+        }
+      }
+    },
+    "Actual Size" : {
+      "comment" : "Menu item that gives the terminals' text its default size.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille réelle"
           }
         }
       }
@@ -736,6 +876,17 @@
         }
       }
     },
+    "Attach Terminal to Main Window" : {
+      "comment" : "Shortcut settings row for the Widget menu's Attach Terminal item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rattacher le terminal à la fenêtre principale"
+          }
+        }
+      }
+    },
     "Attach the agent to the main window" : {
       "comment" : "Help tag of the toolbar Attach button.",
       "localizations" : {
@@ -842,6 +993,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retour"
+          }
+        }
+      }
+    },
+    "Bigger" : {
+      "comment" : "Menu item that makes the terminals' text bigger.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandir"
+          }
+        }
+      }
+    },
+    "Bigger Terminal Text" : {
+      "comment" : "Shortcut settings row for the Terminal menu's Bigger item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandir le texte du terminal"
           }
         }
       }
@@ -1121,6 +1294,28 @@
         }
       }
     },
+    "Clear" : {
+      "comment" : "Menu item that clears the task's terminal and its scrollback.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer"
+          }
+        }
+      }
+    },
+    "Clear Terminal" : {
+      "comment" : "Shortcut settings row for the Terminal menu's Clear item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer le terminal"
+          }
+        }
+      }
+    },
     "Click a shortcut, then type the new keys. Escape cancels, Delete removes it." : {
       "comment" : "How to change a shortcut, in Settings.",
       "localizations" : {
@@ -1154,6 +1349,50 @@
         }
       }
     },
+    "Close Find Bar" : {
+      "comment" : "Button of the terminal's find bar that hides it.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer la barre de recherche"
+          }
+        }
+      }
+    },
+    "Close Terminal" : {
+      "comment" : "Shortcut settings row for the Terminal menu's Close Terminal item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer le terminal"
+          }
+        }
+      }
+    },
+    "Close the Terminal?" : {
+      "comment" : "Title of the confirmation shown before closing a terminal that runs a command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer le terminal ?"
+          }
+        }
+      }
+    },
+    "Close the terminal" : {
+      "comment" : "Help tag of the docked terminal's Close button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer le terminal"
+          }
+        }
+      }
+    },
     "Closed the %@ window: the widget is docked again." : {
       "comment" : "Spaces Lab journal line.",
       "localizations" : {
@@ -1161,6 +1400,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fenêtre %@ fermée : le widget est de nouveau ancré."
+          }
+        }
+      }
+    },
+    "Closing it stops %@." : {
+      "comment" : "Message of the confirmation shown before closing a terminal that runs commands. The argument lists them, such as npm and sleep in the background.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fermer arrête %@."
           }
         }
       }
@@ -1385,6 +1635,17 @@
         }
       }
     },
+    "Detach Terminal" : {
+      "comment" : "Shortcut settings row for the Widget menu's Detach Terminal item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détacher le terminal"
+          }
+        }
+      }
+    },
     "Detach a widget in the Spaces Lab to see it here." : {
       "comment" : "Empty attention panel description.",
       "localizations" : {
@@ -1414,6 +1675,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détacher l’agent dans sa propre fenêtre"
+          }
+        }
+      }
+    },
+    "Detach the terminal into its own window" : {
+      "comment" : "Help tag of the docked terminal's Detach button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détacher le terminal dans sa propre fenêtre"
           }
         }
       }
@@ -1656,6 +1928,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Résultats rapides"
+          }
+        }
+      }
+    },
+    "Find" : {
+      "comment" : "Placeholder of the terminal's find field.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        }
+      }
+    },
+    "Find in Terminal" : {
+      "comment" : "Shortcut settings row for the Terminal menu's Find item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans le terminal"
+          }
+        }
+      }
+    },
+    "Find…" : {
+      "comment" : "Menu item that shows the find bar of the task's terminal.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher…"
           }
         }
       }
@@ -1935,6 +2240,17 @@
         }
       }
     },
+    "Its terminal will be closed." : {
+      "comment" : "Added to the archive confirmation when the task's terminal runs.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son terminal sera fermé."
+          }
+        }
+      }
+    },
     "Journal" : {
       "comment" : "Spaces Lab and Voice Lab section listing what the app saw.",
       "localizations" : {
@@ -2133,6 +2449,17 @@
         }
       }
     },
+    "Match Case" : {
+      "comment" : "Option of the terminal's find bar: tells upper and lower case apart.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respecter la casse"
+          }
+        }
+      }
+    },
     "Message" : {
       "comment" : "Placeholder of the field where the user writes to the agent.",
       "localizations" : {
@@ -2287,6 +2614,17 @@
         }
       }
     },
+    "Next" : {
+      "comment" : "Button of the terminal's find bar that selects the next match.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        }
+      }
+    },
     "Next Waiting Task" : {
       "comment" : "Go menu item that goes to the next task waiting for the user.",
       "localizations" : {
@@ -2404,6 +2742,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non téléchargé"
+          }
+        }
+      }
+    },
+    "Not Found" : {
+      "comment" : "Shown in the terminal's find bar when the query matches nothing.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introuvable"
           }
         }
       }
@@ -2683,6 +3032,17 @@
         }
       }
     },
+    "Previous" : {
+      "comment" : "Button of the terminal's find bar that selects the previous match.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Précédent"
+          }
+        }
+      }
+    },
     "Project" : {
       "comment" : "New Task field: the project folder.",
       "localizations" : {
@@ -2712,6 +3072,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ placé sur tous les bureaux."
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "comment" : "Confirms quitting while commands run in terminals.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter"
+          }
+        }
+      }
+    },
+    "Quit Atelier?" : {
+      "comment" : "Title of the confirmation shown before quitting while commands run in terminals.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter Atelier ?"
+          }
+        }
+      }
+    },
+    "Quitting stops what runs in the terminals: %@." : {
+      "comment" : "Message of the quit confirmation. The argument lists the running commands and their tasks.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter arrête ce qui tourne dans les terminaux : %@."
           }
         }
       }
@@ -2833,6 +3226,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ enregistré."
+          }
+        }
+      }
+    },
+    "Regular Expression" : {
+      "comment" : "Option of the terminal's find bar: the query is a regular expression.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expression régulière"
           }
         }
       }
@@ -3255,6 +3659,28 @@
         }
       }
     },
+    "Show Terminal" : {
+      "comment" : "Shortcut settings row for the Terminal menu's Show Terminal item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le terminal"
+          }
+        }
+      }
+    },
+    "Show Terminal Window" : {
+      "comment" : "Menu item that brings a task's detached terminal window forward.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la fenêtre du terminal"
+          }
+        }
+      }
+    },
     "Show Window" : {
       "comment" : "Button that brings a detached widget's window forward.",
       "localizations" : {
@@ -3284,6 +3710,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher ou masquer le panneau d’attention"
+          }
+        }
+      }
+    },
+    "Show the terminal in the task's worktree" : {
+      "comment" : "Help tag of the toolbar Terminal button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le terminal dans le worktree de la tâche"
           }
         }
       }
@@ -3376,6 +3813,28 @@
         }
       }
     },
+    "Smaller" : {
+      "comment" : "Menu item that makes the terminals' text smaller.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réduire"
+          }
+        }
+      }
+    },
+    "Smaller Terminal Text" : {
+      "comment" : "Shortcut settings row for the Terminal menu's Smaller item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réduire le texte du terminal"
+          }
+        }
+      }
+    },
     "Some Tasks Are Missing" : {
       "comment" : "Alert title when some stored tasks cannot be read.",
       "localizations" : {
@@ -3416,6 +3875,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modèle vocal"
+          }
+        }
+      }
+    },
+    "Start New Shell" : {
+      "comment" : "Button that starts a new shell in a terminal whose shell ended.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau shell"
           }
         }
       }
@@ -3629,6 +4099,28 @@
         }
       }
     },
+    "Terminal Text at Actual Size" : {
+      "comment" : "Shortcut settings row for the Terminal menu's Actual Size item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte du terminal à la taille réelle"
+          }
+        }
+      }
+    },
+    "Terminal of %@" : {
+      "comment" : "VoiceOver name of a task's terminal. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminal de %@"
+          }
+        }
+      }
+    },
     "The Agent Did Not Get It" : {
       "comment" : "Title when writing to the agent session fails.",
       "localizations" : {
@@ -3680,6 +4172,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La tâche n’a pas été enregistrée"
+          }
+        }
+      }
+    },
+    "The Terminal Could Not Start" : {
+      "comment" : "Title shown in a terminal whose shell could not start.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le terminal n’a pas pu démarrer"
           }
         }
       }
@@ -3882,6 +4385,61 @@
         }
       }
     },
+    "The shell ended with status %d." : {
+      "comment" : "Shown under a terminal whose shell exited with an error. The argument is the exit status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le shell s’est terminé avec le code %d."
+          }
+        }
+      }
+    },
+    "The shell ended, and macOS did not say how." : {
+      "comment" : "Shown under a terminal whose shell is gone without an exit status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le shell s’est terminé, sans que macOS dise comment."
+          }
+        }
+      }
+    },
+    "The shell ended." : {
+      "comment" : "Shown under a terminal whose shell exited normally.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le shell s’est terminé."
+          }
+        }
+      }
+    },
+    "The shell is already running." : {
+      "comment" : "Shown when a terminal is asked to start a shell twice.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le shell tourne déjà."
+          }
+        }
+      }
+    },
+    "The shell was stopped by signal %@." : {
+      "comment" : "Shown under a terminal whose shell was killed by a signal. The argument is the signal name, such as SIGKILL.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le shell a été arrêté par le signal %@."
+          }
+        }
+      }
+    },
     "The shortcut could not be registered (error %d)." : {
       "comment" : "Shown when registering a global shortcut fails. The argument is a system error code.",
       "localizations" : {
@@ -3944,6 +4502,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le worktree de la tâche a été supprimé en dehors d’Atelier : %@"
+          }
+        }
+      }
+    },
+    "The terminal was closed before its shell started." : {
+      "comment" : "Shown when a terminal was closed while its shell was being prepared.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le terminal a été fermé avant que son shell démarre."
           }
         }
       }
@@ -4245,6 +4814,17 @@
         }
       }
     },
+    "Whole Words" : {
+      "comment" : "Option of the terminal's find bar: only whole words match.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mots entiers"
+          }
+        }
+      }
+    },
     "Widget" : {
       "comment" : "Menu bar menu with the actions on widgets.",
       "localizations" : {
@@ -4443,6 +5023,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "verrouiller l’écran"
+          }
+        }
+      }
+    },
+    "macOS has no terminal left to give (%@). Close a few terminals and try again." : {
+      "comment" : "Shown when no pseudo-terminal is available. The argument is the system's error message.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS n’a plus de terminal disponible (%@). Ferme quelques terminaux et réessaie."
           }
         }
       }

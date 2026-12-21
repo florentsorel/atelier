@@ -74,6 +74,13 @@ struct TaskToolbar: ToolbarContent {
                 .disabled(library.canDetach(task.id, .agent) == false)
             }
             Button {
+                navigator.showTerminal(task.id)
+            } label: {
+                Label(String(localized: "Terminal", comment: "Toolbar button that shows the task's terminal, opening one if needed."), systemImage: WidgetKind.terminal.symbolName)
+            }
+            .help(Text("Show the terminal in the task's worktree", comment: "Help tag of the toolbar Terminal button."))
+            .disabled(task.canShowTerminal == false)
+            Button {
                 navigator.confirmArchive(task.id)
             } label: {
                 Label(String(localized: "Archive…", comment: "Toolbar button that archives the task after a confirmation."), systemImage: "archivebox")

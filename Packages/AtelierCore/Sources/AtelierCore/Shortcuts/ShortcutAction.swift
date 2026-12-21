@@ -11,6 +11,15 @@ public enum ShortcutAction: String, CaseIterable, Hashable, Codable, CodingKeyRe
     case sendMessage
     case detachAgent
     case attachAgent
+    case showTerminal
+    case clearTerminal
+    case findInTerminal
+    case biggerTerminalText
+    case smallerTerminalText
+    case actualSizeTerminalText
+    case detachTerminal
+    case attachTerminal
+    case closeTerminal
     case toggleAttentionPanel
     case nextWaitingTask
     case overview
@@ -38,7 +47,16 @@ public enum ShortcutAction: String, CaseIterable, Hashable, Codable, CodingKeyRe
         case .allowPermission: KeyCombination(.character("y", keyCode: 16), [.option, .command])
         case .denyPermission: KeyCombination(.character("n", keyCode: 45), [.option, .command])
         case .sendMessage: KeyCombination(.returnKey, .command)
-        case .detachAgent, .attachAgent, .toggleAttentionPanel: nil
+        // Terminal has no key to show a terminal; ⌃⌘T is free in the standard menus and types
+        // nothing on any layout.
+        case .showTerminal: KeyCombination(.character("t", keyCode: 17), [.control, .command])
+        // The keys Terminal uses for the same actions.
+        case .clearTerminal: KeyCombination(.character("k", keyCode: 40), .command)
+        case .findInTerminal: KeyCombination(.character("f", keyCode: 3), .command)
+        case .biggerTerminalText: KeyCombination(.character("+", keyCode: 24), .command)
+        case .smallerTerminalText: KeyCombination(.character("-", keyCode: 27), .command)
+        case .actualSizeTerminalText: KeyCombination(.character("0", keyCode: 29), .command)
+        case .detachAgent, .attachAgent, .detachTerminal, .attachTerminal, .closeTerminal, .toggleAttentionPanel: nil
         case .nextWaitingTask: KeyCombination(.tab, .control)
         case .overview: KeyCombination(.character("o", keyCode: 31), ShortcutSlot.defaultTaskModifiers)
         case .newUpcomingTask: KeyCombination(.character("n", keyCode: 45), ShortcutSlot.defaultTaskModifiers)
