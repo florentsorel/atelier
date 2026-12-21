@@ -6,19 +6,26 @@ struct MainWindow: View {
     @Bindable var window: MainWindowState
     let navigator: TaskNavigator
     let shortcuts: GlobalShortcuts
+    let widgets: WidgetWindows
 
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         NavigationSplitView(columnVisibility: $window.columnVisibility) {
-            TaskSidebar(library: library, window: window, shortcuts: shortcuts)
+            TaskSidebar(library: library, window: window, shortcuts: shortcuts, widgets: widgets)
         } detail: {
             if let task = library.selectedTask {
-                AgentWidget(task: task, library: library)
-                    .id(task.id)
-                    .navigationTitle(task.name)
-                    .toolbar(removing: .title)
-                    .toolbar { TaskToolbar(task: task, library: library, window: window) }
+                Group {
+                    if task.widgets.placement(of: .agent) == .detached {
+                        DetachedWidgetPlaceholder(task: task, kind: .agent, widgets: widgets)
+                    } else {
+                        AgentWidget(task: task, library: library)
+                    }
+                }
+                .id(task.id)
+                .navigationTitle(task.name)
+                .toolbar(removing: .title)
+                .toolbar { TaskToolbar(task: task, library: library, window: window, widgets: widgets) }
             } else {
                 ContentUnavailableView {
                     Label(String(localized: "No Task Selected", comment: "Detail title when no task is selected."), systemImage: "sidebar.left")
@@ -58,6 +65,13 @@ struct MainWindow: View {
         }
         .onAppear {
             navigator.openWindow = openWindow
+        }
+        // The confirmation shows in the main window, which may be behind a detached widget
+        // or on another Space when the Task menu asks for it.
+        .onChange(of: window.taskToArchive) { _, id in
+            if id != nil {
+                navigator.bringMainWindowForward()
+            }
         }
         .task {
             await library.load()

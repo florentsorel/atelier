@@ -19,6 +19,25 @@ struct AtelierTaskLaunchTests {
         #expect(current.worktree == worktree)
     }
 
+    @Test func aLaunchedTaskGetsItsAgentWidgetDocked() throws {
+        let task = AtelierTask(name: "x", projectFolder: URL(filePath: "/tmp/project"), branch: "feat/x")
+        #expect(task.widgets.widgets.isEmpty)
+
+        let current = try #require(task.adoptingWorktree(of: launchStarted(from: task)))
+
+        #expect(current.widgets.placement(of: .agent) == .docked)
+    }
+
+    @Test func relaunchingKeepsTheAgentWidgetWhereItIs() throws {
+        var task = AtelierTask(name: "x", projectFolder: URL(filePath: "/tmp/project"), worktree: worktree, branch: "feat/x")
+        task.settleWidgets()
+        task.widgets.detach(.agent)
+
+        let current = try #require(task.adoptingWorktree(of: launchStarted(from: task)))
+
+        #expect(current.widgets.placement(of: .agent) == .detached)
+    }
+
     @Test func changesMadeDuringTheLaunchAreKept() throws {
         let task = AtelierTask(name: "x", projectFolder: URL(filePath: "/tmp/project"), branch: "feat/x")
         let prepared = launchStarted(from: task)

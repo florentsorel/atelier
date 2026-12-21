@@ -15,6 +15,8 @@ struct TaskStoreTests {
     private func launchedTask() -> AtelierTask {
         var widgets = WidgetBoard(widgets: [.agent, .terminal])
         widgets.detach(.agent)
+        widgets.setFrame(WidgetFrame(x: 120.5, y: -40, width: 640, height: 480), of: .agent)
+        widgets.setFrame(WidgetFrame(x: 10, y: 10, width: 300, height: 200), of: .terminal)
         var task = AtelierTask(
             name: "toto",
             projectFolder: URL(filePath: "/Users/me/Code/my project", directoryHint: .isDirectory),
@@ -166,6 +168,23 @@ struct TaskStoreTests {
         let journal = try await store.journal(for: task.id)
         #expect(journal.records.map(\.event) == [.messageSent(text: "readable")])
         #expect(journal.skippedCount == 1)
+    }
+
+    @Test func readsABoardSavedWithoutFrames() async throws {
+        defer { removeFile() }
+        let store = try TaskStore(fileURL: fileURL)
+        let id = UUID()
+
+        let other = try SQLiteDatabase(fileURL: fileURL)
+        try other.execute("""
+            INSERT INTO tasks VALUES
+                ('\(id.uuidString)', 'older', 'file:///tmp/a/', 'file:///tmp/w/', 'feat/a', '[]',
+                 '{"widgets":["agent"],"detached":["agent"]}', 'review', 0, 1);
+            """)
+
+        let task = try #require(try await store.loadTasks().records.first)
+        #expect(task.widgets.placement(of: .agent) == .detached)
+        #expect(task.widgets.frame(of: .agent) == nil)
     }
 
     @Test func usesWriteAheadLogging() async throws {
