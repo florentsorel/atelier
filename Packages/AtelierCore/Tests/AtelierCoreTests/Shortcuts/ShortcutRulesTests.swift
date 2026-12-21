@@ -142,6 +142,13 @@ struct ShortcutRulesTests {
         #expect(ShortcutRules.problem(with: keys, for: .action(.detachAgent), in: standard) == .textEditing)
     }
 
+    @Test func shiftWithCommandOrOptionAndAnEditingKeySelectsText() {
+        #expect(ShortcutRules.problem(with: KeyCombination(.leftArrow, [.shift, .command]), for: .action(.overview), in: standard) == .textEditing)
+        #expect(ShortcutRules.problem(with: KeyCombination(.rightArrow, [.shift, .option]), for: .action(.detachAgent), in: standard) == .textEditing)
+        #expect(ShortcutRules.problem(with: KeyCombination(.upArrow, [.shift, .command]), for: .action(.allowPermission), in: standard) == .textEditing)
+        #expect(ShortcutRules.problem(with: KeyCombination(.end, [.shift, .option]), for: .action(.detachAgent), in: standard) == .textEditing)
+    }
+
     @Test func commandReturnIsNotTextEditing() {
         var bindings = standard
         bindings.set(nil, for: .sendMessage)
@@ -179,5 +186,30 @@ struct ShortcutRulesTests {
         bindings.setTaskNumberModifiers([.control, .command])
         bindings.set(keys("5", 23, [.control, .option]), for: .overview)
         #expect(ShortcutRules.problemRestoringDefault(of: .taskNumbers, in: bindings) == .usedBy(.action(.overview)))
+    }
+
+    @Test func aSavedShortcutTheRulesRefuseGetsItsDefaultBack() {
+        var saved = ShortcutBindings()
+        saved.set(KeyCombination(.leftArrow, [.shift, .command]), for: .overview)
+        let applicable = ShortcutRules.applicable(saved)
+        #expect(applicable.isDefault(.action(.overview)))
+        #expect(ShortcutRules.problems(in: saved)[.action(.overview)] == .textEditing)
+    }
+
+    @Test func aRefusedShortcutWhoseDefaultIsTakenGetsNone() throws {
+        let overviewDefault = try #require(ShortcutAction.overview.defaultKeys)
+        var saved = ShortcutBindings()
+        saved.set(KeyCombination(.leftArrow, [.shift, .command]), for: .overview)
+        saved.set(overviewDefault, for: .launchTask)
+        let applicable = ShortcutRules.applicable(saved)
+        #expect(applicable.keys(for: .overview) == nil)
+        #expect(applicable.keys(for: .launchTask) == overviewDefault)
+        #expect(ShortcutRules.problems(in: applicable).isEmpty)
+    }
+
+    @Test func validShortcutsAreAppliedAsSaved() {
+        var saved = ShortcutBindings()
+        saved.set(KeyCombination(.character("k", keyCode: 40), [.control, .option, .command]), for: .overview)
+        #expect(ShortcutRules.applicable(saved) == saved)
     }
 }

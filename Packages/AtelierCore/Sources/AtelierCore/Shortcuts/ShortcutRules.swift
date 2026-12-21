@@ -53,6 +53,25 @@ public enum ShortcutRules {
         return problems
     }
 
+    /// The shortcuts the app acts on: a saved shortcut with a problem, such as one a newer
+    /// rule refuses, gets its default keys back, or none when its default has a problem too.
+    /// A shortcut that has no problem is never moved for another one's default. Settings still
+    /// shows the problem from the saved shortcuts.
+    public static func applicable(_ bindings: ShortcutBindings) -> ShortcutBindings {
+        var applicable = bindings
+        let broken = ShortcutSlot.all.filter(problems(in: bindings).keys.contains)
+        for slot in broken {
+            applicable.reset(slot)
+        }
+        for slot in broken where problems(in: applicable)[slot] != nil {
+            switch slot {
+            case .action(let action): applicable.set(nil, for: action)
+            case .taskNumbers: applicable.setTaskNumberModifiers(nil)
+            }
+        }
+        return applicable
+    }
+
     /// What is wrong with the keys for `slot` whatever the other shortcuts are.
     static func intrinsicProblem(with keys: KeyCombination, for slot: ShortcutSlot) -> ShortcutProblem? {
         let modifiers = keys.modifiers
@@ -65,7 +84,7 @@ public enum ShortcutRules {
         if let reserved = ReservedShortcut.reserving(keys, scope: slot.scope) {
             return .reserved(reserved)
         }
-        if modifiers.count == 1, named?.isTextEditing == true {
+        if named?.isTextEditing == true, editsText(modifiers) {
             return .textEditing
         }
         // ⇧↩, ⌥↩ and ⌃↩ insert a line break in many text views. ⌘↩ inserts nothing: apps use it
@@ -89,6 +108,18 @@ public enum ShortcutRules {
             return .tooFewModifiers
         }
         return nil
+    }
+
+    /// Text views move by word, line or page with one modifier and an arrow, Home, End or Page
+    /// Up/Down, and extend the selection with ⇧ added to ⌘ or ⌥ (⇧⌘← selects to the start of
+    /// the line). Taking those keys takes moving and selecting away from text fields.
+    private static func editsText(_ modifiers: KeyModifiers) -> Bool {
+        if modifiers.count == 1 {
+            return true
+        }
+        let selectsFurther: KeyModifiers = [.shift, .command]
+        let selectsByWord: KeyModifiers = [.shift, .option]
+        return modifiers == selectsFurther || modifiers == selectsByWord
     }
 
     /// Allowing runs what the agent asked for, so it takes ⌘ with another modifier, and never

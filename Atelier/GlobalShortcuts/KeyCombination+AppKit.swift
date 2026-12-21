@@ -31,20 +31,22 @@ extension KeyCombination {
     /// what that key types on the layout selected now: ⌃⌥O recorded on a US keyboard is ⌃⌥R on
     /// Dvorak.
     func symbols(in scope: ShortcutScope) -> String {
-        onLayout(for: scope).symbols
+        (onLayout(for: scope) ?? self).symbols
     }
 
-    func keyboardShortcut(in scope: ShortcutScope) -> KeyboardShortcut {
-        onLayout(for: scope).keyboardShortcut
+    /// `nil` when the layout has no character for the key of a global shortcut: a menu item
+    /// with the recorded character would answer another key than the hot key.
+    func keyboardShortcut(in scope: ShortcutScope) -> KeyboardShortcut? {
+        onLayout(for: scope)?.keyboardShortcut
     }
 
-    private func onLayout(for scope: ShortcutScope) -> KeyCombination {
+    private func onLayout(for scope: ShortcutScope) -> KeyCombination? {
         // The number row keeps its digit: its keycaps show it on every layout, also French
         // AZERTY where the digit is the shifted character.
-        guard scope == .global, key.typesCharacter, key.named == nil, key.digit == nil,
-              let character = KeyboardLayout.character(forKeyCode: key.keyCode)
-        else { return self }
-        return KeyCombination(ShortcutKey(keyCode: key.keyCode, character: character), modifiers)
+        guard scope == .global, key.typesCharacter, key.named == nil, key.digit == nil else { return self }
+        return KeyboardLayout.shared.character(forKeyCode: key.keyCode).map {
+            KeyCombination(ShortcutKey(keyCode: key.keyCode, character: $0), modifiers)
+        }
     }
 
     static var spaceName: String {

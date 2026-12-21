@@ -2,8 +2,8 @@ import AtelierCore
 import SwiftUI
 
 /// The setup of the first launch, in two steps: the project folders, then the agents. It can
-/// be skipped, and opened again from Settings or the app menu. At first launch, Escape only
-/// closes it: it shows again at the next launch until the user skips it or finishes it.
+/// be skipped, and opened again from Settings or the app menu. At first launch, Later (and
+/// Escape) only closes it: it shows again at the next launch until the user skips or finishes it.
 struct SetupSheet: View {
     @Bindable var settings: AppSettings
     let agents: AgentDirectory
@@ -32,9 +32,6 @@ struct SetupSheet: View {
             footer
         }
         .frame(width: 600, height: 520)
-        .onExitCommand {
-            dismiss()
-        }
     }
 
     private var header: some View {
@@ -67,6 +64,11 @@ struct SetupSheet: View {
                     finish()
                 }
                 .help(String(localized: "You can come back to it from Settings › General.", comment: "Tooltip of the Skip Setup button."))
+                Button(String(localized: "Later", comment: "Closes the first-launch setup; it shows again at the next launch.")) {
+                    dismiss()
+                }
+                .keyboardShortcut(.cancelAction)
+                .help(String(localized: "Shows the setup again at the next launch.", comment: "Tooltip of the Later button of the first-launch setup."))
             }
             Spacer()
             if let previous = step.previous {

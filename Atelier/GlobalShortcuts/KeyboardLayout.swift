@@ -1,11 +1,29 @@
-import Foundation
 import Carbon.HIToolbox
+import Foundation
+import Observation
 
-/// What the keys type on the keyboard layout the user has selected now.
-enum KeyboardLayout {
+/// What the keys type on the keyboard layout the user has selected now. Views that show it
+/// are drawn again when the user selects another input source.
+@Observable
+final class KeyboardLayout {
+    static let shared = KeyboardLayout()
+
+    private var changeCount = 0
+    @ObservationIgnored private var watcher: Task<Void, Never>?
+
+    private init() {
+        let name = Notification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String)
+        watcher = Task { [weak self] in
+            for await _ in DistributedNotificationCenter.default().notifications(named: name) {
+                self?.changeCount += 1
+            }
+        }
+    }
+
     /// The character the key at `keyCode` shows with no modifier, lowercased, or `nil` when the
     /// layout has none for it.
-    static func character(forKeyCode keyCode: UInt16) -> String? {
+    func character(forKeyCode keyCode: UInt16) -> String? {
+        _ = changeCount
         guard let source = TISCopyCurrentKeyboardLayoutInputSource()?.takeRetainedValue(),
               let property = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData)
         else { return nil }
@@ -21,7 +39,7 @@ enum KeyboardLayout {
             UInt16(kUCKeyActionDisplay),
             0,
             UInt32(LMGetKbdType()),
-            OptionBits(kUCKeyTranslateNoDeadKeysBit),
+            OptionBits(kUCKeyTranslateNoDeadKeysMask),
             &deadKeyState,
             characters.count,
             &length,

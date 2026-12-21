@@ -7,8 +7,10 @@ import SwiftUI
 ///
 /// Views read these while drawing, so a change in Settings updates every menu and button.
 enum AppShortcuts {
+    /// Only the shortcuts that follow the rules act: a saved one that breaks them, such as one
+    /// saved before a rule existed, acts with its default keys, while Settings shows its problem.
     private static var bindings: ShortcutBindings {
-        AppSettings.shared.shortcuts
+        ShortcutRules.applicable(AppSettings.shared.shortcuts)
     }
 
     /// The keys of a menu item or button, or `nil` when the user turned the shortcut off.

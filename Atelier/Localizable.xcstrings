@@ -2001,6 +2001,17 @@
         }
       }
     },
+    "Later" : {
+      "comment" : "Closes the first-launch setup; it shows again at the next launch.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        }
+      }
+    },
     "Launch" : {
       "comment" : "Menu item that starts a task's agent.\nStarts a task's agent.\nToolbar button that starts the task's agent.",
       "localizations" : {
@@ -3284,6 +3295,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Panneau d’attention de nouveau affiché."
+          }
+        }
+      }
+    },
+    "Shows the setup again at the next launch." : {
+      "comment" : "Tooltip of the Later button of the first-launch setup.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche à nouveau la configuration au prochain lancement."
           }
         }
       }
