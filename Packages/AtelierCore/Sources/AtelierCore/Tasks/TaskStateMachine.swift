@@ -20,25 +20,30 @@ public struct TaskStateMachine: Sendable, Equatable {
             state = .done
         case .session(let sessionEvent):
             session.apply(sessionEvent)
-            state = Self.state(after: session.status, from: state)
+            state = Self.state(after: session.status, stopRequested: session.stopRequested, from: state)
         }
         return state
     }
 
-    static func state(after status: SessionStatus, from current: TaskState) -> TaskState {
+    static func state(after status: SessionStatus, stopRequested: Bool, from current: TaskState) -> TaskState {
         switch status {
         case .starting, .ready:
             // Launching a session asks nothing of the agent yet: the task leaves its state on
             // the first turn.
             current
         case .interrupted:
-            // The user stopped the turn. The agent now waits for their next instruction, so
-            // the task waits for them instead of showing work that is not happening.
-            .waiting
+            // The user ended the turn. It asks no question, and its partial work is there to
+            // look at.
+            .review
         case .ended:
-            // A session that exits normally or on the user's request keeps a question, a
-            // review or a failure for the user. Work cut short waits for them, as above.
-            current == .running || current == .permission ? .waiting : current
+            switch current {
+            case .running, .permission:
+                // Work cut short by the user is reviewed like an interrupted turn. Cut short
+                // without being asked, even with a clean exit, the session did not finish.
+                stopRequested ? .review : .failed
+            case .upcoming, .waiting, .review, .done, .failed:
+                current
+            }
         case .working, .needsPermission, .waitingForAnswer, .readyForReview, .turnFailed, .failed:
             status.agentState.map(TaskState.init) ?? current
         }

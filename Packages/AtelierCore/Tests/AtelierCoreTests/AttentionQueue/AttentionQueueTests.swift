@@ -8,16 +8,12 @@ struct AttentionQueueTests {
     private func task(
         _ name: String,
         _ state: TaskState,
-        enteredAfter seconds: TimeInterval,
-        id: String? = nil,
-        archived: Bool = false
+        enteredAfter seconds: TimeInterval
     ) -> AtelierTask {
         AtelierTask(
-            id: id.flatMap(UUID.init(uuidString:)).map(TaskID.init) ?? TaskID(),
             name: name,
             projectFolder: URL(filePath: "/tmp/\(name)", directoryHint: .isDirectory),
             createdAt: origin,
-            isArchived: archived,
             state: state,
             stateEnteredAt: origin.addingTimeInterval(seconds)
         )
@@ -49,12 +45,13 @@ struct AttentionQueueTests {
         #expect(names(tasks) == ["recent permission", "old", "middle", "new"])
     }
 
-    @Test func tiesBreakOnTheTaskID() {
-        let first = task("first", .review, enteredAfter: 5, id: "00000000-0000-0000-0000-000000000001")
-        let second = task("second", .review, enteredAfter: 5, id: "00000000-0000-0000-0000-000000000002")
+    @Test func tiesKeepTheInputOrder() {
+        let first = task("first", .review, enteredAfter: 5)
+        let second = task("second", .review, enteredAfter: 5)
+        let third = task("third", .review, enteredAfter: 5)
 
-        #expect(names([second, first]) == ["first", "second"])
-        #expect(names([first, second]) == ["first", "second"])
+        #expect(names([first, second, third]) == ["first", "second", "third"])
+        #expect(names([third, first, second]) == ["third", "first", "second"])
     }
 
     @Test func leavesOutTasksThatDoNotNeedTheUser() {
@@ -62,7 +59,6 @@ struct AttentionQueueTests {
             task("upcoming", .upcoming, enteredAfter: 0),
             task("running", .running, enteredAfter: 0),
             task("done", .done, enteredAfter: 0),
-            task("archived review", .review, enteredAfter: 0, archived: true),
             task("review", .review, enteredAfter: 0),
         ]
 

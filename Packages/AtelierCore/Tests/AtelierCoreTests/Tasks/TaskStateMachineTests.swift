@@ -95,19 +95,33 @@ struct TaskStateMachineTests {
         #expect(state(after: [.session(.launched), .session(.sentMessage), error]) == .failed)
     }
 
-    @Test func interruptingATurnWaitsForTheUser() {
-        let interrupted = TaskEvent.session(.received(.turnEnded(TurnResult(outcome: .error(subtype: "error_during_execution")))))
+    private let interrupted = TaskEvent.session(.received(.turnEnded(TurnResult(outcome: .error(subtype: "error_during_execution")))))
 
+    @Test func interruptingATurnAsksForAReview() {
         #expect(state(after: [
             .session(.launched), .session(.sentMessage), .session(.requestedInterrupt), interrupted,
-        ]) == .waiting)
+        ]) == .review)
     }
 
-    @Test func stoppingAWorkingSessionWaitsForTheUser() {
+    @Test func interruptingThenStoppingKeepsTheReview() {
+        #expect(state(after: [
+            .session(.launched), .session(.sentMessage), .session(.requestedInterrupt), interrupted,
+            .session(.requestedStop), .session(.exited(status: SIGTERM)),
+        ]) == .review)
+    }
+
+    @Test func stoppingAWorkingSessionAsksForAReview() {
         #expect(state(after: [
             .session(.launched), .session(.sentMessage), permission("p-1"),
             .session(.requestedStop), .session(.exited(status: SIGTERM)),
-        ]) == .waiting)
+        ]) == .review)
+    }
+
+    @Test func cleanExitInTheMiddleOfATurnFails() {
+        #expect(state(after: [.session(.launched), .session(.sentMessage), .session(.exited(status: 0))]) == .failed)
+        #expect(state(after: [
+            .session(.launched), .session(.sentMessage), permission("p-1"), .session(.exited(status: 0)),
+        ]) == .failed)
     }
 
     @Test func exitingAfterAFinishedTurnKeepsTheReview() {
@@ -120,22 +134,31 @@ struct TaskStateMachineTests {
     }
 
     @Test(arguments: [
-        (SessionStatus.starting, TaskState.review, TaskState.review),
-        (.ready, .upcoming, .upcoming),
-        (.working, .waiting, .running),
-        (.needsPermission, .running, .permission),
-        (.waitingForAnswer(question: "Red or blue?"), .running, .waiting),
-        (.readyForReview(summary: "Done."), .running, .review),
-        (.turnFailed(reason: "error_max_turns"), .running, .failed),
-        (.failed(exitStatus: 1), .running, .failed),
-        (.interrupted, .running, .waiting),
-        (.ended, .running, .waiting),
-        (.ended, .permission, .waiting),
-        (.ended, .waiting, .waiting),
-        (.ended, .review, .review),
-        (.ended, .failed, .failed),
+        (SessionStatus.starting, false, TaskState.review, TaskState.review),
+        (.ready, false, .upcoming, .upcoming),
+        (.working, false, .waiting, .running),
+        (.needsPermission, false, .running, .permission),
+        (.waitingForAnswer(question: "Red or blue?"), false, .running, .waiting),
+        (.readyForReview(summary: "Done."), false, .running, .review),
+        (.turnFailed(reason: "error_max_turns"), false, .running, .failed),
+        (.failed(exitStatus: 1), false, .running, .failed),
+        (.interrupted, false, .running, .review),
+        (.ended, true, .running, .review),
+        (.ended, true, .permission, .review),
+        (.ended, false, .running, .failed),
+        (.ended, false, .permission, .failed),
+        (.ended, false, .upcoming, .upcoming),
+        (.ended, false, .waiting, .waiting),
+        (.ended, true, .waiting, .waiting),
+        (.ended, false, .review, .review),
+        (.ended, false, .failed, .failed),
     ])
-    func derivesTheTaskStateFromTheSessionStatus(status: SessionStatus, current: TaskState, expected: TaskState) {
-        #expect(TaskStateMachine.state(after: status, from: current) == expected)
+    func derivesTheTaskStateFromTheSessionStatus(
+        status: SessionStatus,
+        stopRequested: Bool,
+        current: TaskState,
+        expected: TaskState
+    ) {
+        #expect(TaskStateMachine.state(after: status, stopRequested: stopRequested, from: current) == expected)
     }
 }

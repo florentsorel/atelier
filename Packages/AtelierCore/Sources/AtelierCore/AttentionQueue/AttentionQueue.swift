@@ -1,10 +1,14 @@
-/// The tasks that need the user, in the order the user should handle them.
+/// The tasks that need the user, in the order the user should handle them. Tasks that entered
+/// their state at the same instant keep the order they were given in.
 public struct AttentionQueue: Sendable, Equatable {
     public let tasks: [AtelierTask]
 
     public init(from tasks: some Sequence<AtelierTask>) {
         self.tasks = tasks
-            .compactMap { task in Self.priority(of: task).map { (task: task, priority: $0) } }
+            .enumerated()
+            .compactMap { offset, task in
+                Self.priority(of: task).map { (task: task, priority: $0, offset: offset) }
+            }
             .sorted { lhs, rhs in
                 if lhs.priority != rhs.priority {
                     return lhs.priority < rhs.priority
@@ -12,7 +16,7 @@ public struct AttentionQueue: Sendable, Equatable {
                 if lhs.task.stateEnteredAt != rhs.task.stateEnteredAt {
                     return lhs.task.stateEnteredAt < rhs.task.stateEnteredAt
                 }
-                return lhs.task.id.description < rhs.task.id.description
+                return lhs.offset < rhs.offset
             }
             .map(\.task)
     }
@@ -31,8 +35,7 @@ public struct AttentionQueue: Sendable, Equatable {
     /// blocking anything. Failed tasks come last: their session has already stopped, so waiting
     /// costs nothing more, but the user still has to relaunch or archive them.
     static func priority(of task: AtelierTask) -> Int? {
-        guard task.isArchived == false else { return nil }
-        return switch task.state {
+        switch task.state {
         case .permission: 0
         case .waiting: 1
         case .review: 2

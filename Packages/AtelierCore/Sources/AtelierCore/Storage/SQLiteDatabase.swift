@@ -22,6 +22,15 @@ final class SQLiteDatabase {
         sqlite3_close_v2(connection)
     }
 
+    /// How long a statement waits for another connection to release the file before it fails
+    /// with `SQLITE_BUSY`.
+    func setBusyTimeout(milliseconds: Int32) throws(StorageError) {
+        let status = sqlite3_busy_timeout(connection, milliseconds)
+        guard status == SQLITE_OK else {
+            throw .sqlite(code: status, message: String(cString: sqlite3_errmsg(connection)), sql: "sqlite3_busy_timeout")
+        }
+    }
+
     /// Runs one or more statements that take no parameters.
     func execute(_ sql: String) throws(StorageError) {
         var message: UnsafeMutablePointer<CChar>?

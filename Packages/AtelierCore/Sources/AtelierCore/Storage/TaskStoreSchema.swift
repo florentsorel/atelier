@@ -14,8 +14,7 @@ enum TaskStoreSchema {
             widgets TEXT NOT NULL,
             state TEXT NOT NULL,
             state_entered_at REAL NOT NULL,
-            created_at REAL NOT NULL,
-            archived INTEGER NOT NULL
+            created_at REAL NOT NULL
         );
         CREATE TABLE journal (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -31,14 +30,18 @@ enum TaskStoreSchema {
         migrations.count
     }
 
-    /// Brings the file to the current version. Returns the version it found.
+    /// Brings the file to the newest version `migrations` know. Each migration runs in its own
+    /// transaction, with the version it reaches. Returns the version it found.
     @discardableResult
-    static func migrate(_ database: SQLiteDatabase) throws(StorageError) -> Int {
+    static func migrate(
+        _ database: SQLiteDatabase,
+        with migrations: [String] = migrations
+    ) throws(StorageError) -> Int {
         let found = try database.userVersion()
-        guard found <= currentVersion else {
-            throw .unsupportedSchemaVersion(found: found, newestKnown: currentVersion)
+        guard (0...migrations.count).contains(found) else {
+            throw .unsupportedSchemaVersion(found: found, newestKnown: migrations.count)
         }
-        for version in found..<currentVersion {
+        for version in found..<migrations.count {
             try database.transaction { () throws(StorageError) in
                 try database.execute(migrations[version])
                 try database.setUserVersion(version + 1)

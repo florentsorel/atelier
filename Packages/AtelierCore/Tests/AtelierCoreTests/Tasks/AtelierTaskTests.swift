@@ -37,4 +37,26 @@ struct AtelierTaskTests {
         #expect(previous == nil)
         #expect(task.stateEnteredAt == created.addingTimeInterval(60))
     }
+
+    @Test func doneIsFinal() {
+        var task = task()
+        task.archive(at: created.addingTimeInterval(60))
+
+        let previous = task.enter(.running, at: created.addingTimeInterval(120))
+
+        #expect(previous == nil)
+        #expect(task.state == .done)
+        #expect(task.stateEnteredAt == created.addingTimeInterval(60))
+    }
+
+    @Test func archivedMeansDone() {
+        var task = task()
+        #expect(task.isArchived == false)
+
+        let previous = task.archive(at: created.addingTimeInterval(60))
+
+        #expect(previous == .upcoming)
+        #expect(task.isArchived)
+        #expect(task.state == .done)
+    }
 }

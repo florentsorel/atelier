@@ -1,6 +1,8 @@
 /// Where a task stands. A task is always in exactly one state.
 ///
-/// The raw values are stored on disk: add new ones, never change an existing one.
+/// The raw values are stored on disk: never change an existing one. A new case needs a new
+/// schema version, so that an older Atelier refuses the file instead of skipping every task
+/// in the new state.
 public enum TaskState: String, Sendable, Codable, CaseIterable {
     /// Noted for later. Nothing runs and the task has no widgets yet.
     case upcoming
