@@ -129,7 +129,7 @@ final class WidgetWindows {
         lastOpened = key
         controller.place(saved: library.task(key.taskID)?.widgets.frame(of: key.kind)) {
             let screens = NSScreen.screens.map(\.visibleFrame)
-            let size = controller.window?.frame.size ?? TaskWidgetWindowController.defaultContentSize
+            let size = controller.window?.frame.size ?? TaskWidgetWindowController.defaultContentSize(of: key.kind)
             return WindowFrameFitter.cascade(size: size, from: anchor, step: 1, in: screens)
         }
         if ordersFront {

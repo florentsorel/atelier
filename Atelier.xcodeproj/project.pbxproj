@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		AA0000000000000000000013 /* AtelierCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000014 /* AtelierCore */; };
 		AA0000000000000000000031 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000032 /* FluidAudio */; };
+		AA0000000000000000000034 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000035 /* SwiftTerm */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +32,7 @@
 			files = (
 				AA0000000000000000000013 /* AtelierCore in Frameworks */,
 				AA0000000000000000000031 /* FluidAudio in Frameworks */,
+				AA0000000000000000000034 /* SwiftTerm in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -76,6 +78,7 @@
 			packageProductDependencies = (
 				AA0000000000000000000014 /* AtelierCore */,
 				AA0000000000000000000032 /* FluidAudio */,
+				AA0000000000000000000035 /* SwiftTerm */,
 			);
 			productName = Atelier;
 			productReference = AA0000000000000000000001 /* Atelier.app */;
@@ -109,6 +112,7 @@
 			packageReferences = (
 				AA0000000000000000000012 /* XCLocalSwiftPackageReference "Packages/AtelierCore" */,
 				AA0000000000000000000033 /* XCRemoteSwiftPackageReference "FluidAudio" */,
+				AA0000000000000000000036 /* XCRemoteSwiftPackageReference "SwiftTerm" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AA0000000000000000000005 /* Products */;
@@ -281,6 +285,14 @@
 				minimumVersion = 0.18.7;
 			};
 		};
+		AA0000000000000000000036 /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.99.6;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -292,6 +304,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AA0000000000000000000033 /* XCRemoteSwiftPackageReference "FluidAudio" */;
 			productName = FluidAudio;
+		};
+		AA0000000000000000000035 /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000036 /* XCRemoteSwiftPackageReference "SwiftTerm" */;
+			productName = SwiftTerm;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

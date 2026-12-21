@@ -45,6 +45,36 @@ final class TaskNavigator {
         bringMainWindowForward()
     }
 
+    /// Shows the task's terminal and gives it the keyboard: in its own window when it is
+    /// detached, in the main window otherwise. A task without a terminal gets one, docked.
+    func showTerminal(_ id: TaskID) {
+        guard library.canShowTerminal(id), let session = library.terminal(for: id) else {
+            NSSound.beep()
+            return
+        }
+        library.addTerminal(id)
+        library.selection = id
+        if library.isDetached(id, .terminal) == false || widgets.bringForward(id, .terminal) == false {
+            bringMainWindowForward()
+        }
+        session.focus()
+    }
+
+    /// Ends the task's terminal, after asking when a command runs in it.
+    func closeTerminal(_ id: TaskID) {
+        Task {
+            if let job = await library.terminals.existing(id)?.foregroundJob() {
+                let alert = NSAlert()
+                alert.messageText = String(localized: "Close the Terminal?", comment: "Title of the confirmation shown before closing a terminal that runs a command.")
+                alert.informativeText = String(localized: "\(job.displayName) is running in it and will be stopped.", comment: "Message of the confirmation shown before closing a terminal that runs a command. The argument is the command, such as npm.")
+                alert.addButton(withTitle: String(localized: "Close Terminal", comment: "Confirms closing a terminal that runs a command."))
+                alert.addButton(withTitle: String(localized: "Cancel", comment: "Cancels closing a terminal."))
+                guard alert.runModal() == .alertFirstButtonReturn else { return }
+            }
+            await library.closeTerminal(id)
+        }
+    }
+
     /// From another app, the head of the queue: the task that waits the most. From the main
     /// window, its sheet or a detached widget, the task after the one in view, so that pressing
     /// again walks the queue.

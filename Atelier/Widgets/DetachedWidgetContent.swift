@@ -12,7 +12,11 @@ struct DetachedWidgetContent: View {
             switch key.kind {
             case .agent:
                 AgentWidget(task: task, library: library)
-            case .terminal, .preview, .diff:
+            case .terminal:
+                if let session = library.terminal(for: task.id) {
+                    TerminalContent(session: session)
+                }
+            case .preview, .diff:
                 PlaceholderPane(kind: key.kind)
             }
         }

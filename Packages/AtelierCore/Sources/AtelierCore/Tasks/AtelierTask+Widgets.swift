@@ -22,4 +22,10 @@ extension AtelierTask {
     public func canDetach(_ widget: WidgetKind) -> Bool {
         isArchived == false && widgets.placement(of: widget) == .docked
     }
+
+    /// Whether the task can have a terminal: it runs in the task's worktree, which an upcoming
+    /// task does not have yet, and an archived task closes its widgets.
+    public var canShowTerminal: Bool {
+        isArchived == false && worktree != nil
+    }
 }

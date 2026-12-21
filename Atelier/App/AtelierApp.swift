@@ -24,6 +24,7 @@ struct AtelierApp: App {
             SetupCommands(navigator: appDelegate.navigator)
             TaskCommands(library: appDelegate.library, widgets: appDelegate.widgets, navigator: appDelegate.navigator)
             WidgetCommands(library: appDelegate.library, widgets: appDelegate.widgets)
+            TerminalCommands(library: appDelegate.library, widgets: appDelegate.widgets, navigator: appDelegate.navigator)
             GoCommands(
                 library: appDelegate.library,
                 navigator: appDelegate.navigator,

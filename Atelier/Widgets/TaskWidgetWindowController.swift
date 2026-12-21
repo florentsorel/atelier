@@ -37,14 +37,20 @@ final class TaskWidgetWindowController: NSWindowController, NSWindowDelegate {
     /// window has stopped for this long.
     private static let saveDelay = Duration.milliseconds(500)
 
-    static let defaultContentSize = CGSize(width: 560, height: 640)
+    /// A conversation reads as a column; a terminal wants its 80 columns and more.
+    static func defaultContentSize(of kind: WidgetKind) -> CGSize {
+        switch kind {
+        case .agent, .preview, .diff: CGSize(width: 560, height: 640)
+        case .terminal: CGSize(width: 720, height: 460)
+        }
+    }
     private static let minimumContentSize = CGSize(width: 380, height: 320)
 
     init(key: WidgetKey, title: String, library: TaskLibrary, events: Events) {
         self.key = key
         self.events = events
         let window = NSWindow(
-            contentRect: CGRect(origin: .zero, size: Self.defaultContentSize),
+            contentRect: CGRect(origin: .zero, size: Self.defaultContentSize(of: key.kind)),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
@@ -58,7 +64,7 @@ final class TaskWidgetWindowController: NSWindowController, NSWindowDelegate {
         let content = NSHostingController(rootView: DetachedWidgetContent(key: key, library: library))
         content.sizingOptions = []
         window.contentViewController = content
-        window.setContentSize(Self.defaultContentSize)
+        window.setContentSize(Self.defaultContentSize(of: key.kind))
 
         super.init(window: window)
         window.delegate = self

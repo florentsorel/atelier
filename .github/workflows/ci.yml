@@ -39,4 +39,5 @@ jobs:
             -scheme Atelier \
             -configuration Debug \
             -derivedDataPath build \
+            -skipPackagePluginValidation \
             build

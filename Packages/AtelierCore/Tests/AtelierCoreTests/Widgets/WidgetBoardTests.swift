@@ -182,4 +182,36 @@ struct WidgetBoardTests {
         #expect(loaded.detachedWidgets == [.terminal])
         #expect(loaded.frame(of: .terminal) == nil)
     }
+
+    @Test func removingAWidgetTakesItAwayAndClosesItsWindow() {
+        var board = board
+        board.detach(.terminal)
+
+        let removed = board.remove(.terminal)
+
+        #expect(removed)
+        #expect(board.widgets == [.agent, .preview])
+        #expect(board.placement(of: .terminal) == nil)
+        #expect(board.detachedWidgets.isEmpty)
+    }
+
+    @Test func aRemovedWidgetComesBackDockedAtItsLastFrame() throws {
+        var board = board
+        let frame = WidgetFrame(x: 40, y: 60, width: 700, height: 420)
+        board.setFrame(frame, of: .terminal)
+        board.detach(.terminal)
+        board.remove(.terminal)
+
+        board.add(.terminal)
+
+        #expect(board.placement(of: .terminal) == .docked)
+        #expect(board.frame(of: .terminal) == frame)
+    }
+
+    @Test func removingAWidgetTheTaskLacksChangesNothing() {
+        var board = WidgetBoard(widgets: [.agent])
+
+        #expect(board.remove(.terminal) == false)
+        #expect(board.widgets == [.agent])
+    }
 }
