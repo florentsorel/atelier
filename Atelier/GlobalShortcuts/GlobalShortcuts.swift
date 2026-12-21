@@ -1,9 +1,10 @@
 import AppKit
+import AtelierCore
 import Observation
 import os
 
 /// Registers the app's global shortcuts and keeps the ones that could not be registered, so
-/// that the app shows them instead of failing silently. It tries those again when another app
+/// that the app shows them, in its menus and in Settings, instead of failing silently. It tries those again when another app
 /// quits and when Atelier becomes active: the user may have quit or reconfigured the app that
 /// held them.
 @Observable
@@ -11,7 +12,7 @@ final class GlobalShortcuts {
     /// The shortcuts that are not available, with the reason.
     private(set) var problems: [GlobalShortcut.Action: GlobalHotKeyError] = [:]
 
-    @ObservationIgnored private var hotKeys: [GlobalShortcut.Action: GlobalHotKey] = [:]
+    @ObservationIgnored private var hotKeys: [GlobalShortcut.Action: (keys: KeyCombination, hotKey: GlobalHotKey)] = [:]
     @ObservationIgnored private var perform: ((GlobalShortcut.Action) -> Void)?
     @ObservationIgnored private var retries: [Task<Void, Never>] = []
 
@@ -36,15 +37,14 @@ final class GlobalShortcuts {
         problems[action]
     }
 
-    /// Registers every shortcut of `AppShortcuts.global`, once. Each one is exclusive: a key
-    /// that goes to a task must not also act in another app, and only an exclusive
-    /// registration learns that another app holds the keys.
+    /// Registers the global shortcuts of the settings, and follows them: a shortcut changed in
+    /// Settings is registered again at once. Each one is exclusive: a key that goes to a task must
+    /// not also act in another app, and only an exclusive registration learns that another app
+    /// holds the keys.
     func register(perform: @escaping (GlobalShortcut.Action) -> Void) {
         guard self.perform == nil else { return }
         self.perform = perform
-        for shortcut in AppShortcuts.global {
-            register(shortcut)
-        }
+        followSettings()
         retries = [
             retry(on: NSWorkspace.didTerminateApplicationNotification, from: NSWorkspace.shared.notificationCenter),
             retry(on: NSApplication.didBecomeActiveNotification, from: .default),
@@ -53,7 +53,35 @@ final class GlobalShortcuts {
 
     /// Tries again the shortcuts that could not be registered.
     func retryUnavailable() {
+        guard ShortcutRecording.shared.isActive == false else { return }
         for shortcut in AppShortcuts.global where problems[shortcut.action] != nil {
+            register(shortcut)
+        }
+    }
+
+    private func followSettings() {
+        withObservationTracking {
+            _ = AppShortcuts.global
+            _ = ShortcutRecording.shared.isActive
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.followSettings() }
+        }
+        update()
+    }
+
+    /// Keeps the hot keys whose keys did not change, lets go of the others and registers the
+    /// new ones. While the user records a shortcut, the app holds none.
+    private func update() {
+        let wanted = ShortcutRecording.shared.isActive ? [] : AppShortcuts.global
+        for (action, registered) in hotKeys where wanted.first(where: { $0.action == action })?.keys != registered.keys {
+            registered.hotKey.unregister()
+            hotKeys[action] = nil
+        }
+        guard ShortcutRecording.shared.isActive == false else { return }
+        for action in problems.keys where wanted.contains(where: { $0.action == action }) == false {
+            problems[action] = nil
+        }
+        for shortcut in wanted where hotKeys[shortcut.action] == nil {
             register(shortcut)
         }
     }
@@ -61,12 +89,13 @@ final class GlobalShortcuts {
     private func register(_ shortcut: GlobalShortcut) {
         guard let perform, hotKeys[shortcut.action] == nil else { return }
         do {
-            hotKeys[shortcut.action] = try GlobalHotKey(
+            let hotKey = try GlobalHotKey(
                 keyCode: shortcut.keyCode,
                 modifiers: shortcut.carbonModifiers,
                 isExclusive: true,
                 onPress: { perform(shortcut.action) }
             )
+            hotKeys[shortcut.action] = (shortcut.keys, hotKey)
             if problems.removeValue(forKey: shortcut.action) != nil {
                 Self.logger.info("Registered \(shortcut.symbols, privacy: .public) after it was taken")
             }

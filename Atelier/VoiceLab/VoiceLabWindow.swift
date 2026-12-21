@@ -28,15 +28,15 @@ struct VoiceLabWindow: View {
                 Text("Listen for the Shortcut", comment: "Voice Lab toggle that registers the global shortcut.")
                 Text("Works whichever app is in front and on any Space, without the Accessibility permission.", comment: "Explanation under the shortcut toggle.")
             }
-            Picker(selection: $lab.shortcut) {
-                ForEach(HoldToTalkShortcut.allCases) { shortcut in
-                    Text(shortcut.title).tag(shortcut)
-                }
-            } label: {
-                Text("Shortcut", comment: "Voice Lab picker for the hold-to-talk shortcut.")
-                if let conflict = lab.shortcut.knownConflict {
-                    Text(conflict)
-                }
+            ShortcutRow(
+                slot: .action(.voiceLabHoldToTalk),
+                settings: .shared,
+                globalShortcuts: nil,
+                standingProblem: ShortcutRules.problems(in: AppSettings.shared.shortcuts)[.action(.voiceLabHoldToTalk)]
+            )
+            if let conflict = lab.shortcut?.knownHoldToTalkConflict {
+                Text(conflict)
+                    .settingsFooter()
             }
             if let problem = lab.shortcutProblem {
                 Label(problem.message, systemImage: "exclamationmark.triangle")

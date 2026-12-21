@@ -9,7 +9,7 @@ struct WidgetCommands: Commands {
 
     var body: some Commands {
         CommandMenu(String(localized: "Widget", comment: "Menu bar menu with the actions on widgets.")) {
-            WidgetActions(library: library, widgets: widgets, taskID: widgets.keyTaskID ?? library.selection)
+            WidgetActions(library: library, widgets: widgets, taskID: widgets.keyTaskID ?? library.selection, showsShortcuts: true)
         }
     }
 }

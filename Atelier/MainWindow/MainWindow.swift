@@ -7,6 +7,8 @@ struct MainWindow: View {
     let navigator: TaskNavigator
     let shortcuts: GlobalShortcuts
     let widgets: WidgetWindows
+    let settings: AppSettings
+    let agents: AgentDirectory
 
     @Environment(\.openWindow) private var openWindow
 
@@ -36,7 +38,10 @@ struct MainWindow: View {
             }
         }
         .sheet(isPresented: $window.isCreatingTask) {
-            NewTaskSheet(library: library)
+            NewTaskSheet(library: library, settings: settings)
+        }
+        .sheet(isPresented: $window.isShowingSetup) {
+            SetupSheet(settings: settings, agents: agents)
         }
         .confirmationDialog(
             archiveTitle,
@@ -68,6 +73,9 @@ struct MainWindow: View {
         }
         .task {
             await library.load()
+            if SetupStep.isNeededAtLaunch(wasCompletedOrSkipped: settings.isSetupDone, taskCount: library.tasks.count) {
+                navigator.showSetup()
+            }
         }
     }
 

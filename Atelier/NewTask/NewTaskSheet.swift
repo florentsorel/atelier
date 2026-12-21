@@ -5,6 +5,7 @@ import SwiftUI
 /// Asks for what a task needs: a name, the project it works on and its branch.
 struct NewTaskSheet: View {
     let library: TaskLibrary
+    let settings: AppSettings
 
     @Environment(\.dismiss) private var dismiss
     @AppStorage("newTask.lastProjectFolder") private var lastProjectPath = ""
@@ -31,10 +32,20 @@ struct NewTaskSheet: View {
                 .focused($focusedField, equals: .name)
                 LabeledContent(String(localized: "Project", comment: "New Task field: the project folder.")) {
                     HStack {
-                        Text(projectFolder.map(Self.displayPath) ?? String(localized: "None", comment: "No project folder chosen yet."))
-                            .foregroundStyle(projectFolder == nil ? .secondary : .primary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
+                        if projectChoices.isEmpty {
+                            Text("None", comment: "No project folder chosen yet.")
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Picker(selection: $projectFolder) {
+                                ForEach(projectChoices, id: \.self) { folder in
+                                    Text(verbatim: "\(folder.lastPathComponent)  \(folder.path(percentEncoded: false).abbreviatingHomeFolder)")
+                                        .tag(Optional(folder))
+                                }
+                            } label: {
+                                Text("Project", comment: "New Task field: the project folder.")
+                            }
+                            .labelsHidden()
+                        }
                         Button(String(localized: "Choose…", comment: "Opens a panel to choose the project folder.")) {
                             chooseFolder()
                         }
@@ -82,8 +93,10 @@ struct NewTaskSheet: View {
             }
         }
         .onAppear {
-            if projectFolder == nil, lastProjectPath.isEmpty == false {
-                projectFolder = URL(filePath: lastProjectPath, directoryHint: .isDirectory)
+            if projectFolder == nil {
+                projectFolder = lastProjectPath.isEmpty
+                    ? settings.projectFolders.folders.first
+                    : ProjectFolders(paths: [lastProjectPath]).folders.first
             }
             focusedField = .name
         }
@@ -96,6 +109,16 @@ struct NewTaskSheet: View {
         isCreating == false && trimmedName.isEmpty == false && trimmedBranch.isEmpty == false && projectFolder != nil
     }
 
+    /// The project folders of the settings, and the folder chosen with the panel if it is not
+    /// one of them.
+    private var projectChoices: [URL] {
+        var choices = ProjectFolders(settings.projectFolders.folders)
+        if let projectFolder {
+            choices.add([projectFolder])
+        }
+        return choices.folders
+    }
+
     private func chooseFolder() {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
@@ -105,7 +128,7 @@ struct NewTaskSheet: View {
         panel.message = String(localized: "Choose the folder of a Git project.", comment: "Open panel message when picking the project folder.")
         panel.directoryURL = projectFolder
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        projectFolder = url
+        projectFolder = ProjectFolders([url]).folders.first
         problem = nil
     }
 
@@ -126,12 +149,5 @@ struct NewTaskSheet: View {
                 focusedField = .branch
             }
         }
-    }
-
-    /// The path with the home folder written `~`, as in a terminal.
-    private static func displayPath(_ url: URL) -> String {
-        let path = url.path(percentEncoded: false)
-        let home = URL.homeDirectory.path(percentEncoded: false)
-        return path.hasPrefix(home) ? "~/" + path.dropFirst(home.count) : path
     }
 }

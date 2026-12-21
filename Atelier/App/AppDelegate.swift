@@ -2,6 +2,8 @@ import AppKit
 import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    let settings = AppSettings.shared
+    let agents = AgentDirectory()
     let library = TaskLibrary()
     let mainWindow = MainWindowState()
     let shortcuts = GlobalShortcuts()

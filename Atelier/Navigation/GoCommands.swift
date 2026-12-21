@@ -18,6 +18,7 @@ struct GoCommands: Commands {
                 : String(localized: "Show Attention Panel", comment: "Menu item that shows the floating attention panel.")) {
                 panel.toggle()
             }
+            .keyboardShortcut(AppShortcuts.toggleAttentionPanel)
             Divider()
         }
     }
@@ -31,37 +32,35 @@ private struct GoMenu: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        item(AppShortcuts.nextWaitingTask, String(localized: "Next Waiting Task", comment: "Go menu item that goes to the next task waiting for the user."))
+        item(.nextWaitingTask, String(localized: "Next Waiting Task", comment: "Go menu item that goes to the next task waiting for the user."))
             .disabled(AttentionQueue(from: library.visibleTasks).next == nil)
-        item(AppShortcuts.overview, String(localized: "Overview", comment: "Go menu item that shows the main window with every task."))
+        item(.overview, String(localized: "Overview", comment: "Go menu item that shows the main window with every task."))
 
         let numbers = TaskNumbers(library.visibleTasks)
         if numbers.tasks.isEmpty == false {
             Divider()
-            ForEach(AppShortcuts.taskNumbers) { shortcut in
-                if case .task(let number) = shortcut.action, let task = numbers.task(number: number) {
-                    item(shortcut, task.name) { navigator.show(task.id) }
-                }
+            ForEach(Array(numbers.tasks.prefix(9).enumerated()), id: \.element.id) { offset, task in
+                item(.task(number: offset + 1), task.name) { navigator.show(task.id) }
             }
         }
 
         Divider()
-        item(AppShortcuts.newUpcomingTask, String(localized: "New Upcoming Task…", comment: "Go menu item that opens the New Task sheet from anywhere."))
+        item(.newUpcomingTask, String(localized: "New Upcoming Task…", comment: "Go menu item that opens the New Task sheet from anywhere."))
             .disabled(library.isStoreAvailable == false)
 
         UnavailableShortcutsSection(shortcuts: shortcuts)
     }
 
     /// A shortcut another app holds never reaches Atelier, so its item does not show it.
-    private func item(_ shortcut: GlobalShortcut, _ title: String, action: (() -> Void)? = nil) -> some View {
+    private func item(_ globalAction: GlobalShortcut.Action, _ title: String, action: (() -> Void)? = nil) -> some View {
         Button(title) {
             navigator.openWindow = openWindow
             if let action {
                 action()
             } else {
-                navigator.perform(shortcut.action)
+                navigator.perform(globalAction)
             }
         }
-        .keyboardShortcut(shortcuts.problem(for: shortcut.action) == nil ? shortcut.keyboardShortcut : nil)
+        .keyboardShortcut(shortcuts.problem(for: globalAction) == nil ? AppShortcuts.global(globalAction)?.keyboardShortcut : nil)
     }
 }

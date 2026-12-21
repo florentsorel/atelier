@@ -63,8 +63,7 @@ private struct AttentionPanelFooter: View {
                     Image(systemName: "exclamationmark.triangle")
                 }
             }
-            let next = AppShortcuts.nextWaitingTask
-            if shortcuts.problem(for: next.action) == nil {
+            if let next = AppShortcuts.global(.nextWaitingTask), shortcuts.problem(for: next.action) == nil {
                 HStack(spacing: 6) {
                     KeyCap(label: next.symbols)
                     Text("next waiting task", comment: "Key hint at the bottom of the attention panel, after the ⌃⇥ key.")

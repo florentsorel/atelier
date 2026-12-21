@@ -1,0 +1,118 @@
+import AtelierCore
+import Testing
+
+struct ShortcutRulesTests {
+    private let standard = ShortcutBindings.standard
+
+    private func keys(_ character: String, _ keyCode: UInt16, _ modifiers: KeyModifiers) -> KeyCombination {
+        KeyCombination(.character(character, keyCode: keyCode), modifiers)
+    }
+
+    @Test func theDefaultsHaveNoProblem() {
+        #expect(ShortcutRules.problems(in: standard).isEmpty)
+    }
+
+    @Test func aKeyAloneIsRefusedButAFunctionKey() {
+        #expect(ShortcutRules.problem(with: keys("k", 40, []), for: .action(.launchTask), in: standard) == .needsModifier)
+        #expect(ShortcutRules.problem(with: KeyCombination(.escape, []), for: .action(.launchTask), in: standard) == .needsModifier)
+        #expect(ShortcutRules.problem(with: KeyCombination(.f6, []), for: .action(.launchTask), in: standard) == nil)
+    }
+
+    @Test(arguments: [
+        KeyModifiers.option,
+        KeyModifiers.shift,
+        [KeyModifiers.option, .shift],
+    ])
+    func optionOrShiftWithACharacterIsRefused(modifiers: KeyModifiers) {
+        // ⌥5 types `{` on a French keyboard.
+        #expect(ShortcutRules.problem(with: keys("5", 23, modifiers), for: .action(.overview), in: standard) == .typesCharacter)
+    }
+
+    @Test func theWidgetKeysOfThePrototypeTypeCharacters() {
+        // The prototype's ⌥⇧1 to ⌥⇧9: ⌥⇧ with a digit types a character on French layouts.
+        #expect(ShortcutRules.problem(with: keys("1", 18, [.option, .shift]), for: .action(.attachAgent), in: standard) == .typesCharacter)
+    }
+
+    @Test func optionSpaceStaysAllowedButShiftSpaceTypesASpace() {
+        var bindings = standard
+        bindings.set(nil, for: .voiceLabHoldToTalk)
+        #expect(ShortcutRules.problem(with: KeyCombination(.space, .option), for: .action(.voiceLabHoldToTalk), in: bindings) == nil)
+        #expect(ShortcutRules.problem(with: KeyCombination(.space, .shift), for: .action(.voiceLabHoldToTalk), in: bindings) == .typesCharacter)
+    }
+
+    @Test func controlOrCommandMakesACharacterKeyAShortcut() {
+        #expect(ShortcutRules.problem(with: keys("k", 40, [.control, .option]), for: .action(.overview), in: standard) == nil)
+        #expect(ShortcutRules.problem(with: keys("k", 40, [.option, .command]), for: .action(.launchTask), in: standard) == nil)
+    }
+
+    @Test func keysOfMacOSOrOfTheStandardMenusAreRefused() {
+        #expect(ShortcutRules.problem(with: keys("q", 12, .command), for: .action(.launchTask), in: standard) == .reserved(.quit))
+        #expect(ShortcutRules.problem(with: KeyCombination(.space, .command), for: .action(.overview), in: standard) == .reserved(.spotlight))
+        #expect(ShortcutRules.problem(with: KeyCombination(.tab, .command), for: .action(.nextWaitingTask), in: standard) == .reserved(.switchApps))
+        #expect(ShortcutRules.problem(with: KeyCombination(.upArrow, .control), for: .action(.overview), in: standard) == .reserved(.missionControl))
+    }
+
+    @Test func aStandardMenuItemIsFoundByItsCharacterOnAnyLayout() {
+        // ⌘Q pressed on a French keyboard: the Q key sits where a US keyboard has A.
+        let frenchQuit = KeyCombination(ShortcutKey(keyCode: 0, character: "q"), .command)
+        #expect(ShortcutRules.problem(with: frenchQuit, for: .action(.launchTask), in: standard) == .reserved(.quit))
+    }
+
+    @Test func keysAnotherShortcutUsesAreRefused() {
+        let commandN = keys("n", 45, .command)
+        #expect(ShortcutRules.problem(with: commandN, for: .action(.launchTask), in: standard) == .usedBy(.action(.newTask)))
+    }
+
+    @Test func aShortcutMayKeepItsOwnKeys() {
+        let commandN = keys("n", 45, .command)
+        #expect(ShortcutRules.problem(with: commandN, for: .action(.newTask), in: standard) == nil)
+    }
+
+    @Test func aShortcutMayTakeTheKeysOfOneThatIsOff() {
+        var bindings = standard
+        bindings.set(nil, for: .newTask)
+        #expect(ShortcutRules.problem(with: keys("n", 45, .command), for: .action(.launchTask), in: bindings) == nil)
+    }
+
+    @Test func anActionCannotTakeATaskKey() {
+        let taskThree = keys("3", 20, [.control, .option])
+        #expect(ShortcutRules.problem(with: taskThree, for: .action(.launchTask), in: standard) == .usedBy(.taskNumbers))
+    }
+
+    @Test func aTaskKeyRecordedOnAFrenchKeyboardIsStillTheTaskKey() {
+        let frenchTaskOne = KeyCombination(ShortcutKey(keyCode: 18, character: "&"), [.control, .option])
+        #expect(ShortcutRules.problem(with: frenchTaskOne, for: .action(.launchTask), in: standard) == .usedBy(.taskNumbers))
+    }
+
+    @Test func theTaskKeysTakeModifiersWithADigit() {
+        #expect(ShortcutRules.problem(with: keys("4", 21, [.control, .command]), for: .taskNumbers, in: standard) == nil)
+        #expect(ShortcutRules.problem(with: keys("k", 40, [.control, .command]), for: .taskNumbers, in: standard) == .notADigit)
+    }
+
+    @Test func theTaskKeysCannotBeOptionAlone() {
+        #expect(ShortcutRules.problem(with: keys("1", 18, .option), for: .taskNumbers, in: standard) == .typesCharacter)
+    }
+
+    @Test func theTaskKeysCannotCoverTheScreenshotKeys() {
+        #expect(ShortcutRules.problem(with: keys("1", 18, [.shift, .command]), for: .taskNumbers, in: standard) == .reserved(.screenshot))
+    }
+
+    @Test func theTaskKeysCannotCoverAnotherShortcut() {
+        var bindings = standard
+        bindings.set(keys("7", 26, [.control, .command]), for: .launchTask)
+        #expect(ShortcutRules.problem(with: keys("1", 18, [.control, .command]), for: .taskNumbers, in: bindings) == .usedBy(.action(.launchTask)))
+    }
+
+    @Test func savedShortcutsThatCollideAreBothFlagged() {
+        var bindings = standard
+        // As if an update had given Detach Agent the keys a user already gave Launch.
+        bindings.set(keys("k", 40, .command), for: .launchTask)
+        bindings.set(keys("k", 40, .command), for: .detachAgent)
+
+        let problems = ShortcutRules.problems(in: bindings)
+
+        #expect(problems[.action(.launchTask)] == .usedBy(.action(.detachAgent)))
+        #expect(problems[.action(.detachAgent)] == .usedBy(.action(.launchTask)))
+        #expect(problems.count == 2)
+    }
+}
