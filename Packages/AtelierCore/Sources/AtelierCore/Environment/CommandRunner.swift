@@ -10,7 +10,8 @@ public struct CommandRunner: Sendable {
 
     public init() {}
 
-    /// `nil` if the command could not start or did not finish within `timeout`.
+    /// `nil` if the command could not start, did not finish within `timeout`, or was ended by a
+    /// signal.
     @concurrent
     public func run(
         _ executable: URL,
@@ -27,9 +28,10 @@ public struct CommandRunner: Sendable {
         process.standardOutput = output
         process.standardError = FileHandle.nullDevice
 
-        let (exitStatuses, exitContinuation) = AsyncStream<Int32>.makeStream(bufferingPolicy: .bufferingNewest(1))
+        // `nil` for a command ended by a signal, such as the timeout's kill.
+        let (exitStatuses, exitContinuation) = AsyncStream<Int32?>.makeStream(bufferingPolicy: .bufferingNewest(1))
         process.terminationHandler = { process in
-            exitContinuation.yield(process.terminationStatus)
+            exitContinuation.yield(process.terminationReason == .exit ? process.terminationStatus : nil)
             exitContinuation.finish()
         }
         do {
@@ -46,10 +48,11 @@ public struct CommandRunner: Sendable {
                 for await chunk in reader.chunks() {
                     data.append(chunk)
                 }
-                var status: Int32 = -1
+                var status: Int32?
                 for await exitStatus in exitStatuses {
                     status = exitStatus
                 }
+                guard let status else { return nil }
                 return Output(status: status, standardOutput: String(decoding: data, as: UTF8.self))
             }
             group.addTask {
