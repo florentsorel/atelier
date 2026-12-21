@@ -50,9 +50,15 @@ final class TerminalSession {
         view.accessibilityName = String(localized: "Terminal of \(taskName)", comment: "VoiceOver name of a task's terminal. The argument is the task name.")
     }
 
-    /// The command that runs in front of the shell, which ending the terminal would stop.
-    func foregroundJob() async -> ForegroundJob? {
+    /// The command that runs in front of the shell, if any.
+    func foregroundJob() async -> TerminalJob? {
         await process?.foregroundJob()
+    }
+
+    /// The commands the shell runs, in front or in the background: ending the terminal stops
+    /// them.
+    func jobs() async -> [TerminalJob] {
+        await process?.jobs() ?? []
     }
 
     // MARK: Showing
@@ -114,11 +120,24 @@ final class TerminalSession {
         }
     }
 
-    /// Ends the shell and what it runs.
+    /// Ends the shell and what it runs. A shell still being prepared is never started.
     func end() async {
         guard let process else { return }
+        self.process = nil
         input?.finish()
+        input = nil
         _ = await process.terminate()
+    }
+
+    /// Whether the user types into this terminal now.
+    var hasKeyboard: Bool {
+        guard let window = view.window else { return false }
+        return window.isKeyWindow && window.firstResponder === view
+    }
+
+    /// Interrupts the command in front of the shell, as Control-C does.
+    func interrupt() {
+        input?.yield(.bytes([0x03]))
     }
 
     // MARK: Private
@@ -132,10 +151,11 @@ final class TerminalSession {
         Task {
             let launch = await makeLaunch()
             guard self.process === process else { return }
-            let output: AsyncStream<[UInt8]>
+            let output: TerminalOutput
             do throws(TerminalProcessError) {
                 output = try await process.start(launch, size: currentSize)
             } catch {
+                guard error != .endedBeforeStart else { return }
                 Self.logger.error("The terminal of task \(self.taskID, privacy: .public) could not start: \(String(describing: error), privacy: .public)")
                 status = .failed(error)
                 return
@@ -149,13 +169,20 @@ final class TerminalSession {
                     }
                 }
             }
-            for await chunk in output {
-                view.feed(byteArray: chunk[...])
-            }
+            await Self.show(output, with: view.feedSender)
             let ending = await process.waitForEnding() ?? .lost
             continuation.finish()
             guard self.process === process else { return }
             status = .ended(ending)
+        }
+    }
+
+    /// SwiftTerm parses output on any thread, under its own lock, so the main actor only
+    /// draws. The next output is read once this one is parsed, which paces the shell.
+    @concurrent
+    private static func show(_ output: TerminalOutput, with sender: TerminalFeedSender) async {
+        for await chunk in output {
+            sender.feed(byteArray: chunk[...])
         }
     }
 

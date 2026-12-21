@@ -89,6 +89,9 @@ final class TaskLibrary {
                 persist(tasks[index], entries: entry.map { [$0] } ?? [])
             }
         }
+        for task in tasks where task.canShowTerminal && task.widgets.placement(of: .terminal) != nil {
+            _ = terminals.session(for: task)
+        }
         if loaded.skippedCount > 0 {
             alert = .skippedTasks(count: loaded.skippedCount)
         }
@@ -213,9 +216,10 @@ final class TaskLibrary {
             alert = .agentDidNotStop(taskName: task(id)?.name ?? "")
             return
         }
+        // The widget goes first, so that no view shows the terminal while its shell ends.
+        updateWidgets(of: id) { $0.remove(.terminal) }
         await terminals.end(id)
         guard var task = task(id), let entry = task.move(to: .done, at: .now) else { return }
-        task.widgets.remove(.terminal)
         replace(task)
         persist(task, entries: [entry])
         if selection == id {
@@ -275,9 +279,15 @@ final class TaskLibrary {
         canShowTerminal(id) && task(id)?.widgets.placement(of: .terminal) != nil
     }
 
-    /// The task's terminal, made the first time it is asked for. Its shell starts when it is
-    /// first shown.
+    /// The task's terminal, if it has one. Views only look it up: a terminal is made by
+    /// `openTerminal(for:)`, or at launch for the terminals the tasks had.
     func terminal(for id: TaskID) -> TerminalSession? {
+        guard canShowTerminal(id) else { return nil }
+        return terminals.existing(id)
+    }
+
+    /// The task's terminal, made if needed. Its shell starts when it is first shown.
+    func openTerminal(for id: TaskID) -> TerminalSession? {
         guard let task = task(id), task.canShowTerminal else { return nil }
         return terminals.session(for: task)
     }
@@ -291,8 +301,8 @@ final class TaskLibrary {
     /// Ends the task's shell and takes its terminal widget away. The widget keeps its frame
     /// for the next time.
     func closeTerminal(_ id: TaskID) async {
-        await terminals.end(id)
         updateWidgets(of: id) { $0.remove(.terminal) }
+        await terminals.end(id)
     }
 
     private func updateWidgets(of id: TaskID, _ change: (inout WidgetBoard) -> Bool) {

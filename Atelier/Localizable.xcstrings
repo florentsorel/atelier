@@ -67,6 +67,28 @@
         }
       }
     },
+    "%@ in the background" : {
+      "comment" : "A command started in the background of a terminal, such as npm run dev &, in the confirmations shown before a terminal ends. The argument is the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en arrière-plan"
+          }
+        }
+      }
+    },
+    "%@ in the background in %@" : {
+      "comment" : "A command started in the background of a task's terminal, in the quit confirmation. The arguments are the command and the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ en arrière-plan dans %2$@"
+          }
+        }
+      }
+    },
     "%@ is already the shortcut of “%@”. Change that one first." : {
       "comment" : "Shortcut recording refused: another Atelier shortcut has these keys. The first argument is the keys, the second the other shortcut's name.",
       "localizations" : {
@@ -96,17 +118,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ est maintenant %2$@."
-          }
-        }
-      }
-    },
-    "%@ is running in it and will be stopped." : {
-      "comment" : "Message of the confirmation shown before closing a terminal that runs a command. The argument is the command, such as npm.",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ y tourne et sera arrêté."
           }
         }
       }
@@ -210,6 +221,69 @@
         }
       }
     },
+    "%lld matches" : {
+      "comment" : "Number of matches in the terminal's find bar when none is selected.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld match"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld matches"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultat"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultats"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "comment" : "Position of the selected match in the terminal's find bar, such as 3 of 12.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld+" : {
+      "comment" : "Position of the selected match in the terminal's find bar when there are more matches than counted, such as 3 of 1000+.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sur %2$lld+"
+          }
+        }
+      }
+    },
     "%lld presses, %lld releases" : {
       "comment" : "Voice Lab: how many times the shortcut was pressed and released.",
       "localizations" : {
@@ -299,6 +373,17 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld+ matches" : {
+      "comment" : "Number of matches in the terminal's find bar when there are more than counted.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld+ résultats"
           }
         }
       }
@@ -1264,6 +1349,17 @@
         }
       }
     },
+    "Close Find Bar" : {
+      "comment" : "Button of the terminal's find bar that hides it.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer la barre de recherche"
+          }
+        }
+      }
+    },
     "Close Terminal" : {
       "comment" : "Shortcut settings row for the Terminal menu's Close Terminal item.",
       "localizations" : {
@@ -1304,6 +1400,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fenêtre %@ fermée : le widget est de nouveau ancré."
+          }
+        }
+      }
+    },
+    "Closing it stops %@." : {
+      "comment" : "Message of the confirmation shown before closing a terminal that runs commands. The argument lists them, such as npm and sleep in the background.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fermer arrête %@."
           }
         }
       }
@@ -1825,6 +1932,17 @@
         }
       }
     },
+    "Find" : {
+      "comment" : "Placeholder of the terminal's find field.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher"
+          }
+        }
+      }
+    },
     "Find in Terminal" : {
       "comment" : "Shortcut settings row for the Terminal menu's Find item.",
       "localizations" : {
@@ -2331,6 +2449,17 @@
         }
       }
     },
+    "Match Case" : {
+      "comment" : "Option of the terminal's find bar: tells upper and lower case apart.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respecter la casse"
+          }
+        }
+      }
+    },
     "Message" : {
       "comment" : "Placeholder of the field where the user writes to the agent.",
       "localizations" : {
@@ -2485,6 +2614,17 @@
         }
       }
     },
+    "Next" : {
+      "comment" : "Button of the terminal's find bar that selects the next match.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        }
+      }
+    },
     "Next Waiting Task" : {
       "comment" : "Go menu item that goes to the next task waiting for the user.",
       "localizations" : {
@@ -2602,6 +2742,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non téléchargé"
+          }
+        }
+      }
+    },
+    "Not Found" : {
+      "comment" : "Shown in the terminal's find bar when the query matches nothing.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introuvable"
           }
         }
       }
@@ -2881,6 +3032,17 @@
         }
       }
     },
+    "Previous" : {
+      "comment" : "Button of the terminal's find bar that selects the previous match.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Précédent"
+          }
+        }
+      }
+    },
     "Project" : {
       "comment" : "New Task field: the project folder.",
       "localizations" : {
@@ -3064,6 +3226,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ enregistré."
+          }
+        }
+      }
+    },
+    "Regular Expression" : {
+      "comment" : "Option of the terminal's find bar: the query is a regular expression.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expression régulière"
           }
         }
       }
@@ -4223,6 +4396,17 @@
         }
       }
     },
+    "The shell ended, and macOS did not say how." : {
+      "comment" : "Shown under a terminal whose shell is gone without an exit status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le shell s’est terminé, sans que macOS dise comment."
+          }
+        }
+      }
+    },
     "The shell ended." : {
       "comment" : "Shown under a terminal whose shell exited normally.",
       "localizations" : {
@@ -4318,6 +4502,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le worktree de la tâche a été supprimé en dehors d’Atelier : %@"
+          }
+        }
+      }
+    },
+    "The terminal was closed before its shell started." : {
+      "comment" : "Shown when a terminal was closed while its shell was being prepared.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le terminal a été fermé avant que son shell démarre."
           }
         }
       }
@@ -4615,6 +4810,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tant qu’Atelier le prend, il ne tape plus d’espace insécable dans les autres apps. Alfred et certains lanceurs l’utilisent par défaut."
+          }
+        }
+      }
+    },
+    "Whole Words" : {
+      "comment" : "Option of the terminal's find bar: only whole words match.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mots entiers"
           }
         }
       }

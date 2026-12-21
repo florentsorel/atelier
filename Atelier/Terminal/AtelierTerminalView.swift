@@ -21,6 +21,7 @@ final class AtelierTerminalView: TerminalView {
         // does not define: text they color stays readable on the terminal's background in both
         // themes, as the design system asks of all text.
         minimumContrastRatio = 4.5
+        findBarProvider = { AtelierFindBar() }
     }
 
     @available(*, unavailable)

@@ -6,4 +6,6 @@ public enum TerminalProcessError: Error, Sendable, Equatable {
     case cannotStart(shell: String, directory: String, code: Int32)
     /// The process already ran a shell; a new one needs a new process.
     case alreadyStarted
+    /// The terminal was ended before its shell started, so it starts none.
+    case endedBeforeStart
 }

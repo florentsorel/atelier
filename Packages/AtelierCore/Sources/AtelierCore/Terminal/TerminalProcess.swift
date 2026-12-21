@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import Synchronization
 
 /// One shell in a pseudo-terminal of its own: it starts the shell, carries the bytes both
 /// ways, tells the shell its size, and ends it with everything it runs.
@@ -13,8 +14,10 @@ public actor TerminalProcess {
     private var primary: Int32 = -1
     /// Reads the shell's output from its own copy of the primary side, so that it can finish
     /// reading while the actor closes its own.
-    private var reader: FileHandle?
-    private var output: AsyncStream<[UInt8]>.Continuation?
+    private var output: TerminalOutput?
+    /// Set by a `terminate` that came before `start`: the terminal was closed while its shell
+    /// was still being prepared, and must not start one.
+    private var isEndedBeforeStart = false
     /// Input the pseudo-terminal could not take yet, because the program in front does not read.
     private var pendingInput: [UInt8] = []
     private var isFlushScheduled = false
@@ -23,13 +26,16 @@ public actor TerminalProcess {
 
     /// How often the actor checks whether the shell is still alive.
     private static let exitPollInterval = Duration.milliseconds(200)
-    private static let readSize = 64 * 1024
+    /// How long the output may still arrive once the shell has ended. A program the shell
+    /// left running can keep the terminal open; the output ends anyway.
+    private static let drainTime = Duration.milliseconds(500)
 
     public init() {}
 
-    /// Starts the shell and returns its output, as it arrives. The stream ends once the shell
-    /// has ended and its terminal is closed.
-    public func start(_ launch: TerminalLaunch, size: TerminalSize) throws(TerminalProcessError) -> AsyncStream<[UInt8]> {
+    /// Starts the shell and returns its output, as it arrives. The output ends once the shell
+    /// has ended and what it printed was read.
+    public func start(_ launch: TerminalLaunch, size: TerminalSize) throws(TerminalProcessError) -> TerminalOutput {
+        guard isEndedBeforeStart == false else { throw .endedBeforeStart }
         guard watcher == nil else { throw .alreadyStarted }
         let shellPath = launch.executable.path(percentEncoded: false)
         let directory = launch.directory.path(percentEncoded: false)
@@ -42,12 +48,24 @@ public actor TerminalProcess {
         guard let shellID = started.processID, let primary = started.primary else {
             throw .noPseudoTerminal(code: started.code)
         }
-        // Writes must not block the actor while the program in front does not read its input.
+        // Writes must not block the actor while the program in front does not read its input,
+        // and the output is read without blocking.
         _ = fcntl(primary, F_SETFL, fcntl(primary, F_GETFL) | O_NONBLOCK)
+        let readCopy = fcntl(primary, F_DUPFD_CLOEXEC, 0)
+        guard readCopy >= 0 else {
+            let code = errno
+            close(primary)
+            kill(-shellID, SIGKILL)
+            kill(shellID, SIGKILL)
+            var status: Int32 = 0
+            _ = waitpid(shellID, &status, 0)
+            throw .noPseudoTerminal(code: code)
+        }
 
         self.primary = primary
         self.shellID = shellID
-        let stream = startReading(primary)
+        let stream = TerminalOutput(descriptor: readCopy)
+        output = stream
         watcher = Task {
             let ending = await Self.waitForExit(of: shellID)
             shellDidEnd(ending)
@@ -71,11 +89,29 @@ public actor TerminalProcess {
 
     /// The command that runs in front of the shell, if any. A shell waiting at its prompt is in
     /// front of its own terminal.
-    public func foregroundJob() -> ForegroundJob? {
+    public func foregroundJob() -> TerminalJob? {
         guard primary >= 0, ending == nil else { return nil }
         let group = tcgetpgrp(primary)
         guard group > 0, group != shellID else { return nil }
-        return ForegroundJob(processGroup: group, name: Self.processName(group))
+        return TerminalJob(processGroup: group, name: Self.processName(group), isInFront: true)
+    }
+
+    /// The commands the shell runs: the one in front first, then those in the background, one
+    /// per process group. Ending the terminal stops them all.
+    public func jobs() -> [TerminalJob] {
+        guard primary >= 0, ending == nil else { return [] }
+        let front = foregroundJob()
+        var groups: [Int32] = []
+        for child in ProcessTree.children(of: shellID) {
+            let group = getpgid(child)
+            if group > 0, group != shellID, group != front?.processGroup, groups.contains(group) == false {
+                groups.append(group)
+            }
+        }
+        let background = groups.map { group in
+            TerminalJob(processGroup: group, name: Self.processName(group), isInFront: false)
+        }
+        return [front].compactMap(\.self) + background
     }
 
     /// How the shell ended, once it has. `nil` if it never started.
@@ -89,10 +125,14 @@ public actor TerminalProcess {
     /// a shell passes it on to its jobs, and programs that save their state on hangup get to do
     /// so. Whatever still runs after `grace` is killed.
     public func terminate(grace: Duration = .seconds(2)) async -> TerminalEnding? {
-        guard let watcher else { return nil }
+        guard let watcher else {
+            isEndedBeforeStart = true
+            return nil
+        }
         if let ending {
             return ending
         }
+        // Taken now: once the shell has ended, what it started no longer descends from it.
         let family = ProcessTree.descendants(of: shellID)
         let job = foregroundJob()
         for group in [job?.processGroup, shellID].compactMap(\.self) {
@@ -108,7 +148,9 @@ public actor TerminalProcess {
             for group in [job?.processGroup, shellID].compactMap(\.self) {
                 kill(-group, SIGKILL)
             }
-            for process in family {
+            // A process number from the list can have been reused since; one still in the
+            // shell's session cannot have been.
+            for process in Set(family + ProcessTree.descendants(of: shellID)) where getsid(process) == shellID {
                 kill(process, SIGKILL)
             }
             kill(shellID, SIGKILL)
@@ -117,7 +159,6 @@ public actor TerminalProcess {
     }
 
     deinit {
-        reader?.readabilityHandler = nil
         output?.finish()
         if primary >= 0 {
             close(primary)
@@ -126,31 +167,16 @@ public actor TerminalProcess {
 
     // MARK: Private
 
-    private func startReading(_ primary: Int32) -> AsyncStream<[UInt8]> {
-        let (stream, continuation) = AsyncStream.makeStream(of: [UInt8].self)
-        output = continuation
-        let handle = FileHandle(fileDescriptor: dup(primary), closeOnDealloc: true)
-        // `availableData` raises an exception on the error a pseudo-terminal returns once its
-        // shell is gone (EIO), so the handler reads the descriptor itself.
-        handle.readabilityHandler = { handle in
-            var buffer = [UInt8](repeating: 0, count: Self.readSize)
-            let count = buffer.withUnsafeMutableBytes { read(handle.fileDescriptor, $0.baseAddress, $0.count) }
-            if count > 0 {
-                continuation.yield(Array(buffer.prefix(count)))
-            } else if count == 0 || (errno != EAGAIN && errno != EINTR) {
-                handle.readabilityHandler = nil
-                continuation.finish()
-            }
-        }
-        reader = handle
-        return stream
-    }
-
+    /// The output keeps its own copy of the terminal and reads what the shell printed last; it
+    /// ends by itself once the terminal is closed, or after `drainTime`.
     private func shellDidEnd(_ ending: TerminalEnding) {
         self.ending = ending
-        reader?.readabilityHandler = nil
-        reader = nil
-        output?.finish()
+        if let output {
+            Task {
+                try? await Task.sleep(for: Self.drainTime)
+                output.finish()
+            }
+        }
         output = nil
         pendingInput.removeAll()
         if primary >= 0 {
@@ -185,6 +211,10 @@ public actor TerminalProcess {
         }
     }
 
+    /// `forkpty` names the new terminal with `ptsname`, which uses a buffer shared by the whole
+    /// process: two terminals starting at once could get each other's. One forks at a time.
+    private static let forkLock = Mutex(())
+
     /// Workaround: `posix_spawn` cannot give the shell its controlling terminal. It opens the
     /// terminal before it starts the new session, and macOS only makes a terminal controlling
     /// when the session leader asks for it (`TIOCSCTTY`), which `forkpty` does in the child.
@@ -216,11 +246,10 @@ public actor TerminalProcess {
         var window = winsize(ws_row: UInt16(clamped.rows), ws_col: UInt16(clamped.columns), ws_xpixel: 0, ws_ypixel: 0)
 
         var primary: Int32 = -1
-        let processID = forkpty(&primary, nil, nil, &window)
-        if processID < 0 {
-            return (nil, nil, errno)
-        }
-        if processID == 0 {
+        let (processID, code) = forkLock.withLock { _ in
+            let processID = forkpty(&primary, nil, nil, &window)
+            guard processID == 0 else { return (processID, errno) }
+            // The child. It never leaves this closure: releasing the lock is for the parent.
             var signal: Int32 = 1
             while signal < NSIG {
                 if signal != SIGKILL, signal != SIGSTOP {
@@ -238,6 +267,9 @@ public actor TerminalProcess {
             guard chdir(directory) == 0 else { _exit(126) }
             _ = execve(executable, argv, envp)
             _exit(127)
+        }
+        if processID < 0 {
+            return (nil, nil, code)
         }
         _ = fcntl(primary, F_SETFD, FD_CLOEXEC)
         return (processID, primary, 0)

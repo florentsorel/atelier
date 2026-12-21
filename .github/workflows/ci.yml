@@ -40,4 +40,5 @@ jobs:
             -configuration Debug \
             -derivedDataPath build \
             -skipPackagePluginValidation \
+            -onlyUsePackageVersionsFromResolvedFile \
             build

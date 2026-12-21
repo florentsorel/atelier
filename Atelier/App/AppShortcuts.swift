@@ -30,6 +30,11 @@ enum AppShortcuts {
     static var attachAgent: KeyboardShortcut? { menu(.attachAgent) }
     static var toggleAttentionPanel: KeyboardShortcut? { menu(.toggleAttentionPanel) }
 
+    /// Whether Bigger keeps ⌘+, which the terminal then also takes as ⌘=.
+    static var biggerTerminalTextHasDefaultKeys: Bool {
+        bindings.keys(for: .biggerTerminalText) == ShortcutAction.biggerTerminalText.defaultKeys
+    }
+
     // MARK: Global shortcuts
 
     /// They work from any app. None of them answers a permission: that is done on screen,

@@ -92,6 +92,44 @@ struct TerminalProcessTests {
         _ = await process.terminate()
     }
 
+    @Test func aTerminalEndedBeforeItsShellStartsStartsNone() async {
+        let process = TerminalProcess()
+
+        #expect(await process.terminate() == nil)
+
+        await #expect(throws: TerminalProcessError.endedBeforeStart) {
+            _ = try await process.start(shell("echo started"), size: .standard)
+        }
+    }
+
+    @Test func outputWaitsForItsReaderInsteadOfPilingUp() async throws {
+        let process = TerminalProcess()
+        let output = try await process.start(shell("head -c 20000000 /dev/zero"), size: .standard)
+
+        try await Task.sleep(for: .seconds(1))
+        var iterator = output.makeAsyncIterator()
+        let first = await iterator.next()
+
+        #expect((first?.count ?? 0) <= 512 * 1024)
+        _ = await process.terminate(grace: .milliseconds(200))
+    }
+
+    @Test func aCommandInTheBackgroundIsAJob() async throws {
+        let process = TerminalProcess()
+        let recorder = OutputRecorder(try await process.start(interactiveShell(), size: .standard))
+        #expect(await recorder.waitFor("ready$ "))
+
+        await process.write(Array("sleep 30 &\n".utf8))
+        let jobs = await waitForJobs(of: process)
+
+        #expect(jobs.map(\.name) == ["sleep"])
+        #expect(jobs.first?.isInFront == false)
+        #expect(await process.foregroundJob() == nil)
+        _ = await process.terminate(grace: .seconds(2))
+        let group = try #require(jobs.first?.processGroup)
+        #expect(await isGone(group))
+    }
+
     @Test func aCommandInFrontOfTheShellIsAForegroundJob() async throws {
         let process = TerminalProcess()
         let recorder = OutputRecorder(try await process.start(interactiveShell(), size: .standard))
@@ -109,7 +147,8 @@ struct TerminalProcessTests {
 
     @Test func endingTheTerminalEndsTheShellAndItsCommand() async throws {
         let process = TerminalProcess()
-        _ = try await process.start(shell("sleep 30 & echo $! ; wait"), size: .standard)
+        let recorder = OutputRecorder(try await process.start(shell("sleep 30 & echo started; wait"), size: .standard))
+        #expect(await recorder.waitFor("started"))
 
         let ending = await process.terminate(grace: .seconds(2))
 
@@ -180,7 +219,7 @@ struct TerminalProcessTests {
         )
     }
 
-    private func waitForJob(of process: TerminalProcess) async -> ForegroundJob? {
+    private func waitForJob(of process: TerminalProcess) async -> TerminalJob? {
         let deadline = ContinuousClock.now + .seconds(5)
         while ContinuousClock.now < deadline {
             if let job = await process.foregroundJob() {
@@ -189,6 +228,18 @@ struct TerminalProcessTests {
             try? await Task.sleep(for: .milliseconds(20))
         }
         return nil
+    }
+
+    private func waitForJobs(of process: TerminalProcess) async -> [TerminalJob] {
+        let deadline = ContinuousClock.now + .seconds(5)
+        while ContinuousClock.now < deadline {
+            let jobs = await process.jobs()
+            if jobs.isEmpty == false {
+                return jobs
+            }
+            try? await Task.sleep(for: .milliseconds(20))
+        }
+        return []
     }
 
     private func waitForNoJob(of process: TerminalProcess) async -> Bool {
@@ -217,7 +268,7 @@ struct TerminalProcessTests {
 private actor OutputRecorder {
     private(set) var text = ""
 
-    init(_ output: AsyncStream<[UInt8]>) {
+    init(_ output: TerminalOutput) {
         Task { [weak self] in
             for await chunk in output {
                 await self?.append(chunk)

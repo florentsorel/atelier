@@ -1,3 +1,4 @@
+import AppKit
 import AtelierCore
 import Darwin
 import Foundation
@@ -6,11 +7,18 @@ import Observation
 /// The terminals of the tasks, one per task, made the first time a task's terminal is shown.
 @Observable
 final class TerminalSessions {
-    @ObservationIgnored private var sessions: [TaskID: TerminalSession] = [:]
+    private var sessions: [TaskID: TerminalSession] = [:]
     @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored private var keyMonitor: Any?
 
     init(settings: AppSettings) {
         self.settings = settings
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            let taken = MainActor.assumeIsolated {
+                self?.takeKey(event) == true
+            }
+            return taken ? nil : event
+        }
     }
 
     /// The task's terminal, made if needed. `nil` for a task that has no worktree to run in.
@@ -52,11 +60,12 @@ final class TerminalSessions {
         }
     }
 
-    /// The commands that run in front of a shell, by task: quitting would stop them.
-    func runningCommands() async -> [(TaskID, ForegroundJob)] {
-        var running: [(TaskID, ForegroundJob)] = []
+    /// The commands the shells run, in front or in the background, by task: quitting would
+    /// stop them.
+    func runningCommands() async -> [(TaskID, TerminalJob)] {
+        var running: [(TaskID, TerminalJob)] = []
         for (id, session) in sessions {
-            if let job = await session.foregroundJob() {
+            for job in await session.jobs() {
                 running.append((id, job))
             }
         }
@@ -72,6 +81,24 @@ final class TerminalSessions {
         settings.terminalTextSize = size
         for session in sessions.values {
             session.apply(size)
+        }
+    }
+
+    /// Keys the terminal that has the keyboard takes before the menus, as in Terminal: ⌘.
+    /// interrupts its command rather than the agent's turn, and ⌘= makes the text bigger like
+    /// ⌘+, which needs Shift on most layouts.
+    private func takeKey(_ event: NSEvent) -> Bool {
+        guard let session = sessions.values.first(where: \.hasKeyboard) else { return false }
+        let modifiers = event.modifierFlags.intersection([.command, .control, .option, .shift])
+        switch event.charactersIgnoringModifiers {
+        case "." where modifiers.subtracting(.shift) == .command:
+            session.interrupt()
+            return true
+        case "=" where modifiers == .command && AppShortcuts.biggerTerminalTextHasDefaultKeys:
+            setTextSize(textSize.bigger)
+            return true
+        default:
+            return false
         }
     }
 

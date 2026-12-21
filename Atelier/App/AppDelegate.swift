@@ -70,7 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let running = await library.terminals.runningCommands()
         guard running.isEmpty == false else { return true }
         let descriptions = running.map { id, job in
-            String(localized: "\(job.displayName) in \(library.task(id)?.name ?? "")", comment: "A command running in a task's terminal, in the quit confirmation. The arguments are the command and the task name.")
+            job.summary(inTask: library.task(id)?.name)
         }
         let alert = NSAlert()
         alert.messageText = String(localized: "Quit Atelier?", comment: "Title of the confirmation shown before quitting while commands run in terminals.")

@@ -13,7 +13,7 @@ enum ProcessTree {
         return found
     }
 
-    private static func children(of pid: pid_t) -> [pid_t] {
+    static func children(of pid: pid_t) -> [pid_t] {
         let estimate = proc_listchildpids(pid, nil, 0)
         guard estimate > 0 else { return [] }
         // Room for children started between the two calls.
