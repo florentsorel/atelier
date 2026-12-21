@@ -3,26 +3,33 @@ import AtelierCore
 import Observation
 import os
 
-/// The windows of detached widgets. The tasks' widget boards say which widgets are detached;
-/// this keeps one window open for each, and closes the windows of widgets that were attached
-/// again or whose task was archived, whoever changed the board.
+/// The windows of detached widgets. The tasks' widget boards say which widgets are detached
+/// (`WidgetWindowPlan`); this keeps one window open for each, and closes the windows of widgets
+/// that were attached again or whose task was archived, whoever changed the board.
 @Observable
 final class WidgetWindows {
-    /// The task of the detached widget the user is in, if any. The Task and Widget menus act
-    /// on it rather than on the main window's selection.
-    private(set) var keyTaskID: TaskID?
+    /// The detached widget the user is in, if any.
+    private(set) var keyWidget: WidgetKey?
 
     @ObservationIgnored private let library: TaskLibrary
     @ObservationIgnored private var controllers: [WidgetKey: TaskWidgetWindowController] = [:]
+    @ObservationIgnored private var lastOpened: WidgetKey?
     @ObservationIgnored private var isTerminating = false
     @ObservationIgnored private var hasStarted = false
-    /// Where a widget's first window opens from: the main window, when it exists.
+    /// Where a widget's first window opens from when no other widget window is open: the main
+    /// window, when it exists.
     @ObservationIgnored var anchorFrame: () -> CGRect? = { nil }
 
     private static let logger = Logger(subsystem: "local.atelier.Atelier", category: "WidgetWindows")
 
     init(library: TaskLibrary) {
         self.library = library
+    }
+
+    /// The task of the detached widget the user is in. The Task and Widget menus act on it
+    /// rather than on the main window's selection.
+    var keyTaskID: TaskID? {
+        keyWidget?.taskID
     }
 
     /// Opens the windows of the widgets the store says are detached, and follows the boards
@@ -57,77 +64,88 @@ final class WidgetWindows {
         controllers[WidgetKey(taskID: id, kind: kind)] != nil
     }
 
-    /// AppKit closes every window when the app quits. Those closes keep the widgets detached, so
-    /// that they come back in their own windows at the next launch.
+    /// Saves the frames still waiting to be saved, before the app waits for its last writes.
+    /// The app then waits for its agents before it quits: a widget window closed during that
+    /// wait keeps its widget detached, so that it comes back in its own window at the next
+    /// launch, and boards that change meanwhile open no window.
     func appWillTerminate() {
+        for controller in controllers.values {
+            controller.saveFrameNow()
+        }
         isTerminating = true
     }
 
     // MARK: Following the boards
 
-    /// The windows the boards ask for, with their titles, read under observation so that any
-    /// change of a board, a name or the task list runs `reconcile` again.
+    /// Reads the tasks under observation, so that any change of a board, a name or the task
+    /// list applies the plan again.
     private func followBoards() {
-        let wanted = withObservationTracking {
-            wantedWindows()
+        let tasks = withObservationTracking {
+            library.tasks
         } onChange: { [weak self] in
             Task { @MainActor in self?.followBoards() }
         }
-        apply(wanted, bringingForward: nil)
+        apply(tasks: tasks, bringingForward: nil)
     }
 
     private func reconcile(bringingForward key: WidgetKey? = nil) {
-        apply(wantedWindows(), bringingForward: key)
+        apply(tasks: library.tasks, bringingForward: key)
     }
 
-    private func wantedWindows() -> [WidgetKey: String] {
-        var wanted: [WidgetKey: String] = [:]
-        for (task, kind) in library.detachedWidgets {
-            wanted[WidgetKey(taskID: task.id, kind: kind)] = String(
-                localized: "\(task.name) · \(kind.title)",
-                comment: "Title of a detached widget window: the task name, then the widget kind."
-            )
-        }
-        return wanted
-    }
-
-    private func apply(_ wanted: [WidgetKey: String], bringingForward key: WidgetKey?) {
+    private func apply(tasks: [AtelierTask], bringingForward key: WidgetKey?) {
         guard isTerminating == false else { return }
-        for (existing, controller) in controllers where wanted[existing] == nil {
-            controllers[existing] = nil
+        let plan = WidgetWindowPlan(tasks: tasks, open: Set(controllers.keys))
+        for closing in plan.toClose {
+            guard let controller = controllers.removeValue(forKey: closing) else { continue }
             controller.closeForAttach()
-            if keyTaskID == existing.taskID {
-                keyTaskID = nil
+            if keyWidget == closing {
+                keyWidget = nil
             }
         }
-        for (wantedKey, title) in wanted.sorted(by: { $0.value < $1.value }) {
-            if let controller = controllers[wantedKey] {
-                controller.setTitle(title)
-            } else {
-                open(wantedKey, title: title, activates: wantedKey == key)
-            }
+        let names = Dictionary(tasks.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+        for kept in plan.toKeep {
+            controllers[kept]?.setTitle(title(of: kept, names: names))
+        }
+        for opening in plan.toOpen {
+            open(opening, title: title(of: opening, names: names), ordersFront: opening != key)
         }
         if let key, let controller = controllers[key] {
             controller.bringForward()
         }
     }
 
-    private func open(_ key: WidgetKey, title: String, activates: Bool) {
+    private func title(of key: WidgetKey, names: [TaskID: String]) -> String {
+        let name = names[key.taskID] ?? ""
+        return String(
+            localized: "\(name) · \(key.kind.title)",
+            comment: "Title of a detached widget window: the task name, then the widget kind."
+        )
+    }
+
+    private func open(_ key: WidgetKey, title: String, ordersFront: Bool) {
+        let anchor = cascadeAnchor
         let controller = TaskWidgetWindowController(key: key, title: title, library: library, events: events)
         controllers[key] = controller
-        let step = controllers.count
+        lastOpened = key
         controller.place(saved: library.task(key.taskID)?.widgets.frame(of: key.kind)) {
             let screens = NSScreen.screens.map(\.visibleFrame)
-            let anchor = anchorFrame() ?? NSScreen.main?.visibleFrame ?? .zero
             let size = controller.window?.frame.size ?? TaskWidgetWindowController.defaultContentSize
-            return WindowFrameFitter.cascade(size: size, from: anchor, step: step, in: screens)
+            return WindowFrameFitter.cascade(size: size, from: anchor, step: 1, in: screens)
         }
-        if activates {
-            controller.bringForward()
-        } else {
+        if ordersFront {
             controller.window?.orderFront(nil)
         }
         Self.logger.info("Opened the \(key.kind.rawValue, privacy: .public) window of task \(key.taskID, privacy: .public)")
+    }
+
+    /// A new window without a saved frame opens a step below and to the right of the widget
+    /// window the user is in, else of the last one opened, else of the main window, so that it
+    /// never covers another exactly.
+    private var cascadeAnchor: CGRect {
+        let widgetFrame = [keyWidget, lastOpened]
+            .compactMap { $0.flatMap { controllers[$0]?.window?.frame } }
+            .first
+        return widgetFrame ?? anchorFrame() ?? NSScreen.main?.visibleFrame ?? .zero
     }
 
     private var events: TaskWidgetWindowController.Events {
@@ -152,17 +170,17 @@ final class WidgetWindows {
     private func windowClosedByUser(_ key: WidgetKey) {
         guard isTerminating == false else { return }
         controllers[key] = nil
-        if keyTaskID == key.taskID {
-            keyTaskID = nil
+        if keyWidget == key {
+            keyWidget = nil
         }
         library.attach(key.taskID, key.kind)
     }
 
     private func keyChanged(_ key: WidgetKey, isKey: Bool) {
         if isKey {
-            keyTaskID = key.taskID
-        } else if keyTaskID == key.taskID {
-            keyTaskID = nil
+            keyWidget = key
+        } else if keyWidget == key {
+            keyWidget = nil
         }
     }
 }

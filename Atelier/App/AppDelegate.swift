@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             await library.load()
             widgets.start()
         }
+        navigator.followAlerts()
         shortcuts.register { [navigator] action in navigator.perform(action) }
         attentionPanel.restore()
         SpacesLab.shared.reopenWindowsNotRestored()

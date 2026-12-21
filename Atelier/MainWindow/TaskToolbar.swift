@@ -5,7 +5,7 @@ import SwiftUI
 struct TaskToolbar: ToolbarContent {
     let task: AtelierTask
     let library: TaskLibrary
-    let window: MainWindowState
+    let navigator: TaskNavigator
     let widgets: WidgetWindows
 
     private var conversation: AgentConversation {
@@ -74,7 +74,7 @@ struct TaskToolbar: ToolbarContent {
                 .disabled(library.canDetach(task.id, .agent) == false)
             }
             Button {
-                window.taskToArchive = task.id
+                navigator.confirmArchive(task.id)
             } label: {
                 Label(String(localized: "Archive…", comment: "Toolbar button that archives the task after a confirmation."), systemImage: "archivebox")
             }

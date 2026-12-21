@@ -7,6 +7,7 @@ struct TaskSidebar: View {
     @Bindable var window: MainWindowState
     let shortcuts: GlobalShortcuts
     let widgets: WidgetWindows
+    let navigator: TaskNavigator
 
     var body: some View {
         let numbers = TaskNumbers(library.visibleTasks)
@@ -17,7 +18,7 @@ struct TaskSidebar: View {
                         TaskRow(task: task, shortcutSymbols: shortcutSymbols(of: task, in: numbers))
                             .tag(task.id)
                             .contextMenu {
-                                TaskActions(library: library, window: window, taskID: task.id)
+                                TaskActions(library: library, navigator: navigator, taskID: task.id)
                                 Divider()
                                 WidgetActions(library: library, widgets: widgets, taskID: task.id)
                             }

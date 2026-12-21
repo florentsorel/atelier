@@ -79,6 +79,28 @@ final class TaskNavigator {
         mainWindow.isCreatingTask = true
     }
 
+    /// The archive confirmation shows in the main window, which may be closed, behind a
+    /// detached widget or on another Space when the Task menu asks for it.
+    func confirmArchive(_ id: TaskID) {
+        guard library.canArchive(id) else { return }
+        bringMainWindowForward()
+        guard isPresentingSomething == false else { return }
+        mainWindow.taskToArchive = id
+    }
+
+    /// Alerts show in the main window too, and a save can fail while the user is in a
+    /// detached widget: the main window comes forward with the alert.
+    func followAlerts() {
+        let isAlerting = withObservationTracking {
+            library.alert != nil
+        } onChange: { [weak self] in
+            Task { @MainActor in self?.followAlerts() }
+        }
+        if isAlerting {
+            bringMainWindowForward()
+        }
+    }
+
     /// The task the user is looking at in Atelier, or nil when Atelier is not active.
     private var taskInView: TaskID? {
         guard NSApp.isActive else { return nil }

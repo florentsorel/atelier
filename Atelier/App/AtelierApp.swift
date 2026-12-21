@@ -19,7 +19,7 @@ struct AtelierApp: App {
         .defaultPosition(.center)
         .commands {
             SidebarCommands()
-            TaskCommands(library: appDelegate.library, window: appDelegate.mainWindow, widgets: appDelegate.widgets)
+            TaskCommands(library: appDelegate.library, widgets: appDelegate.widgets, navigator: appDelegate.navigator)
             WidgetCommands(library: appDelegate.library, widgets: appDelegate.widgets)
             GoCommands(
                 library: appDelegate.library,

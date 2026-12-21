@@ -237,11 +237,6 @@ final class TaskLibrary {
 
     // MARK: - Widgets
 
-    /// The widgets in a window of their own, for the tasks the list shows.
-    var detachedWidgets: [(task: AtelierTask, widget: WidgetKind)] {
-        visibleTasks.flatMap { task in task.widgets.detachedWidgets.map { (task, $0) } }
-    }
-
     func canDetach(_ id: TaskID, _ widget: WidgetKind) -> Bool {
         task(id)?.canDetach(widget) == true
     }

@@ -24,6 +24,18 @@ final class TaskWidgetWindowController: NSWindowController, NSWindowDelegate {
     /// user's close.
     private var isClosingForAttach = false
     private var accessoryView: NSView?
+    /// The frame the store has, or the one the window was placed at. Only a frame the user
+    /// gave the window is saved: a saved frame fitted to the screens of the moment keeps the
+    /// stored one, for when a display comes back.
+    private var knownFrame: CGRect?
+    private var pendingSave: Task<Void, Never>?
+    /// From the start of the full screen transition to the end of the way back. The window's
+    /// frame is then the screen's, not one the user chose.
+    private var isInFullScreen = false
+
+    /// Saving a frame writes the task and redraws what shows it, so a move saves once the
+    /// window has stopped for this long.
+    private static let saveDelay = Duration.milliseconds(500)
 
     static let defaultContentSize = CGSize(width: 560, height: 640)
     private static let minimumContentSize = CGSize(width: 380, height: 320)
@@ -65,16 +77,27 @@ final class TaskWidgetWindowController: NSWindowController, NSWindowDelegate {
     }
 
     /// Places the window at its saved frame, kept on a screen, or at `fallback` when there is
-    /// none. The frame is then reported, so that a first detach saves it too.
+    /// none. A widget detached for the first time has no saved frame, so its first frame is
+    /// saved.
     func place(saved: WidgetFrame?, fallback: () -> CGRect) {
         guard let window else { return }
         let screens = NSScreen.screens.map(\.visibleFrame)
         if let saved, saved.isUsable {
             window.setFrame(WindowFrameFitter.fit(saved.rect, into: screens), display: false)
+            knownFrame = window.frame
         } else {
             window.setFrame(fallback(), display: false)
+            saveFrameNow()
         }
-        reportFrame()
+    }
+
+    /// Saves the window's frame now if the user changed it.
+    func saveFrameNow() {
+        pendingSave?.cancel()
+        pendingSave = nil
+        guard let window, canSaveFrame(of: window), window.frame != knownFrame else { return }
+        knownFrame = window.frame
+        events.frameChanged(key, WidgetFrame(window.frame))
     }
 
     /// Brings the window forward. When it is on another Space, macOS switches there.
@@ -118,29 +141,55 @@ final class TaskWidgetWindowController: NSWindowController, NSWindowDelegate {
         accessoryView.setFrameSize(size)
     }
 
-    private func reportFrame() {
-        guard let window, window.isMiniaturized == false else { return }
-        events.frameChanged(key, WidgetFrame(window.frame))
+    private func canSaveFrame(of window: NSWindow) -> Bool {
+        isInFullScreen == false
+            && window.styleMask.contains(.fullScreen) == false
+            && window.isMiniaturized == false
+    }
+
+    private func saveFrameSoon() {
+        guard let window, canSaveFrame(of: window), window.frame != knownFrame else { return }
+        pendingSave?.cancel()
+        pendingSave = Task { [weak self] in
+            try? await Task.sleep(for: Self.saveDelay)
+            guard Task.isCancelled == false else { return }
+            self?.saveFrameNow()
+        }
     }
 
     // MARK: NSWindowDelegate
 
     func windowWillClose(_ notification: Notification) {
+        saveFrameNow()
         guard isClosingForAttach == false else { return }
         events.closedByUser(key)
     }
 
     func windowDidMove(_ notification: Notification) {
-        reportFrame()
+        saveFrameSoon()
     }
 
     func windowDidResize(_ notification: Notification) {
         guard window?.inLiveResize == false else { return }
-        reportFrame()
+        saveFrameSoon()
     }
 
     func windowDidEndLiveResize(_ notification: Notification) {
-        reportFrame()
+        saveFrameNow()
+    }
+
+    func windowWillEnterFullScreen(_ notification: Notification) {
+        saveFrameNow()
+        isInFullScreen = true
+    }
+
+    func windowDidFailToEnterFullScreen(_ window: NSWindow) {
+        isInFullScreen = false
+    }
+
+    func windowDidExitFullScreen(_ notification: Notification) {
+        isInFullScreen = false
+        saveFrameSoon()
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
