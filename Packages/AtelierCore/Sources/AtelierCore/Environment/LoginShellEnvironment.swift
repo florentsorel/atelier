@@ -13,45 +13,12 @@ public enum LoginShellEnvironment {
 
     /// Runs the user's shell as an interactive login shell, so that both its profile
     /// and its rc file are read, and returns its environment. Returns `nil` if the
-    /// shell fails or takes longer than `timeout`.
+    /// shell fails or takes longer than `timeout`. A job the startup files leave running in
+    /// the background does not delay it.
     @concurrent
     public static func load(shell: URL, timeout: Duration = .seconds(10)) async -> [String: String]? {
-        let process = Process()
-        process.executableURL = shell
-        process.arguments = ["-l", "-i", "-c", command]
-        let output = Pipe()
-        process.standardOutput = output
-        process.standardError = FileHandle.nullDevice
-        process.standardInput = FileHandle.nullDevice
-        do {
-            try process.run()
-        } catch {
-            return nil
-        }
-        let processID = process.processIdentifier
-        let reader = output.fileHandleForReading
-
-        let data = await withTaskGroup(of: Data?.self) { group in
-            group.addTask {
-                var data = Data()
-                for await chunk in reader.chunks() {
-                    data.append(chunk)
-                }
-                return data
-            }
-            group.addTask {
-                try? await Task.sleep(for: timeout)
-                if Task.isCancelled == false {
-                    kill(processID, SIGKILL)
-                }
-                return nil
-            }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
-        }
-        process.waitUntilExit()
-        return data.flatMap(parse)
+        let ending = await GroupedProcess.run(shell, ["-l", "-i", "-c", command], environment: nil, timeout: timeout)
+        return ending.flatMap { parse($0.output) }
     }
 
     /// Extracts the variables printed by `env -0` between the two markers.

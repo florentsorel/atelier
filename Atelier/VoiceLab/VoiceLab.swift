@@ -21,11 +21,9 @@ final class VoiceLab {
         }
     }
 
-    var shortcut: HoldToTalkShortcut {
-        didSet {
-            defaults.set(shortcut.rawValue, forKey: Self.shortcutKey)
-            updateShortcutRegistration()
-        }
+    /// The hold-to-talk keys, changed in Settings › Shortcuts.
+    var shortcut: KeyCombination? {
+        AppShortcuts.voiceLabHoldToTalk
     }
 
     var language: VoiceCommandLanguage {
@@ -120,7 +118,6 @@ final class VoiceLab {
     @ObservationIgnored private var listeningLimit: Task<Void, Never>?
 
     private static let shortcutEnabledKey = "VoiceLab.shortcutEnabled"
-    private static let shortcutKey = "VoiceLab.shortcut"
     private static let languageKey = "VoiceLab.language"
     private static let builtInMicrophoneKey = "VoiceLab.prefersBuiltInMicrophone"
     private static let engineKey = "VoiceLab.engine"
@@ -134,7 +131,7 @@ final class VoiceLab {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         isShortcutEnabled = defaults.bool(forKey: Self.shortcutEnabledKey)
-        shortcut = defaults.string(forKey: Self.shortcutKey).flatMap(HoldToTalkShortcut.init(rawValue:)) ?? .optionSpace
+        Self.moveSavedShortcut(from: defaults)
         prefersBuiltInMicrophone = defaults.object(forKey: Self.builtInMicrophoneKey) as? Bool ?? true
         language = defaults.string(forKey: Self.languageKey).flatMap(VoiceCommandLanguage.init(rawValue:)) ?? .french
         engine = defaults.string(forKey: Self.engineKey).flatMap(RecognitionEngine.init(rawValue:)) ?? .apple
@@ -159,10 +156,49 @@ final class VoiceLab {
 
     // MARK: Shortcut
 
-    /// Registers the saved shortcut at launch, before any window opens.
+    /// Before Settings had a Shortcuts tab, the lab saved its key under `VoiceLab.shortcut`, as
+    /// one of four choices with Space. It moves into Settings once. This can go when the Voice
+    /// Lab does, at the end of phase 0's spikes.
+    private static func moveSavedShortcut(from defaults: UserDefaults) {
+        let oldKey = "VoiceLab.shortcut"
+        guard let saved = defaults.string(forKey: oldKey) else { return }
+        defaults.removeObject(forKey: oldKey)
+        let modifiers: KeyModifiers? = switch saved {
+        case "optionSpace": .option
+        case "shiftOptionSpace": [.shift, .option]
+        case "controlOptionSpace": [.control, .option]
+        case "commandOptionSpace": [.option, .command]
+        default: nil
+        }
+        guard let modifiers else { return }
+        let keys = KeyCombination(.space, modifiers)
+        let settings = AppSettings.shared
+        if ShortcutRules.problem(with: keys, for: .action(.voiceLabHoldToTalk), in: settings.shortcuts) == nil {
+            settings.shortcuts.set(keys, for: .voiceLabHoldToTalk)
+        }
+    }
+
+    /// Registers the saved shortcut at launch, before any window opens, and registers it again
+    /// when its keys change in Settings. While the user records a shortcut, the lab lets it go.
     func registerSavedShortcut() {
         if isShortcutEnabled {
             updateShortcutRegistration()
+        }
+        followShortcutSettings()
+    }
+
+    private func followShortcutSettings() {
+        withObservationTracking {
+            _ = shortcut
+            _ = ShortcutRecording.shared.isActive
+        } onChange: { [weak self] in
+            Task { @MainActor in
+                guard let self else { return }
+                if self.isShortcutEnabled {
+                    self.updateShortcutRegistration()
+                }
+                self.followShortcutSettings()
+            }
         }
     }
 
@@ -173,21 +209,21 @@ final class VoiceLab {
         hotKey?.unregister()
         hotKey = nil
         shortcutProblem = nil
-        guard isShortcutEnabled else {
+        guard isShortcutEnabled, ShortcutRecording.shared.isActive == false, let shortcut else {
             record(String(localized: "Unregistered the shortcut.", comment: "Voice Lab journal line."))
             return
         }
         do {
             hotKey = try GlobalHotKey(
-                keyCode: shortcut.keyCode,
+                keyCode: UInt32(shortcut.key.keyCode),
                 modifiers: shortcut.carbonModifiers,
                 onPress: { [weak self] in self?.keyPressed() },
                 onRelease: { [weak self] in self?.keyReleased() }
             )
-            record(String(localized: "Registered \(shortcut.title).", comment: "Voice Lab journal line. The argument is a shortcut such as ⌥Space."))
+            record(String(localized: "Registered \(shortcut.symbols).", comment: "Voice Lab journal line. The argument is a shortcut such as ⌥Space."))
         } catch {
             shortcutProblem = error
-            record(String(localized: "Could not register \(shortcut.title): \(error.message)", comment: "Voice Lab journal line. The first argument is a shortcut, the second the reason."))
+            record(String(localized: "Could not register \(shortcut.symbols): \(error.message)", comment: "Voice Lab journal line. The first argument is a shortcut, the second the reason."))
         }
     }
 

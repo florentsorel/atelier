@@ -334,14 +334,11 @@ final class TaskLibrary {
         )
     }
 
-    /// The user's terminal environment, read once: agents and Git need its `PATH`, keys and
-    /// settings, which an app opened from the Finder does not get.
+    /// The user's terminal environment: agents and Git need its `PATH`, keys and settings,
+    /// which an app opened from the Finder does not get. Shared with the agent detection, which
+    /// reads it again when the user asks to check the agents again.
     private func loginEnvironment() async -> [String: String] {
-        if let environment {
-            return environment
-        }
-        let shell = URL(filePath: ProcessInfo.processInfo.environment["SHELL"] ?? "/bin/zsh")
-        let loaded = await LoginShellEnvironment.load(shell: shell) ?? ProcessInfo.processInfo.environment
+        let loaded = await LoginEnvironment.shared.load()
         environment = loaded
         return loaded
     }

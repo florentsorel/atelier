@@ -79,6 +79,13 @@ final class TaskNavigator {
         mainWindow.isCreatingTask = true
     }
 
+    /// The setup shows on the main window, which Settings or the app menu bring forward.
+    func showSetup() {
+        bringMainWindowForward()
+        guard isPresentingSomething == false else { return }
+        mainWindow.isShowingSetup = true
+    }
+
     /// The archive confirmation shows in the main window, which may be closed, behind a
     /// detached widget or on another Space when the Task menu asks for it.
     func confirmArchive(_ id: TaskID) {
@@ -111,8 +118,10 @@ final class TaskNavigator {
         return isInMainWindow ? library.selection : nil
     }
 
-    private var isPresentingSomething: Bool {
+    /// The main window shows a sheet, a confirmation or an alert, which the user finishes first.
+    var isPresentingSomething: Bool {
         mainWindow.isCreatingTask
+            || mainWindow.isShowingSetup
             || mainWindow.taskToArchive != nil
             || library.alert != nil
             || window?.attachedSheet != nil

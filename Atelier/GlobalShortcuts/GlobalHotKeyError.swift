@@ -17,12 +17,22 @@ enum GlobalHotKeyError: Error, Hashable {
         }
     }
 
-    /// For the app's own shortcuts, which the user cannot change yet. The app tries them again
-    /// when another app quits and when it becomes active.
+    /// Under one of the app's own shortcuts in Settings, where the user can already pick other keys.
+    var settingsMessage: String {
+        switch self {
+        case .alreadyTaken:
+            String(localized: "Another app already uses these keys. Atelier takes them as soon as that app quits or lets them go.", comment: "Shown in Settings under a shortcut that another app has already registered.")
+        case .registrationFailed:
+            registrationFailedMessage
+        }
+    }
+
+    /// For the app's own shortcuts. The app tries them again when another app quits and when it
+    /// becomes active.
     var appShortcutMessage: String {
         switch self {
         case .alreadyTaken:
-            String(localized: "Another app already uses these keys. Atelier takes them as soon as that app quits or lets them go.", comment: "Shown when Atelier's global shortcuts are already registered by another app.")
+            String(localized: "Another app already uses these keys. Atelier takes them as soon as that app quits or lets them go, or you can choose other keys in Settings.", comment: "Shown when Atelier's global shortcuts are already registered by another app.")
         case .registrationFailed:
             registrationFailedMessage
         }

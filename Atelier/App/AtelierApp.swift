@@ -11,7 +11,9 @@ struct AtelierApp: App {
                 window: appDelegate.mainWindow,
                 navigator: appDelegate.navigator,
                 shortcuts: appDelegate.shortcuts,
-                widgets: appDelegate.widgets
+                widgets: appDelegate.widgets,
+                settings: appDelegate.settings,
+                agents: appDelegate.agents
             )
                 .frame(minWidth: 800, minHeight: 500)
         }
@@ -19,6 +21,7 @@ struct AtelierApp: App {
         .defaultPosition(.center)
         .commands {
             SidebarCommands()
+            SetupCommands(navigator: appDelegate.navigator)
             TaskCommands(library: appDelegate.library, widgets: appDelegate.widgets, navigator: appDelegate.navigator)
             WidgetCommands(library: appDelegate.library, widgets: appDelegate.widgets)
             GoCommands(
@@ -26,6 +29,15 @@ struct AtelierApp: App {
                 navigator: appDelegate.navigator,
                 panel: appDelegate.attentionPanel,
                 shortcuts: appDelegate.shortcuts
+            )
+        }
+
+        Settings {
+            SettingsView(
+                settings: appDelegate.settings,
+                agents: appDelegate.agents,
+                globalShortcuts: appDelegate.shortcuts,
+                navigator: appDelegate.navigator
             )
         }
 

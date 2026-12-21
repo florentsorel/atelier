@@ -45,6 +45,17 @@
         }
       }
     },
+    "%@ is already the shortcut of “%@”. Change that one first." : {
+      "comment" : "Shortcut recording refused: another Atelier shortcut has these keys. The first argument is the keys, the second the other shortcut's name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est déjà le raccourci de « %@ ». Change d’abord celui-là."
+          }
+        }
+      }
+    },
     "%@ is not in a Git repository. Choose the folder of a Git project." : {
       "comment" : "Shown when the chosen project folder is not a Git repository. The argument is the folder.",
       "localizations" : {
@@ -74,6 +85,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ travaille sans toi."
+          }
+        }
+      }
+    },
+    "%@ moves, selects or deletes text in every app. Choose other keys." : {
+      "comment" : "Shortcut recording refused: one modifier with an arrow, Delete, Return, Home, End or Page Up/Down. The argument is the keys.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ déplace, sélectionne ou supprime du texte dans toutes les apps. Choisis d’autres touches."
+          }
+        }
+      }
+    },
+    "%@ shortcut" : {
+      "comment" : "VoiceOver label of a shortcut recorder. The argument is the action's name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourci %@"
+          }
+        }
+      }
+    },
+    "%@ types a character in every app, such as { with ⌥5 on a French keyboard. Add ⌃ or ⌘." : {
+      "comment" : "Shortcut recording refused: Option or Shift with a key types a character. The argument is the keys.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tape un caractère dans toutes les apps, comme { avec ⌥5 sur un clavier français. Ajoute ⌃ ou ⌘."
           }
         }
       }
@@ -248,6 +292,17 @@
         }
       }
     },
+    "A task works on one of these projects, in a worktree of its own. New Task offers them first." : {
+      "comment" : "Footer of the project folders section.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une tâche travaille sur un de ces projets, dans son propre worktree. Nouvelle tâche les propose en premier."
+          }
+        }
+      }
+    },
     "A value could not be stored (%@: %@)." : {
       "comment" : "Shown when a task value cannot be written. Arguments: the column and the reason.",
       "localizations" : {
@@ -281,6 +336,50 @@
         }
       }
     },
+    "Add" : {
+      "comment" : "Open panel button that adds the chosen project folders.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter"
+          }
+        }
+      }
+    },
+    "Add Folders…" : {
+      "comment" : "Button that opens a panel to add project folders.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter des dossiers…"
+          }
+        }
+      }
+    },
+    "Add the folders of the Git projects your agents work on. You can change them later in Settings." : {
+      "comment" : "Explanation of the first setup step.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute les dossiers des projets Git sur lesquels tes agents travaillent. Tu pourras les changer plus tard dans les Réglages."
+          }
+        }
+      }
+    },
+    "Add ⌃ or ⌘ to the key: a key alone would act while you type." : {
+      "comment" : "Shortcut recording refused: a key without modifiers.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute ⌃ ou ⌘ à la touche : une touche seule agirait pendant que tu tapes."
+          }
+        }
+      }
+    },
     "Agent" : {
       "comment" : "Label of a message written by the agent, read by VoiceOver. Also the widget kind for the agent conversation.",
       "localizations" : {
@@ -288,6 +387,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Agent"
+          }
+        }
+      }
+    },
+    "Agents" : {
+      "comment" : "Settings tab.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agents"
+          }
+        }
+      }
+    },
+    "Agents on This Mac" : {
+      "comment" : "Section listing the agents found on the Mac.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agents sur ce Mac"
           }
         }
       }
@@ -325,6 +446,17 @@
         }
       }
     },
+    "Allow Permission" : {
+      "comment" : "Shortcut settings row for the Task menu's Allow item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser la permission"
+          }
+        }
+      }
+    },
     "Allow “%@”" : {
       "comment" : "Menu item that allows the agent's oldest permission request. The argument is the start of the command.",
       "localizations" : {
@@ -358,8 +490,30 @@
         }
       }
     },
-    "Another app already uses these keys. Atelier takes them as soon as that app quits or lets them go." : {
+    "Allowing runs what the agent asked for. Hold ⌘ with ⌃, ⌥ or ⇧, on a key other than Return, Space or Tab." : {
+      "comment" : "Shortcut recording refused for Allow Permission.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser lance ce que l’agent a demandé. Maintiens ⌘ avec ⌃, ⌥ ou ⇧, sur une touche autre que Retour, Espace ou Tab."
+          }
+        }
+      }
+    },
+    "Another app already uses these keys. Atelier takes them as soon as that app quits or lets them go, or you can choose other keys in Settings." : {
       "comment" : "Shown when Atelier's global shortcuts are already registered by another app.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une autre app utilise déjà ces touches. Atelier les prend dès que cette app quitte ou les libère, ou tu peux choisir d’autres touches dans les Réglages."
+          }
+        }
+      }
+    },
+    "Another app already uses these keys. Atelier takes them as soon as that app quits or lets them go." : {
+      "comment" : "Shown in Settings under a shortcut that another app has already registered.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -376,6 +530,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une autre app utilise déjà ce raccourci. Choisis-en un autre, ou change-le dans cette app."
+          }
+        }
+      }
+    },
+    "Anywhere" : {
+      "comment" : "Shortcut settings section: the global shortcuts.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partout"
           }
         }
       }
@@ -398,6 +563,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archiver"
+          }
+        }
+      }
+    },
+    "Archive Task" : {
+      "comment" : "Shortcut settings row for the Task menu's Archive item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiver la tâche"
           }
         }
       }
@@ -472,6 +648,17 @@
       "comment" : "The name of the app, shown as the title of the main window.",
       "shouldTranslate" : false
     },
+    "Atelier cannot drive %@ yet: tasks use Claude Code." : {
+      "comment" : "Under an agent that tasks cannot use yet. The argument is its name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atelier ne sait pas encore piloter %@ : les tâches utilisent Claude Code."
+          }
+        }
+      }
+    },
     "Atelier cannot use the microphone. Allow it in System Settings, Privacy & Security, Microphone." : {
       "comment" : "Voice panel: the microphone permission was denied.",
       "localizations" : {
@@ -479,6 +666,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atelier ne peut pas utiliser le micro. Autorise-le dans Réglages Système, Confidentialité et sécurité, Micro."
+          }
+        }
+      }
+    },
+    "Atelier looks for each agent’s command in your login shell’s PATH and asks it whether it is signed in." : {
+      "comment" : "Explanation of the second setup step.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atelier cherche la commande de chaque agent dans le PATH de ton shell de connexion et lui demande s’il est connecté."
+          }
+        }
+      }
+    },
+    "Atelier looks for the `%@` command in your login shell’s PATH. Install %@, open a new terminal window to check that `%@` runs, then click Check Again." : {
+      "comment" : "Advice for an agent that is not installed. The first and third arguments are its command, the second its name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atelier cherche la commande `%@` dans le PATH de ton shell de connexion. Installe %@, ouvre une nouvelle fenêtre de terminal pour vérifier que `%@` fonctionne, puis clique sur Vérifier à nouveau."
+          }
+        }
+      }
+    },
+    "Atelier runs each agent’s own command, which keeps its own sign-in: a subscription or an API key. Atelier never sees or stores them." : {
+      "comment" : "Footer of the agents section.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atelier lance la commande de chaque agent, qui garde sa propre connexion : un abonnement ou une clé d’API. Atelier ne les voit ni ne les garde jamais."
           }
         }
       }
@@ -615,6 +835,17 @@
         }
       }
     },
+    "Back" : {
+      "comment" : "Goes to the previous setup step.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        }
+      }
+    },
     "Branch" : {
       "comment" : "New Task field: the Git branch.",
       "localizations" : {
@@ -692,6 +923,28 @@
         }
       }
     },
+    "Check Again" : {
+      "comment" : "Button that looks for the agents again.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier à nouveau"
+          }
+        }
+      }
+    },
+    "Check Your Agents" : {
+      "comment" : "Title of the second setup step.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifie tes agents"
+          }
+        }
+      }
+    },
     "Checking…" : {
       "comment" : "Speech model status while the app asks the system.",
       "localizations" : {
@@ -725,6 +978,17 @@
         }
       }
     },
+    "Choose Your Projects" : {
+      "comment" : "Title of the first setup step.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis tes projets"
+          }
+        }
+      }
+    },
     "Choose a Folder" : {
       "comment" : "Title of the empty state before a folder is chosen for the session.",
       "localizations" : {
@@ -754,6 +1018,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisis le dossier d’un projet Git."
+          }
+        }
+      }
+    },
+    "Choose the folders of your Git projects." : {
+      "comment" : "Open panel message when adding project folders.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis les dossiers de tes projets Git."
           }
         }
       }
@@ -846,6 +1121,39 @@
         }
       }
     },
+    "Click a shortcut, then type the new keys. Escape cancels, Delete removes it." : {
+      "comment" : "How to change a shortcut, in Settings.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique sur un raccourci, puis tape les nouvelles touches. Échap annule, Supprimer le retire."
+          }
+        }
+      }
+    },
+    "Click to change the keys." : {
+      "comment" : "Tooltip of a shortcut recorder.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique pour changer les touches."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Closes the setup opened again from Settings.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      }
+    },
     "Closed the %@ window: the widget is docked again." : {
       "comment" : "Spaces Lab journal line.",
       "localizations" : {
@@ -886,6 +1194,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmé à l’écran : %1$@, « %2$@ ». Le banc d’essai n’envoie rien."
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "comment" : "Goes to the next setup step.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
           }
         }
       }
@@ -956,6 +1275,17 @@
         }
       }
     },
+    "Default Agent" : {
+      "comment" : "Picker of the agent new tasks use.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent par défaut"
+          }
+        }
+      }
+    },
     "Denied" : {
       "comment" : "Label of a permission the user denied, read by VoiceOver. Also the microphone permission status in the Voice Lab.",
       "localizations" : {
@@ -996,6 +1326,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refuser %@"
+          }
+        }
+      }
+    },
+    "Deny Permission" : {
+      "comment" : "Shortcut settings row for the Task menu's Deny item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuser la permission"
           }
         }
       }
@@ -1264,6 +1605,17 @@
         }
       }
     },
+    "Every Mac app uses %@ to %@." : {
+      "comment" : "Shortcut recording refused: a standard menu shortcut. The first argument is the keys, the second what it does, such as “quit”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les apps Mac utilisent %@ pour %@."
+          }
+        }
+      }
+    },
     "Every widget is in its own window." : {
       "comment" : "Spaces Lab: no docked widget left.",
       "localizations" : {
@@ -1319,6 +1671,17 @@
         }
       }
     },
+    "General" : {
+      "comment" : "Settings tab.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Général"
+          }
+        }
+      }
+    },
     "Git could not be launched: %@" : {
       "comment" : "Shown when running git fails. The argument is the system's reason.",
       "localizations" : {
@@ -1359,6 +1722,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aller à %@"
+          }
+        }
+      }
+    },
+    "Go to Task 1 to 9" : {
+      "comment" : "Shortcut settings row: the keys that go to the tasks numbered 1 to 9.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller aux tâches 1 à 9"
           }
         }
       }
@@ -1440,6 +1814,28 @@
         }
       }
     },
+    "Hold it to talk while the Voice Lab listens for it." : {
+      "comment" : "Footer of the Voice Lab shortcut section.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintiens-le pour parler pendant que le banc d’essai de la voix l’écoute."
+          }
+        }
+      }
+    },
+    "Hold the modifiers and press a digit from 1 to 9." : {
+      "comment" : "Shortcut recording refused for the task keys: the key was not a digit.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintiens les modificateurs et appuie sur un chiffre de 1 à 9."
+          }
+        }
+      }
+    },
     "Hold the shortcut and say a command, such as “on toto, rerun the tests”." : {
       "comment" : "Voice Lab: how to make a first attempt. The example is a voice command in the language of the interface.",
       "localizations" : {
@@ -1462,6 +1858,28 @@
         }
       }
     },
+    "If it is not signed in yet, run `%@` in Terminal and follow its steps." : {
+      "comment" : "Advice for an agent whose sign-in state is not known. The argument is its command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S’il n’est pas encore connecté, lance `%@` dans Terminal et suis ses étapes."
+          }
+        }
+      }
+    },
+    "In Atelier" : {
+      "comment" : "Shortcut settings section: the menu shortcuts.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans Atelier"
+          }
+        }
+      }
+    },
     "Installed" : {
       "comment" : "Speech model status: on this Mac.",
       "localizations" : {
@@ -1469,6 +1887,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installé"
+          }
+        }
+      }
+    },
+    "Installed, sign-in not known" : {
+      "comment" : "Agent status: installed, but the app could not tell whether it is signed in.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installé, connexion inconnue"
           }
         }
       }
@@ -1568,6 +1997,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Langue"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "comment" : "Closes the first-launch setup; it shows again at the next launch.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
           }
         }
       }
@@ -1678,6 +2118,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parakeet chargé en %@."
+          }
+        }
+      }
+    },
+    "Looking for agents in your login shell’s PATH…" : {
+      "comment" : "Shown while the app looks for the agents' commands.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche des agents dans le PATH de ton shell de connexion…"
           }
         }
       }
@@ -1803,6 +2254,17 @@
         }
       }
     },
+    "New Upcoming Task" : {
+      "comment" : "Shortcut settings row for the Go menu's New Upcoming Task item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle tâche à venir"
+          }
+        }
+      }
+    },
     "New Upcoming Task…" : {
       "comment" : "Go menu item that opens the New Task sheet from anywhere.",
       "localizations" : {
@@ -1810,6 +2272,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelle tâche à venir…"
+          }
+        }
+      }
+    },
+    "New tasks use this agent. This version drives Claude Code only." : {
+      "comment" : "Footer of the default agent picker.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouvelles tâches utilisent cet agent. Cette version ne pilote que Claude Code."
           }
         }
       }
@@ -1865,6 +2338,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun micro n’a été trouvé."
+          }
+        }
+      }
+    },
+    "No project yet." : {
+      "comment" : "Shown in the project list when it is empty.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun projet pour l’instant."
           }
         }
       }
@@ -1942,6 +2426,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non pris en charge"
+          }
+        }
+      }
+    },
+    "Not a Git repository: a task needs one to make its worktree." : {
+      "comment" : "Warning under a project folder that is not a Git repository.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas un dépôt Git : une tâche en a besoin pour créer son worktree."
+          }
+        }
+      }
+    },
+    "Not installed" : {
+      "comment" : "Agent status: the command was not found.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas installé"
+          }
+        }
+      }
+    },
+    "Not signed in" : {
+      "comment" : "Agent status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas connecté"
           }
         }
       }
@@ -2144,6 +2661,17 @@
         }
       }
     },
+    "Press to type new keys. Escape cancels, Delete removes the shortcut." : {
+      "comment" : "VoiceOver hint of a shortcut recorder.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuie pour taper de nouvelles touches. Échap annule, Supprimer retire le raccourci."
+          }
+        }
+      }
+    },
     "Preview" : {
       "comment" : "Widget kind: a web preview.",
       "localizations" : {
@@ -2162,6 +2690,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projet"
+          }
+        }
+      }
+    },
+    "Project Folders" : {
+      "comment" : "Section listing the user's project folders.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossiers de projets"
           }
         }
       }
@@ -2254,6 +2793,17 @@
         }
       }
     },
+    "Recording" : {
+      "comment" : "VoiceOver value of a shortcut recorder that waits for keys.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrement"
+          }
+        }
+      }
+    },
     "Recording from %@." : {
       "comment" : "Voice Lab journal line. The argument is the name of the microphone, such as MacBook Pro Microphone.",
       "localizations" : {
@@ -2309,6 +2859,39 @@
         }
       }
     },
+    "Remove %@" : {
+      "comment" : "Button that removes a project folder from the list. The argument is the folder's name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer %@"
+          }
+        }
+      }
+    },
+    "Remove Shortcut" : {
+      "comment" : "Button that removes the keys of a shortcut.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer le raccourci"
+          }
+        }
+      }
+    },
+    "Remove from the List" : {
+      "comment" : "Tooltip of the button that removes a project folder. The folder itself stays on disk.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer de la liste"
+          }
+        }
+      }
+    },
     "Reopened the %@ window on this Space: macOS did not restore it." : {
       "comment" : "Spaces Lab journal line.",
       "localizations" : {
@@ -2331,6 +2914,28 @@
         }
       }
     },
+    "Restore Default" : {
+      "comment" : "Button that gives a shortcut its default keys again.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir la valeur par défaut"
+          }
+        }
+      }
+    },
+    "Restore Defaults" : {
+      "comment" : "Button that gives every shortcut its default keys again.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir les valeurs par défaut"
+          }
+        }
+      }
+    },
     "Running" : {
       "comment" : "Agent state: the agent is working.",
       "localizations" : {
@@ -2338,6 +2943,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En cours"
+          }
+        }
+      }
+    },
+    "Same keys as “%@”: only one of them works. Change one." : {
+      "comment" : "Shown under a shortcut whose keys another Atelier shortcut also has. The argument is the other shortcut's name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mêmes touches que « %@ » : un seul des deux fonctionne. Changes-en un."
           }
         }
       }
@@ -2397,6 +3013,17 @@
         }
       }
     },
+    "Send Message" : {
+      "comment" : "Shortcut settings row for the agent composer's Send button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer le message"
+          }
+        }
+      }
+    },
     "Separated by commas. Given to the recognizer with the task names, so that jargon is heard as it is said." : {
       "comment" : "Explanation under the vocabulary field.",
       "localizations" : {
@@ -2452,13 +3079,24 @@
         }
       }
     },
-    "Shortcut" : {
-      "comment" : "Voice Lab picker for the hold-to-talk shortcut.",
+    "Set Up Atelier…" : {
+      "comment" : "App menu item that opens the first-launch setup again.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Raccourci"
+            "value" : "Configurer Atelier…"
+          }
+        }
+      }
+    },
+    "Setup" : {
+      "comment" : "Settings row that opens the first-launch setup again.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuration"
           }
         }
       }
@@ -2485,6 +3123,17 @@
         }
       }
     },
+    "Shortcuts" : {
+      "comment" : "Settings tab.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourcis"
+          }
+        }
+      }
+    },
     "Shortcuts Not Available" : {
       "comment" : "Menu section listing the global shortcuts that could not be registered.",
       "localizations" : {
@@ -2503,6 +3152,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Raccourcis indisponibles : %1$@. %2$@"
+          }
+        }
+      }
+    },
+    "Shortcuts that work anywhere take their keys from every app. Hold two of ⌃, ⌥ and ⌘, or ⇧ with ⌃ or ⌘." : {
+      "comment" : "Shortcut recording refused: a global shortcut with too few modifiers.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les raccourcis qui marchent partout prennent leurs touches à toutes les apps. Maintiens deux touches parmi ⌃, ⌥ et ⌘, ou ⇧ avec ⌃ ou ⌘."
           }
         }
       }
@@ -2584,6 +3244,17 @@
         }
       }
     },
+    "Show Setup…" : {
+      "comment" : "Button that opens the first-launch setup again.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la configuration…"
+          }
+        }
+      }
+    },
     "Show Window" : {
       "comment" : "Button that brings a detached widget's window forward.",
       "localizations" : {
@@ -2606,6 +3277,17 @@
         }
       }
     },
+    "Show or Hide Attention Panel" : {
+      "comment" : "Shortcut settings row for the Window menu's Show/Hide Attention Panel item.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher ou masquer le panneau d’attention"
+          }
+        }
+      }
+    },
     "Showed the attention panel again." : {
       "comment" : "Spaces Lab journal line.",
       "localizations" : {
@@ -2613,6 +3295,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Panneau d’attention de nouveau affiché."
+          }
+        }
+      }
+    },
+    "Shows the setup again at the next launch." : {
+      "comment" : "Tooltip of the Later button of the first-launch setup.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche à nouveau la configuration au prochain lancement."
+          }
+        }
+      }
+    },
+    "Signed in" : {
+      "comment" : "Agent status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté"
+          }
+        }
+      }
+    },
+    "Signed in (%@)" : {
+      "comment" : "Agent status. The argument is the sign-in method the agent reports.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté (%@)"
+          }
+        }
+      }
+    },
+    "Signed in with a Claude account" : {
+      "comment" : "Agent status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté avec un compte Claude"
+          }
+        }
+      }
+    },
+    "Signed in with a Google account" : {
+      "comment" : "Agent status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté avec un compte Google"
+          }
+        }
+      }
+    },
+    "Signed in with an API key" : {
+      "comment" : "Agent status.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecté avec une clé d’API"
+          }
+        }
+      }
+    },
+    "Skip Setup" : {
+      "comment" : "Closes the setup; it stays in Settings.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer la configuration"
           }
         }
       }
@@ -2712,6 +3471,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarrage de Claude Code…"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "comment" : "Setup progress, such as “Step 1 of 2”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape %lld sur %lld"
           }
         }
       }
@@ -3189,6 +3959,17 @@
         }
       }
     },
+    "The two steps of the first launch: projects, then agents." : {
+      "comment" : "Explanation of the Setup row in Settings.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les deux étapes du premier lancement : les projets, puis les agents."
+          }
+        }
+      }
+    },
     "The window can be on another desktop. Showing it takes you there." : {
       "comment" : "Main window explanation for a detached widget.",
       "localizations" : {
@@ -3196,6 +3977,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La fenêtre peut être sur un autre bureau. L’afficher t’y emmène."
+          }
+        }
+      }
+    },
+    "These keys are used to %@. Choose other keys." : {
+      "comment" : "Shown under a saved shortcut whose keys macOS or a standard menu uses. The argument says what they do, such as “quit”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces touches servent à %@. Choisis d’autres touches."
+          }
+        }
+      }
+    },
+    "These keys cannot be a shortcut. Choose other keys." : {
+      "comment" : "Shown under a saved shortcut whose keys are not allowed.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces touches ne peuvent pas être un raccourci. Choisis d’autres touches."
+          }
+        }
+      }
+    },
+    "These work from any app and on any Space. While Atelier runs, other apps no longer receive these keys." : {
+      "comment" : "Footer of the global shortcuts section.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils marchent depuis n’importe quelle app et sur n’importe quel Space. Tant qu’Atelier tourne, les autres apps ne reçoivent plus ces touches."
+          }
+        }
+      }
+    },
+    "This folder is no longer there. It may have been moved or deleted." : {
+      "comment" : "Warning under a project folder that no longer exists.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier n’est plus là. Il a peut-être été déplacé ou supprimé."
           }
         }
       }
@@ -3218,6 +4043,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À relire"
+          }
+        }
+      }
+    },
+    "To sign in, run `%@` in Terminal and follow its steps, then click Check Again. Atelier never signs in for you and never sees your account or key." : {
+      "comment" : "Advice for an agent that is not signed in. The argument is its command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour te connecter, lance `%@` dans Terminal et suis ses étapes, puis clique sur Vérifier à nouveau. Atelier ne se connecte jamais à ta place et ne voit jamais ton compte ni ta clé."
           }
         }
       }
@@ -3251,6 +4087,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essayer une transcription"
+          }
+        }
+      }
+    },
+    "Type Keys" : {
+      "comment" : "Shortcut recorder while it waits for keys.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tape les touches"
+          }
+        }
+      }
+    },
+    "Type the new keys. Escape cancels, Delete removes the shortcut." : {
+      "comment" : "Tooltip of a shortcut recorder while it records.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tape les nouvelles touches. Échap annule, Supprimer retire le raccourci."
           }
         }
       }
@@ -3420,6 +4278,17 @@
         }
       }
     },
+    "You can come back to it from Settings › General." : {
+      "comment" : "Tooltip of the Skip Setup button.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peux y revenir depuis Réglages › Général."
+          }
+        }
+      }
+    },
     "You stopped the agent." : {
       "comment" : "Transcript notice after the user stops the session.",
       "localizations" : {
@@ -3453,6 +4322,61 @@
         }
       }
     },
+    "change the input source" : {
+      "comment" : "What ⌃Space does, ending “macOS uses ⌃Space to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "changer de source de saisie"
+          }
+        }
+      }
+    },
+    "close a window" : {
+      "comment" : "What ⌘W does, ending “Every Mac app uses ⌘W to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fermer une fenêtre"
+          }
+        }
+      }
+    },
+    "copy" : {
+      "comment" : "What ⌘C does, ending “Every Mac app uses ⌘C to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "copier"
+          }
+        }
+      }
+    },
+    "cut" : {
+      "comment" : "What ⌘X does, ending “Every Mac app uses ⌘X to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "couper"
+          }
+        }
+      }
+    },
+    "enter full screen" : {
+      "comment" : "What ⌃⌘F does, ending “Every Mac app uses ⌃⌘F to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "passer en plein écran"
+          }
+        }
+      }
+    },
     "fast results" : {
       "comment" : "Voice Lab: the attempt used fast results.",
       "localizations" : {
@@ -3468,6 +4392,39 @@
       "comment" : "Example branch name in the New Task sheet.",
       "shouldTranslate" : false
     },
+    "force apps to quit" : {
+      "comment" : "What ⌥⌘Esc does, ending “macOS uses ⌥⌘⎋ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "forcer des apps à quitter"
+          }
+        }
+      }
+    },
+    "hide the app" : {
+      "comment" : "What ⌘H does, ending “Every Mac app uses ⌘H to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "masquer l’app"
+          }
+        }
+      }
+    },
+    "hide the other apps" : {
+      "comment" : "What ⌥⌘H does, ending “Every Mac app uses ⌥⌘H to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "masquer les autres apps"
+          }
+        }
+      }
+    },
     "lab · %@" : {
       "comment" : "Title of a detached widget window: the task name, then the widget kind.",
       "localizations" : {
@@ -3475,6 +4432,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "banc d’essai · %@"
+          }
+        }
+      }
+    },
+    "lock the screen" : {
+      "comment" : "What ⌃⌘Q does, ending “macOS uses ⌃⌘Q to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verrouiller l’écran"
           }
         }
       }
@@ -3501,6 +4469,17 @@
         }
       }
     },
+    "macOS uses %@ to %@." : {
+      "comment" : "Shortcut recording refused: a macOS shortcut. The first argument is the keys, the second what macOS does with them, such as “open Spotlight”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS utilise %@ pour %@."
+          }
+        }
+      }
+    },
     "macOS uses it to open a Finder search window." : {
       "comment" : "Known conflict of the Option-Command-Space shortcut.",
       "localizations" : {
@@ -3519,6 +4498,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS l’utilise pour choisir la source de saisie suivante, quand ce raccourci est activé."
+          }
+        }
+      }
+    },
+    "minimize a window" : {
+      "comment" : "What ⌘M does, ending “Every Mac app uses ⌘M to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "réduire une fenêtre"
+          }
+        }
+      }
+    },
+    "move one Space left" : {
+      "comment" : "What ⌃← does, ending “macOS uses ⌃← to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "passer au Space de gauche"
+          }
+        }
+      }
+    },
+    "move one Space right" : {
+      "comment" : "What ⌃→ does, ending “macOS uses ⌃→ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "passer au Space de droite"
+          }
+        }
+      }
+    },
+    "move to the next control" : {
+      "comment" : "What Tab does, ending “Every Mac app uses ⇥ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "passer à la commande suivante"
+          }
+        }
+      }
+    },
+    "move to the previous control" : {
+      "comment" : "What Shift-Tab does, ending “Every Mac app uses ⇧⇥ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "revenir à la commande précédente"
           }
         }
       }
@@ -3545,9 +4579,130 @@
         }
       }
     },
+    "open Mission Control" : {
+      "comment" : "What ⌃↑ does, ending “macOS uses ⌃↑ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvrir Mission Control"
+          }
+        }
+      }
+    },
+    "open Spotlight" : {
+      "comment" : "What ⌘Space does, ending “macOS uses ⌘Space to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvrir Spotlight"
+          }
+        }
+      }
+    },
+    "open its settings" : {
+      "comment" : "What ⌘, does, ending “Every Mac app uses ⌘, to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvrir ses réglages"
+          }
+        }
+      }
+    },
+    "open the emoji and symbols viewer" : {
+      "comment" : "What ⌃⌘Space does, ending “macOS uses ⌃⌘Space to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvrir le visualiseur d’emojis et de symboles"
+          }
+        }
+      }
+    },
+    "open the screenshot tools" : {
+      "comment" : "What ⇧⌘5 does, ending “macOS uses ⇧⌘5 to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvrir les outils de capture d’écran"
+          }
+        }
+      }
+    },
     "passkeys" : {
       "comment" : "Example task name in the New Task sheet.",
       "shouldTranslate" : false
+    },
+    "paste" : {
+      "comment" : "What ⌘V does, ending “Every Mac app uses ⌘V to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "coller"
+          }
+        }
+      }
+    },
+    "quit" : {
+      "comment" : "What ⌘Q does, ending “Every Mac app uses ⌘Q to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "quitter"
+          }
+        }
+      }
+    },
+    "redo" : {
+      "comment" : "What ⇧⌘Z does, ending “Every Mac app uses ⇧⌘Z to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rétablir"
+          }
+        }
+      }
+    },
+    "select all" : {
+      "comment" : "What ⌘A does, ending “Every Mac app uses ⌘A to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tout sélectionner"
+          }
+        }
+      }
+    },
+    "show or hide the sidebar" : {
+      "comment" : "What ⌃⌘S does, ending “Every Mac app uses ⌃⌘S to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "afficher ou masquer la barre latérale"
+          }
+        }
+      }
+    },
+    "show the app’s windows" : {
+      "comment" : "What ⌃↓ does, ending “macOS uses ⌃↓ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "afficher les fenêtres de l’app"
+          }
+        }
+      }
     },
     "sidebar.group.needsYou" : {
       "comment" : "Task list section: tasks whose agent asks a permission or a question. Plural in French.",
@@ -3573,6 +4728,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "résultats standard"
+          }
+        }
+      }
+    },
+    "switch apps" : {
+      "comment" : "What ⌘Tab does, ending “macOS uses ⌘⇥ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "changer d’app"
+          }
+        }
+      }
+    },
+    "switch apps backwards" : {
+      "comment" : "What ⇧⌘Tab does, ending “macOS uses ⇧⌘⇥ to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "changer d’app dans l’autre sens"
+          }
+        }
+      }
+    },
+    "switch between an app’s windows" : {
+      "comment" : "What ⌘` does, ending “macOS uses ⌘` to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "passer d’une fenêtre à l’autre d’une app"
+          }
+        }
+      }
+    },
+    "take a screenshot" : {
+      "comment" : "What ⇧⌘3 does, ending “macOS uses ⇧⌘3 to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "faire une capture d’écran"
+          }
+        }
+      }
+    },
+    "take a screenshot of a selection" : {
+      "comment" : "What ⇧⌘4 does, ending “macOS uses ⇧⌘4 to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "capturer une sélection"
+          }
+        }
+      }
+    },
+    "undo" : {
+      "comment" : "What ⌘Z does, ending “Every Mac app uses ⌘Z to …”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "annuler"
           }
         }
       }

@@ -90,8 +90,10 @@ struct VoicePanelView: View {
             .font(.title3.weight(.semibold))
             .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 6) {
-                KeyCap(label: lab.shortcut.modifierSymbols)
-                KeyCap(label: HoldToTalkShortcut.spaceKeyName)
+                if let shortcut = lab.shortcut {
+                    KeyCap(label: shortcut.modifiers.symbols)
+                    KeyCap(label: shortcut.keySymbol(spaceName: KeyCombination.spaceName))
+                }
                 if isFinishing {
                     Text("Recognizing the last words…", comment: "Voice panel hint after the shortcut is released.")
                 } else {
