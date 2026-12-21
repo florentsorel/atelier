@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ are working without you." : {
+      "comment" : "Attention panel footer. The argument lists the names of the tasks whose agent is running, such as “amm and infra”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ travaillent sans toi."
+          }
+        }
+      }
+    },
     "%@ could not be opened: %@" : {
       "comment" : "Shown when the task database cannot be opened. Arguments: the file path and SQLite's message.",
       "localizations" : {
@@ -41,6 +52,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ est maintenant %2$@."
+          }
+        }
+      }
+    },
+    "%@ is working without you." : {
+      "comment" : "Attention panel footer. The argument is the name of the one task whose agent is running.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ travaille sans toi."
           }
         }
       }
@@ -123,6 +145,47 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld tâches n’ont pas pu être lues et ne sont pas affichées. Une version plus récente d’Atelier les a peut-être écrites. Elles restent dans le fichier."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld tasks need you" : {
+      "comment" : "Attention panel and menu bar heading. The argument is how many tasks wait for the user.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld task needs you"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tasks need you"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tâche a besoin de toi"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tâches ont besoin de toi"
                 }
               }
             }
@@ -251,13 +314,13 @@
         }
       }
     },
-    "Another app already uses this shortcut. Choose another one, or change it in that app." : {
+    "Another app already uses these keys. Quit that app, or change its shortcut." : {
       "comment" : "Shown when a global shortcut is already registered by another app.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une autre app utilise déjà ce raccourci. Choisis-en un autre, ou change-le dans cette app."
+            "value" : "Une autre app utilise déjà ces touches. Quitte cette app, ou change son raccourci."
           }
         }
       }
@@ -442,6 +505,17 @@
         }
       }
     },
+    "Attention Queue" : {
+      "comment" : "Title of the floating panel that lists the tasks waiting for the user.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File d’attention"
+          }
+        }
+      }
+    },
     "Branch" : {
       "comment" : "New Task field: the Git branch.",
       "localizations" : {
@@ -471,6 +545,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Amener ici"
+          }
+        }
+      }
+    },
+    "Brings the main window forward with this task selected." : {
+      "comment" : "Accessibility hint of a row of the attention panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche la fenêtre principale avec cette tâche sélectionnée."
           }
         }
       }
@@ -1146,6 +1231,17 @@
         }
       }
     },
+    "Go to the task" : {
+      "comment" : "Help tag of a row of the attention panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aller à la tâche"
+          }
+        }
+      }
+    },
     "Heard “%@” %@ after the release." : {
       "comment" : "Voice Lab journal line. The first argument is the transcript, the second a duration.",
       "localizations" : {
@@ -1186,6 +1282,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Masqué"
+          }
+        }
+      }
+    },
+    "Hide Attention Panel" : {
+      "comment" : "Menu item that hides the floating attention panel.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer le panneau d’attention"
           }
         }
       }
@@ -1553,6 +1660,28 @@
         }
       }
     },
+    "New Upcoming Task…" : {
+      "comment" : "Go menu item that opens the New Task sheet from anywhere.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle tâche à venir…"
+          }
+        }
+      }
+    },
+    "Next Waiting Task" : {
+      "comment" : "Go menu item that goes to the next task waiting for the user.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochaine tâche qui t’attend"
+          }
+        }
+      }
+    },
     "No Task Selected" : {
       "comment" : "Title of the empty state in the main area of the window. A task is a piece of work given to a coding agent.",
       "localizations" : {
@@ -1762,6 +1891,17 @@
         }
       }
     },
+    "Open Atelier" : {
+      "comment" : "Menu bar item's menu item that brings the main window forward.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Atelier"
+          }
+        }
+      }
+    },
     "Open Privacy Settings" : {
       "comment" : "Button that opens the microphone pane of System Settings.",
       "localizations" : {
@@ -1769,6 +1909,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir les réglages de confidentialité"
+          }
+        }
+      }
+    },
+    "Open the task to see the request." : {
+      "comment" : "Attention row of a permission whose request this panel cannot answer.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la tâche pour voir la demande."
+          }
+        }
+      }
+    },
+    "Overview" : {
+      "comment" : "Go menu item that shows the main window with every task.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vue d’ensemble"
           }
         }
       }
@@ -1879,6 +2041,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prête"
+          }
+        }
+      }
+    },
+    "Ready for %@" : {
+      "comment" : "Attention row: how long the task's work has waited for review. The argument is a duration such as “20 min”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prête depuis %@"
           }
         }
       }
@@ -2147,6 +2320,28 @@
         }
       }
     },
+    "Shortcuts Not Available" : {
+      "comment" : "Menu section listing the global shortcuts that could not be registered.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourcis indisponibles"
+          }
+        }
+      }
+    },
+    "Shortcuts not available: %@. %@" : {
+      "comment" : "Shown when global shortcuts could not be registered. The first argument lists them, such as “⌃⇥ ⌥N”, the second gives the reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raccourcis indisponibles : %1$@. %2$@"
+          }
+        }
+      }
+    },
     "Show" : {
       "comment" : "Button that activates a widget window, switching Space if needed.",
       "localizations" : {
@@ -2378,6 +2573,17 @@
         }
       }
     },
+    "Stopped %@ ago" : {
+      "comment" : "Attention row: how long ago the task's agent stopped without finishing. The argument is a duration such as “5 min”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêtée il y a %@"
+          }
+        }
+      }
+    },
     "Stopped listening after a minute: the shortcut's release never arrived." : {
       "comment" : "Voice Lab journal line.",
       "localizations" : {
@@ -2440,6 +2646,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les tâches n’ont pas pu être ouvertes"
+          }
+        }
+      }
+    },
+    "Tasks that need you show up here." : {
+      "comment" : "Empty attention panel description.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les tâches qui ont besoin de toi s’affichent ici."
           }
         }
       }
@@ -2572,6 +2789,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’agent de « %@ » tourne encore, la tâche n’a donc pas été archivée. Réessaie dans un instant."
+          }
+        }
+      }
+    },
+    "The agent stopped without finishing." : {
+      "comment" : "Attention row of a task whose agent stopped on an error.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’agent s’est arrêté sans finir."
           }
         }
       }
@@ -2928,6 +3156,17 @@
         }
       }
     },
+    "Waiting for %@" : {
+      "comment" : "Attention row: how long the task has waited for the user. The argument is a duration such as “6 min”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attend depuis %@"
+          }
+        }
+      }
+    },
     "Waiting for You" : {
       "comment" : "Agent state: the agent asked the user a question.",
       "localizations" : {
@@ -3071,6 +3310,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS l’utilise pour choisir la source de saisie suivante, quand ce raccourci est activé."
+          }
+        }
+      }
+    },
+    "next waiting task" : {
+      "comment" : "Key hint at the bottom of the attention panel, after the ⌃⇥ key.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "prochaine tâche qui t’attend"
           }
         }
       }

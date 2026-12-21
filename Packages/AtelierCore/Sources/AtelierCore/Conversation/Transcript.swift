@@ -9,6 +9,19 @@ public struct Transcript: Sendable, Equatable {
 
     public var isEmpty: Bool { entries.isEmpty }
 
+    /// What the agent last said, unless the user has written since: when the turn ends on a
+    /// question, this is the question.
+    public var lastAgentText: String? {
+        for entry in entries.reversed() {
+            switch entry.kind {
+            case .assistant(let text): return text
+            case .user: return nil
+            case .tool, .permissionAnswered, .notice: continue
+            }
+        }
+        return nil
+    }
+
     public mutating func appendUser(_ text: String) {
         entries.append(TranscriptEntry(kind: .user(text)))
     }

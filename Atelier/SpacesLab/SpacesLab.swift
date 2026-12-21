@@ -36,7 +36,7 @@ final class SpacesLab {
 
     @ObservationIgnored private var isTerminating = false
     @ObservationIgnored private var windows: [WidgetKind: WidgetWindowController] = [:]
-    @ObservationIgnored private var attentionPanel: AttentionPanelController?
+    @ObservationIgnored private var attentionPanel: LabAttentionPanelController?
     @ObservationIgnored private var spaceChanges: Task<Void, Never>?
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -223,7 +223,7 @@ final class SpacesLab {
 
     func setAttentionPanelShown(_ isShown: Bool) {
         if isShown {
-            let panel = attentionPanel ?? AttentionPanelController(lab: self)
+            let panel = attentionPanel ?? LabAttentionPanelController(lab: self)
             attentionPanel = panel
             panel.showWindow(nil)
         } else {

@@ -110,7 +110,20 @@ struct ClaudeCodeSessionTests {
             }
         }
         #expect(exit == SIGKILL)
-        #expect(Darwin.kill(toolPID, 0) == -1)
+        #expect(await processEnds(toolPID, within: .seconds(2)))
+    }
+
+    /// A killed process stays visible to `kill(pid, 0)` until it is reaped, and the tool's
+    /// parent dies with it, so launchd reaps it a moment after the session's exit.
+    private func processEnds(_ pid: pid_t, within limit: Duration) async -> Bool {
+        let deadline = ContinuousClock.now + limit
+        while ContinuousClock.now < deadline {
+            if Darwin.kill(pid, 0) == -1 {
+                return true
+            }
+            try? await Task.sleep(for: .milliseconds(20))
+        }
+        return Darwin.kill(pid, 0) == -1
     }
 
     @Test func startingTwiceThrows() async throws {

@@ -3,7 +3,7 @@ import SwiftUI
 
 /// A stand-in for the attention queue: a floating panel on every Space that does not take
 /// focus from the app the user is in.
-final class AttentionPanelController: NSWindowController, NSWindowDelegate {
+final class LabAttentionPanelController: NSWindowController, NSWindowDelegate {
     private weak var lab: SpacesLab?
 
     init(lab: SpacesLab) {
@@ -24,7 +24,7 @@ final class AttentionPanelController: NSWindowController, NSWindowDelegate {
         // other apps' full-screen Spaces on macOS 27: it shows there anyway. `SpacesLab` hides it.
         panel.collectionBehavior = [.canJoinAllSpaces, .ignoresCycle, .fullScreenNone]
         panel.contentMinSize = CGSize(width: 240, height: 160)
-        let content = NSHostingController(rootView: AttentionPanelView(lab: lab))
+        let content = NSHostingController(rootView: LabAttentionPanelView(lab: lab))
         content.sizingOptions = []
         panel.contentViewController = content
         if panel.setFrameUsingName("AttentionPanel") == false {

@@ -4,9 +4,12 @@ import SwiftUI
 struct MainWindow: View {
     @Bindable var library: TaskLibrary
     @Bindable var window: MainWindowState
+    let navigator: TaskNavigator
+
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $window.columnVisibility) {
             TaskSidebar(library: library, window: window)
         } detail: {
             if let task = library.selectedTask {
@@ -48,6 +51,12 @@ struct MainWindow: View {
             Button(String(localized: "OK", comment: "Dismisses an alert.")) {}
         } message: { problem in
             Text(problem.message)
+        }
+        .background {
+            WindowReader { navigator.window = $0 }
+        }
+        .onAppear {
+            navigator.openWindow = openWindow
         }
         .task {
             await library.load()

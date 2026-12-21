@@ -3,19 +3,36 @@ import SwiftUI
 @main
 struct AtelierApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
-    @State private var mainWindow = MainWindowState()
 
     var body: some Scene {
-        Window("Atelier", id: "main") {
-            MainWindow(library: appDelegate.library, window: mainWindow)
+        Window("Atelier", id: TaskNavigator.mainWindowID) {
+            MainWindow(library: appDelegate.library, window: appDelegate.mainWindow, navigator: appDelegate.navigator)
                 .frame(minWidth: 800, minHeight: 500)
         }
         .defaultSize(width: 1100, height: 720)
         .defaultPosition(.center)
         .commands {
             SidebarCommands()
-            TaskCommands(library: appDelegate.library, window: mainWindow)
+            TaskCommands(library: appDelegate.library, window: appDelegate.mainWindow)
+            GoCommands(
+                library: appDelegate.library,
+                navigator: appDelegate.navigator,
+                panel: appDelegate.attentionPanel,
+                shortcuts: appDelegate.shortcuts
+            )
         }
+
+        MenuBarExtra {
+            AttentionMenu(
+                library: appDelegate.library,
+                navigator: appDelegate.navigator,
+                panel: appDelegate.attentionPanel,
+                shortcuts: appDelegate.shortcuts
+            )
+        } label: {
+            AttentionMenuLabel(library: appDelegate.library, navigator: appDelegate.navigator)
+        }
+        .menuBarExtraStyle(.menu)
 
         Window("Session Lab", id: "session-lab") {
             SessionLabWindow()
