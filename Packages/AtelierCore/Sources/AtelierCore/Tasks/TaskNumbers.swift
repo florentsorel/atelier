@@ -1,4 +1,4 @@
-/// The numbers of the shortcuts that go to a task (⌥1 to ⌥9). A task keeps its number while
+/// The numbers of the shortcuts that go to a task (⌃⌥1 to ⌃⌥9). A task keeps its number while
 /// its state changes: the sidebar regroups tasks at every turn of an agent, and a number that
 /// followed it would send the same keys to another task a moment later.
 public struct TaskNumbers: Sendable, Equatable {

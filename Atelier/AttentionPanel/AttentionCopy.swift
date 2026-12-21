@@ -35,6 +35,6 @@ enum AttentionCopy {
 
     static func unavailable(_ shortcuts: [GlobalShortcut], _ problem: GlobalHotKeyError) -> String {
         let symbols = shortcuts.map(\.symbols).joined(separator: " ")
-        return String(localized: "Shortcuts not available: \(symbols). \(problem.appShortcutMessage)", comment: "Shown when global shortcuts could not be registered. The first argument lists them, such as “⌃⇥ ⌥N”, the second gives the reason.")
+        return String(localized: "Shortcuts not available: \(symbols). \(problem.appShortcutMessage)", comment: "Shown when global shortcuts could not be registered. The first argument lists them, such as “⌃⇥ ⌃⌥N”, the second gives the reason.")
     }
 }

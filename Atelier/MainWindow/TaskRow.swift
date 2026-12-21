@@ -5,7 +5,7 @@ import SwiftUI
 /// global shortcut that goes to it.
 struct TaskRow: View {
     let task: AtelierTask
-    /// Such as "⌥1", or `nil` for a task past the ninth or a shortcut another app holds.
+    /// Such as "⌃⌥1", or `nil` for a task past the ninth or a shortcut another app holds.
     var shortcutSymbols: String?
 
     @Environment(\.backgroundProminence) private var prominence

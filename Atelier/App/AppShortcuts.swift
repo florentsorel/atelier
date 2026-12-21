@@ -27,32 +27,30 @@ enum AppShortcuts {
         keyboardShortcut: KeyboardShortcut(.tab, modifiers: .control),
         symbols: "⌃⇥"
     )
-    static let overview = GlobalShortcut(
-        action: .overview,
-        keyCode: UInt32(kVK_ANSI_O),
-        carbonModifiers: UInt32(optionKey),
-        keyboardShortcut: KeyboardShortcut("o", modifiers: .option),
-        symbols: "⌥O"
-    )
-    static let newUpcomingTask = GlobalShortcut(
-        action: .newUpcomingTask,
-        keyCode: UInt32(kVK_ANSI_N),
-        carbonModifiers: UInt32(optionKey),
-        keyboardShortcut: KeyboardShortcut("n", modifiers: .option),
-        symbols: "⌥N"
-    )
-    /// ⌥1 to ⌥9, the tasks in sidebar order.
+    static let overview = taskShortcut(.overview, keyCode: kVK_ANSI_O, key: "o", symbol: "O")
+    static let newUpcomingTask = taskShortcut(.newUpcomingTask, keyCode: kVK_ANSI_N, key: "n", symbol: "N")
+    /// ⌃⌥1 to ⌃⌥9, the tasks in creation order.
     static let taskNumbers: [GlobalShortcut] = [
         kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
         kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9,
     ].enumerated().map { offset, keyCode in
-        let number = offset + 1
-        return GlobalShortcut(
-            action: .task(number: number),
+        let number = String(offset + 1)
+        return taskShortcut(.task(number: offset + 1), keyCode: keyCode, key: KeyEquivalent(Character(number)), symbol: number)
+    }
+
+    /// The modifiers of the shortcuts that go to a task, show the overview or create a task.
+    /// ⌃⌥ and not ⌥ alone: an exclusive hot key takes its keys from every app, and ⌥ with a
+    /// digit or a letter types a character on many layouts (`{` on French ⌥5, brackets on
+    /// German ⌥5 to ⌥9, the `~` dead key on ⌥N).
+    private static let taskModifiers = (carbon: UInt32(controlKey | optionKey), menu: EventModifiers([.control, .option]), symbols: "⌃⌥")
+
+    private static func taskShortcut(_ action: GlobalShortcut.Action, keyCode: Int, key: KeyEquivalent, symbol: String) -> GlobalShortcut {
+        GlobalShortcut(
+            action: action,
             keyCode: UInt32(keyCode),
-            carbonModifiers: UInt32(optionKey),
-            keyboardShortcut: KeyboardShortcut(KeyEquivalent(Character(String(number))), modifiers: .option),
-            symbols: "⌥\(number)"
+            carbonModifiers: taskModifiers.carbon,
+            keyboardShortcut: KeyboardShortcut(key, modifiers: taskModifiers.menu),
+            symbols: taskModifiers.symbols + symbol
         )
     }
 

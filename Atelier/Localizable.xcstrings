@@ -2420,7 +2420,7 @@
       }
     },
     "Shortcuts not available: %@. %@" : {
-      "comment" : "Shown when global shortcuts could not be registered. The first argument lists them, such as “⌃⇥ ⌥N”, the second gives the reason.",
+      "comment" : "Shown when global shortcuts could not be registered. The first argument lists them, such as “⌃⇥ ⌃⌥N”, the second gives the reason.",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
