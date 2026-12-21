@@ -5,7 +5,8 @@ public struct SessionState: Sendable, Equatable {
     /// Requests in the order they arrived. The agent can ask for several tools at once.
     public private(set) var pendingPermissions: [PermissionRequest] = []
     private var interruptRequested = false
-    private var stopRequested = false
+    /// Whether the user asked to end the session. Its exit is then not a failure.
+    public private(set) var stopRequested = false
 
     public init() {}
 
