@@ -10,6 +10,25 @@ public struct SessionState: Sendable, Equatable {
 
     public init() {}
 
+    /// Whether the user can still answer this request. Once they asked to stop the session or
+    /// the turn, the agent must not get a late approval: the turn is ending and its pending
+    /// requests go with it.
+    public func canAnswer(requestID: String) -> Bool {
+        status.isTerminal == false
+            && stopRequested == false
+            && interruptRequested == false
+            && pendingPermissions.contains { $0.id == requestID }
+    }
+
+    /// Whether a session launched to continue an earlier conversation failed before Claude
+    /// Code reported its session. Claude Code does that when it no longer has the
+    /// conversation: it answers `--resume` with an error and exits. Launching again with the
+    /// same session can only fail the same way.
+    public func failedToResume(resuming: Bool) -> Bool {
+        guard resuming, sessionID == nil, case .failed = status else { return false }
+        return true
+    }
+
     public mutating func apply(_ event: SessionEvent) {
         guard status.isTerminal == false else { return }
 

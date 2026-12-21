@@ -9,6 +9,10 @@ enum TaskProblem: Error, Equatable, Identifiable {
     case skippedTasks(count: Int)
     case launch(TaskLaunchError)
     case session(ClaudeCodeSessionError)
+    /// Claude Code no longer has the conversation the task asked it to continue.
+    case resumeFailed
+    /// The agent was still running after it was stopped, then killed.
+    case agentDidNotStop(taskName: String)
 
     var id: String { String(describing: self) }
 
@@ -24,6 +28,10 @@ enum TaskProblem: Error, Equatable, Identifiable {
             String(localized: "The Task Could Not Be Launched", comment: "Title of a launch failure.")
         case .session:
             String(localized: "The Agent Did Not Get It", comment: "Title when writing to the agent session fails.")
+        case .resumeFailed:
+            String(localized: "The Conversation Could Not Be Continued", comment: "Title when Claude Code cannot resume a task's previous conversation.")
+        case .agentDidNotStop:
+            String(localized: "The Agent Did Not Stop", comment: "Alert title when an agent is still running after being stopped.")
         }
     }
 
@@ -37,6 +45,10 @@ enum TaskProblem: Error, Equatable, Identifiable {
             Self.message(for: error)
         case .session(let error):
             Self.message(for: error)
+        case .resumeFailed:
+            String(localized: "Claude Code no longer has this task’s previous conversation. Start a new one in the same worktree: the agent will not remember what was said before.", comment: "Shown when Claude Code cannot resume a task's previous conversation.")
+        case .agentDidNotStop(let taskName):
+            String(localized: "The agent of “\(taskName)” is still running, so the task was not archived. Try again in a moment.", comment: "Alert message when an agent does not stop. The argument is the task name.")
         }
     }
 
@@ -65,6 +77,8 @@ enum TaskProblem: Error, Equatable, Identifiable {
             String(localized: "“\(branch)” is not a valid branch name. Use letters, digits, dashes and slashes, without spaces.", comment: "Shown when the branch name is refused by Git. The argument is the name.")
         case .noBranch:
             String(localized: "This task has no branch, so it has no worktree to run in.", comment: "Shown when a task without branch is launched.")
+        case .cannotCreateFolder(let path, let reason):
+            String(localized: "The folder for the task’s worktree could not be created (\(path)): \(reason)", comment: "Shown when the worktree's parent folder cannot be created. Arguments: the path and the system's reason.")
         case .worktreeMissing(let path):
             String(localized: "The task’s worktree was removed outside Atelier: \(path)", comment: "Shown when a task's worktree folder is gone. The argument is its path.")
         case .git(.launchFailed(_, let reason)):

@@ -79,6 +79,50 @@ struct TaskLauncherTests {
         #expect(again == prepared)
     }
 
+    @Test func aWorktreeLeftByAnInterruptedLaunchIsReused() async throws {
+        let scratch = try await ScratchRepository()
+        defer { scratch.remove() }
+        let launcher = launcher(for: scratch)
+        let task = AtelierTask(name: "passkeys", projectFolder: scratch.repository, branch: "feat/passkeys")
+        let firstLaunch = try await launcher.prepareWorktree(for: task)
+
+        let relaunch = try await launcher.prepareWorktree(for: task)
+
+        #expect(relaunch.worktree?.standardizedFileURL == firstLaunch.worktree?.standardizedFileURL)
+        #expect(try await scratch.currentBranch(in: #require(relaunch.worktree)) == "feat/passkeys")
+    }
+
+    @Test func aWorktreeOutsideTheAppFolderIsNotTaken() async throws {
+        let scratch = try await ScratchRepository()
+        defer { scratch.remove() }
+        let elsewhere = scratch.folder.appending(path: "elsewhere", directoryHint: .isDirectory)
+        try await scratch.git.check(["worktree", "add", "-b", "feat/passkeys", "--", elsewhere.path(percentEncoded: false)], in: scratch.repository)
+        let task = AtelierTask(name: "passkeys", projectFolder: scratch.repository, branch: "feat/passkeys")
+
+        await #expect {
+            try await launcher(for: scratch).prepareWorktree(for: task)
+        } throws: { error in
+            guard case TaskLaunchError.git(.failed) = error else { return false }
+            return true
+        }
+    }
+
+    @Test func aFolderThatCannotBeCreatedIsReportedAsSuch() async throws {
+        let scratch = try await ScratchRepository()
+        defer { scratch.remove() }
+        let blocked = scratch.folder.appending(path: "blocked")
+        try Data().write(to: blocked)
+        let launcher = TaskLauncher(git: scratch.git, layout: WorktreeLayout(root: blocked))
+        let task = AtelierTask(name: "passkeys", projectFolder: scratch.repository, branch: "feat/passkeys")
+
+        await #expect {
+            try await launcher.prepareWorktree(for: task)
+        } throws: { error in
+            guard case TaskLaunchError.cannotCreateFolder(let path, _) = error else { return false }
+            return path.hasPrefix(blocked.path(percentEncoded: false))
+        }
+    }
+
     @Test func aRemovedWorktreeIsReported() async throws {
         let scratch = try await ScratchRepository()
         defer { scratch.remove() }
@@ -146,6 +190,28 @@ struct TaskLauncherTests {
             environment: nil
         )
 
+        #expect(configuration.arguments.contains("--resume") == false)
+    }
+
+    @Test func aNewConversationDoesNotResume() async throws {
+        let scratch = try await ScratchRepository()
+        defer { scratch.remove() }
+        let task = AtelierTask(
+            name: "x",
+            projectFolder: scratch.repository,
+            worktree: scratch.repository,
+            branch: "x",
+            agentSessionIDs: ["gone"]
+        )
+
+        let configuration = try launcher(for: scratch).sessionConfiguration(
+            for: task,
+            executable: URL(filePath: "/bin/claude"),
+            environment: nil,
+            continuesConversation: false
+        )
+
+        #expect(configuration.resumeSessionID == nil)
         #expect(configuration.arguments.contains("--resume") == false)
     }
 

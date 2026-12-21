@@ -8,6 +8,8 @@ public enum TaskLaunchError: Error, Equatable {
     case noBranch
     /// The task's worktree was removed outside the app.
     case worktreeMissing(path: String)
+    /// The folder that holds the task's worktree could not be created.
+    case cannotCreateFolder(path: String, reason: String)
     case git(GitError)
     case session(ClaudeCodeSessionError)
 }

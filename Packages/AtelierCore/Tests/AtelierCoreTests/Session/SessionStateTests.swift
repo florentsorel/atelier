@@ -180,4 +180,72 @@ struct SessionStateTests {
 
         #expect(state.status == .ended)
     }
+
+    // MARK: - Answering a permission
+
+    @Test func aPendingRequestCanBeAnswered() {
+        let state = state(after: [.launched, .sentMessage, .received(.permissionRequest(permission("p-1")))])
+
+        #expect(state.canAnswer(requestID: "p-1"))
+        #expect(state.canAnswer(requestID: "p-2") == false)
+    }
+
+    @Test func anAnsweredRequestCannotBeAnsweredAgain() {
+        let state = state(after: [
+            .launched, .sentMessage, .received(.permissionRequest(permission("p-1"))),
+            .answeredPermission(requestID: "p-1"),
+        ])
+
+        #expect(state.canAnswer(requestID: "p-1") == false)
+    }
+
+    @Test func aRequestCannotBeAnsweredOnceTheUserStopsTheSession() {
+        let state = state(after: [.launched, .sentMessage, .received(.permissionRequest(permission("p-1"))), .requestedStop])
+
+        #expect(state.pendingPermissions.map(\.id) == ["p-1"])
+        #expect(state.canAnswer(requestID: "p-1") == false)
+    }
+
+    @Test func aRequestCannotBeAnsweredOnceTheUserInterruptsTheTurn() {
+        let state = state(after: [.launched, .sentMessage, .received(.permissionRequest(permission("p-1"))), .requestedInterrupt])
+
+        #expect(state.canAnswer(requestID: "p-1") == false)
+    }
+
+    @Test func aRequestCannotBeAnsweredAfterTheExit() {
+        let state = state(after: [.launched, .sentMessage, .received(.permissionRequest(permission("p-1"))), .exited(status: 1)])
+
+        #expect(state.canAnswer(requestID: "p-1") == false)
+    }
+
+    // MARK: - Resuming a conversation
+
+    /// What Claude Code does when asked to resume a conversation it no longer has: a failed
+    /// result without a session, then an exit with status 1.
+    private let missingConversation: [SessionEvent] = [
+        .launched,
+        .received(.turnEnded(TurnResult(outcome: .error(subtype: "error_during_execution")))),
+        .exited(status: 1),
+    ]
+
+    @Test func aResumeThatFailsBeforeTheSessionStartsIsReported() {
+        #expect(state(after: missingConversation).failedToResume(resuming: true))
+    }
+
+    @Test func aFreshSessionThatFailsIsNotAResumeFailure() {
+        #expect(state(after: missingConversation).failedToResume(resuming: false) == false)
+    }
+
+    @Test func aResumedSessionThatFailsLaterIsNotAResumeFailure() {
+        let state = state(after: [.launched, .sentMessage, started, .exited(status: 1)])
+
+        #expect(state.failedToResume(resuming: true) == false)
+    }
+
+    @Test func aResumedSessionStoppedByTheUserIsNotAResumeFailure() {
+        let state = state(after: [.launched, .requestedStop, .exited(status: 143)])
+
+        #expect(state.failedToResume(resuming: true) == false)
+    }
 }
+

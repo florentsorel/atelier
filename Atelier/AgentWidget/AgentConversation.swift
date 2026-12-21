@@ -27,6 +27,8 @@ final class AgentConversation {
     @ObservationIgnored var onReport: (Report) -> Void = { _ in }
 
     private var session: ClaudeCodeSession?
+    /// The current session was launched to continue the task's previous conversation.
+    @ObservationIgnored private var resuming = false
     @ObservationIgnored private var listening: Task<Void, Never>?
     /// The last lines Claude Code wrote on stderr, shown if it stops on an error.
     @ObservationIgnored private var recentDiagnostics: [String] = []
@@ -56,9 +58,20 @@ final class AgentConversation {
         status == .working || status == .needsPermission
     }
 
+    /// Whether the request still waits for an answer, and the user has not asked to stop the
+    /// turn or the session: the agent must not get an answer it can no longer use.
+    func canAnswer(_ request: PermissionRequest) -> Bool {
+        isRunning && machine.session.canAnswer(requestID: request.id)
+    }
+
     func beginLaunch() {
         isLaunching = true
         problem = nil
+    }
+
+    /// The task was archived while its launch ran.
+    func cancelLaunch() {
+        isLaunching = false
     }
 
     func failLaunch(_ problem: TaskProblem) {
@@ -72,6 +85,7 @@ final class AgentConversation {
         machine = TaskStateMachine(state: state)
         recentDiagnostics = []
         model = nil
+        self.resuming = resuming
         do {
             try await session.start()
         } catch {
@@ -107,7 +121,7 @@ final class AgentConversation {
     }
 
     func answer(_ request: PermissionRequest, allow: Bool) async {
-        guard let session else { return }
+        guard let session, canAnswer(request) else { return }
         let decision: PermissionDecision = allow ? .allow : .deny(reason: Self.denialReason)
         onReport(.journal(.permissionDecided(toolName: request.toolName, command: request.exactAction, decision: decision)))
         apply(.answeredPermission(requestID: request.id))
@@ -133,6 +147,20 @@ final class AgentConversation {
         guard let session else { return }
         apply(.requestedStop)
         await session.terminate()
+    }
+
+    /// Stops the session and waits for its exit. A session still there after `grace` is
+    /// killed with the tools it started. Returns whether the exit was seen: until then the
+    /// agent may still act in the worktree.
+    func end(grace: Duration) async -> Bool {
+        guard let session else { return true }
+        await stop()
+        await waitUntilEnded(timeout: grace)
+        guard isRunning else { return true }
+        Self.logger.warning("The agent did not stop after \(grace, privacy: .public): killing it")
+        await session.kill()
+        await waitUntilEnded(timeout: .seconds(5))
+        return isRunning == false
     }
 
     /// Waits until the session has exited and its end is reported, or until `timeout`.
@@ -170,6 +198,9 @@ final class AgentConversation {
             session = nil
             listening = nil
             transcript.appendNotice(exitNotice(status: status, stopRequested: stopRequested))
+            if machine.session.failedToResume(resuming: resuming) {
+                problem = .resumeFailed
+            }
         }
     }
 

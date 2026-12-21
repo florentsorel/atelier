@@ -93,9 +93,23 @@ public actor ClaudeCodeSession {
         input = nil
     }
 
-    /// Stops the process at once.
+    /// Asks the process to stop (SIGTERM). Claude Code then ends its tools and exits.
     public func terminate() {
         process?.terminate()
+    }
+
+    /// Kills the process and every process it started (SIGKILL), for a session that did not
+    /// exit after `terminate()`. Its tools would otherwise outlive it, and keep its output
+    /// open so that `.exited` never comes. The process is paused first, so that it cannot
+    /// start a tool while its children are listed.
+    public func kill() {
+        guard let process, process.isRunning else { return }
+        let pid = process.processIdentifier
+        Darwin.kill(pid, SIGSTOP)
+        for child in ProcessTree.descendants(of: pid) {
+            Darwin.kill(child, SIGKILL)
+        }
+        Darwin.kill(pid, SIGKILL)
     }
 
     private func write(_ message: OutboundMessage) throws(ClaudeCodeSessionError) {

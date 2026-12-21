@@ -218,6 +218,17 @@
         }
       }
     },
+    "Allow “%@”" : {
+      "comment" : "Menu item that allows the agent's oldest permission request. The argument is the start of the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser « %@ »"
+          }
+        }
+      }
+    },
     "Allowed" : {
       "comment" : "Label of a permission the user allowed, read by VoiceOver. Also the microphone permission status in the Voice Lab.",
       "localizations" : {
@@ -607,6 +618,17 @@
         }
       }
     },
+    "Claude Code no longer has this task’s previous conversation. Start a new one in the same worktree: the agent will not remember what was said before." : {
+      "comment" : "Shown when Claude Code cannot resume a task's previous conversation.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code n’a plus la conversation précédente de cette tâche. Commences-en une nouvelle dans le même worktree : l’agent ne se souviendra pas de ce qui a été dit avant."
+          }
+        }
+      }
+    },
     "Claude Code runs in the folder you choose, with your usual settings." : {
       "comment" : "Description under the empty state before a folder is chosen.",
       "localizations" : {
@@ -779,6 +801,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refuser"
+          }
+        }
+      }
+    },
+    "Deny “%@”" : {
+      "comment" : "Menu item that denies the agent's oldest permission request. The argument is the start of the command.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refuser « %@ »"
           }
         }
       }
@@ -2257,6 +2290,17 @@
         }
       }
     },
+    "Start a New Conversation" : {
+      "comment" : "Launches a task's agent without its previous conversation.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer une nouvelle conversation"
+          }
+        }
+      }
+    },
     "Start a session, then send it a message." : {
       "comment" : "Description under the empty state once a folder is chosen.",
       "localizations" : {
@@ -2422,6 +2466,28 @@
         }
       }
     },
+    "The Agent Did Not Stop" : {
+      "comment" : "Alert title when an agent is still running after being stopped.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’agent ne s’est pas arrêté"
+          }
+        }
+      }
+    },
+    "The Conversation Could Not Be Continued" : {
+      "comment" : "Title when Claude Code cannot resume a task's previous conversation.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La conversation n’a pas pu reprendre"
+          }
+        }
+      }
+    },
     "The Task Could Not Be Launched" : {
       "comment" : "Title of a launch failure.",
       "localizations" : {
@@ -2499,6 +2565,17 @@
         }
       }
     },
+    "The agent of “%@” is still running, so the task was not archived. Try again in a moment." : {
+      "comment" : "Alert message when an agent does not stop. The argument is the task name.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’agent de « %@ » tourne encore, la tâche n’a donc pas été archivée. Réessaie dans un instant."
+          }
+        }
+      }
+    },
     "The audio format for Parakeet could not be made." : {
       "comment" : "Shown when the 16 kHz audio format cannot be created.",
       "localizations" : {
@@ -2528,6 +2605,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le téléchargement a échoué : %@"
+          }
+        }
+      }
+    },
+    "The folder for the task’s worktree could not be created (%@): %@" : {
+      "comment" : "Shown when the worktree's parent folder cannot be created. Arguments: the path and the system's reason.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier du worktree de la tâche n’a pas pu être créé (%1$@) : %2$@"
           }
         }
       }

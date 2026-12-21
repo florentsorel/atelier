@@ -25,4 +25,16 @@ public struct WorktreeLayout: Sendable, Equatable {
         let suffix = taskID.rawValue.uuidString.prefix(8).lowercased()
         return project.appending(path: "\(name)-\(suffix)", directoryHint: .isDirectory)
     }
+
+    /// Whether a folder lies inside the app's worktrees folder. Git reports paths with their
+    /// symbolic links resolved (`/private/tmp` for `/tmp`), so both sides are resolved first.
+    public func contains(_ folder: URL) -> Bool {
+        let rootPath = Self.resolvedPath(root)
+        let folderPath = Self.resolvedPath(folder)
+        return folderPath.hasPrefix(rootPath.hasSuffix("/") ? rootPath : rootPath + "/")
+    }
+
+    private static func resolvedPath(_ url: URL) -> String {
+        url.standardizedFileURL.resolvingSymlinksInPath().path(percentEncoded: false)
+    }
 }

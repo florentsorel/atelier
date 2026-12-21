@@ -14,11 +14,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         SpacesLab.shared.appWillTerminate()
-        guard library.hasRunningSessions else { return .terminateNow }
-        // Quitting ends the agents at the user's request, so their tasks go to review rather
-        // than failing. The app waits until their new state is saved.
+        // The app waits for launches in progress, the agents' exit and the last writes, so
+        // that no task is left with an unsaved worktree, a running agent or a lost change.
         Task {
-            await library.stopAllSessions()
+            await library.prepareForQuit()
             sender.reply(toApplicationShouldTerminate: true)
         }
         return .terminateLater

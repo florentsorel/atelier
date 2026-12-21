@@ -26,4 +26,14 @@ struct WorktreeLayoutTests {
 
         #expect(folder.path(percentEncoded: false) == "/Worktrees/api/feat-passkeys-8f14e45f/")
     }
+
+    @Test func containsTheFoldersUnderItsRoot() {
+        let layout = WorktreeLayout(root: URL(filePath: "/tmp/Atelier/Worktrees", directoryHint: .isDirectory))
+
+        #expect(layout.contains(URL(filePath: "/tmp/Atelier/Worktrees/project/feat-x")))
+        #expect(layout.contains(URL(filePath: "/tmp/Atelier/WorktreesOld/project/feat-x")) == false)
+        #expect(layout.contains(URL(filePath: "/tmp/Atelier/Worktrees")) == false)
+        #expect(layout.contains(URL(filePath: "/tmp/Atelier/Worktrees/../elsewhere")) == false)
+    }
 }
+

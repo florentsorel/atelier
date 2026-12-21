@@ -18,6 +18,8 @@ final class TaskLibrary {
     /// Writes run one after the other, in the order they were asked for.
     @ObservationIgnored private var pendingWrite: Task<Void, Never>?
     @ObservationIgnored private var environment: [String: String]?
+    /// Launches in progress, so that archiving and quitting can wait for them.
+    @ObservationIgnored private var launches: [TaskID: Task<Void, Never>] = [:]
     @ObservationIgnored private var hasLoaded = false
 
     private static let logger = Logger(subsystem: "local.atelier.Atelier", category: "TaskLibrary")
@@ -47,9 +49,8 @@ final class TaskLibrary {
         return conversation
     }
 
-    var hasRunningSessions: Bool {
-        conversations.values.contains { $0.isRunning }
-    }
+    /// How long a stopped agent gets to exit before it is killed.
+    private static let stopGrace = Duration.seconds(5)
 
     // MARK: - Loading
 
@@ -68,9 +69,6 @@ final class TaskLibrary {
             alert = .storeUnavailable(.cannotOpen(path: AppFolders.store.path(percentEncoded: false), code: 0, message: error.localizedDescription))
             return
         }
-        self.store = store
-        isStoreAvailable = true
-
         let loaded: LoadedRecords<AtelierTask>
         do {
             loaded = try await store.loadTasks()
@@ -78,6 +76,10 @@ final class TaskLibrary {
             alert = .storeUnavailable(error)
             return
         }
+        // Only a store whose tasks could be read takes new ones: otherwise they would go
+        // into a file the app cannot show.
+        self.store = store
+        isStoreAvailable = true
         tasks = loaded.records
         for index in tasks.indices {
             if let entry = tasks[index].settleLostSession(at: .now) {
@@ -112,42 +114,66 @@ final class TaskLibrary {
     }
 
     func canLaunch(_ id: TaskID) -> Bool {
-        guard let task = task(id), task.isArchived == false else { return false }
+        guard let task = task(id), task.isLaunchable else { return false }
         let conversation = conversation(for: id)
         return conversation.isRunning == false && conversation.isLaunching == false
     }
 
-    /// Gives the task its worktree if it has none, then starts Claude Code in it.
-    func launch(_ id: TaskID) async {
-        guard canLaunch(id), let task = task(id) else { return }
+    /// Gives the task its worktree if it has none, then starts Claude Code in it. A new
+    /// conversation starts the agent afresh instead of continuing the task's last one.
+    func launch(_ id: TaskID, newConversation: Bool = false) async {
+        guard canLaunch(id) else { return }
+        conversation(for: id).beginLaunch()
+        let launching = Task { await performLaunch(id, newConversation: newConversation) }
+        launches[id] = launching
+        await launching.value
+        launches[id] = nil
+    }
+
+    /// Each step waits on Git or a process, and the user may archive the task meanwhile, so
+    /// the task is read again after each one.
+    private func performLaunch(_ id: TaskID, newConversation: Bool) async {
         let conversation = conversation(for: id)
-        conversation.beginLaunch()
         do throws(TaskProblem) {
             let launcher = try await makeLauncher()
+            guard let snapshot = task(id), snapshot.isLaunchable else {
+                return conversation.cancelLaunch()
+            }
             let prepared: AtelierTask
             do {
-                prepared = try await launcher.prepareWorktree(for: task)
+                prepared = try await launcher.prepareWorktree(for: snapshot)
             } catch {
                 throw .launch(error)
             }
-            if prepared != task {
-                replace(prepared)
-                persist(prepared, entries: [])
+            guard let current = task(id)?.adoptingWorktree(of: prepared) else {
+                return conversation.cancelLaunch()
+            }
+            if current.worktree != task(id)?.worktree {
+                replace(current)
+                persist(current, entries: [])
             }
             guard let claude = locate("claude", fallbackDirectories: ClaudeCodeConfiguration.installDirectories(home: .homeDirectory)) else {
                 throw .launch(.claudeNotFound)
             }
             let configuration: ClaudeCodeConfiguration
             do {
-                configuration = try launcher.sessionConfiguration(for: prepared, executable: claude, environment: environment)
+                configuration = try launcher.sessionConfiguration(
+                    for: current,
+                    executable: claude,
+                    environment: environment,
+                    continuesConversation: newConversation == false
+                )
             } catch {
                 throw .launch(error)
             }
             await conversation.start(
                 ClaudeCodeSession(configuration: configuration),
-                from: prepared.state,
+                from: current.state,
                 resuming: configuration.resumeSessionID != nil
             )
+            if task(id)?.isLaunchable != true {
+                _ = await conversation.end(grace: Self.stopGrace)
+            }
         } catch {
             conversation.failLaunch(error)
         }
@@ -170,17 +196,19 @@ final class TaskLibrary {
     }
 
     func canArchive(_ id: TaskID) -> Bool {
-        task(id).map { $0.isArchived == false } ?? false
+        guard let task = task(id), task.isArchived == false else { return false }
+        return conversation(for: id).isLaunching == false
     }
 
     /// Stops the task's agent if it runs, then archives the task: it leaves the list and keeps
-    /// its journal and its worktree.
+    /// its journal and its worktree. The task stays if its agent could not be stopped.
     func archive(_ id: TaskID) async {
+        await launches[id]?.value
         guard canArchive(id) else { return }
         let conversation = conversation(for: id)
-        if conversation.isRunning {
-            await conversation.stop()
-            await conversation.waitUntilEnded(timeout: .seconds(5))
+        guard await conversation.end(grace: Self.stopGrace) else {
+            alert = .agentDidNotStop(taskName: task(id)?.name ?? "")
+            return
         }
         guard var task = task(id), let entry = task.move(to: .done, at: .now) else { return }
         replace(task)
@@ -190,17 +218,32 @@ final class TaskLibrary {
         }
     }
 
-    /// Stops every running agent and waits for their tasks to be saved. Quitting asks for it:
-    /// a session the user ends this way is a requested stop, not a failure.
-    func stopAllSessions() async {
-        let running = conversations.values.filter(\.isRunning)
-        for conversation in running {
-            await conversation.stop()
+    /// Lets launches in progress finish, stops every agent, and waits until every task is
+    /// saved. Quitting asks for it: an agent the user ends this way is a requested stop, so
+    /// its task goes to review rather than failing.
+    func prepareForQuit() async {
+        for launching in launches.values {
+            await launching.value
         }
-        for conversation in running {
-            await conversation.waitUntilEnded(timeout: .seconds(5))
+        await withTaskGroup(of: Void.self) { group in
+            for conversation in conversations.values where conversation.isRunning {
+                group.addTask { _ = await conversation.end(grace: Self.stopGrace) }
+            }
         }
         await pendingWrite?.value
+    }
+
+    // MARK: - Permissions
+
+    /// The request the Task menu answers: the oldest one the selected task's agent waits on.
+    func oldestAnswerablePermission(_ id: TaskID) -> PermissionRequest? {
+        let conversation = conversation(for: id)
+        return conversation.pendingPermissions.first(where: conversation.canAnswer)
+    }
+
+    func answerOldestPermission(_ id: TaskID, allow: Bool) async {
+        guard let request = oldestAnswerablePermission(id) else { return }
+        await conversation(for: id).answer(request, allow: allow)
     }
 
     // MARK: - Private

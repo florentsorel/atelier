@@ -22,6 +22,10 @@ public struct TaskLauncher: Sendable {
     /// Returns the task with its worktree. On the first launch this runs `git worktree add`,
     /// on the task's branch, which is created from the repository's current commit if it
     /// does not exist yet. Later launches reuse the worktree.
+    ///
+    /// A first launch can be cut short after Git made the worktree but before the task kept
+    /// it, by a crash or a quit. Git then refuses a second worktree of the branch, so a
+    /// worktree of that branch already in the app's folder is taken as the task's own.
     public func prepareWorktree(for task: AtelierTask) async throws(TaskLaunchError) -> AtelierTask {
         if let worktree = task.worktree {
             guard FileManager.default.fileExists(atPath: worktree.path(percentEncoded: false)) else {
@@ -33,15 +37,21 @@ public struct TaskLauncher: Sendable {
 
         let repository = try await repositoryRoot(of: task.projectFolder)
         try await checkBranchName(branch, in: repository)
+        var prepared = task
+        if let existing = try await worktreeInAppFolder(of: branch, in: repository) {
+            prepared.worktree = existing
+            return prepared
+        }
         let exists = try await branchExists(branch, in: repository)
         let folder = layout.folder(repository: repository, branch: branch, taskID: task.id) { url in
             FileManager.default.fileExists(atPath: url.path(percentEncoded: false))
         }
         let addition = WorktreeAddition(path: folder, branch: branch, createsBranch: exists == false)
+        let parent = folder.deletingLastPathComponent()
         do {
-            try FileManager.default.createDirectory(at: folder.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
         } catch {
-            throw .git(.failed(command: "mkdir", status: -1, message: error.localizedDescription))
+            throw .cannotCreateFolder(path: parent.path(percentEncoded: false), reason: error.localizedDescription)
         }
         do {
             try await git.check(addition.arguments, in: repository)
@@ -49,18 +59,19 @@ public struct TaskLauncher: Sendable {
             throw .git(error)
         }
 
-        var prepared = task
         prepared.worktree = folder
         return prepared
     }
 
     /// How to launch Claude Code for a task whose worktree is ready. A task that already had
-    /// a session continues it, so that the agent keeps its earlier conversation.
+    /// a session continues it, so that the agent keeps its earlier conversation, unless
+    /// `continuesConversation` is false: Claude Code may no longer have that conversation.
     public func sessionConfiguration(
         for task: AtelierTask,
         executable: URL,
         leadingArguments: [String] = [],
-        environment: [String: String]?
+        environment: [String: String]?,
+        continuesConversation: Bool = true
     ) throws(TaskLaunchError) -> ClaudeCodeConfiguration {
         guard let worktree = task.worktree else { throw .worktreeMissing(path: "") }
         return ClaudeCodeConfiguration(
@@ -68,7 +79,7 @@ public struct TaskLauncher: Sendable {
             leadingArguments: leadingArguments,
             workingDirectory: worktree,
             environment: environment,
-            resumeSessionID: task.agentSessionIDs.last
+            resumeSessionID: continuesConversation ? task.agentSessionIDs.last : nil
         )
     }
 
@@ -98,6 +109,18 @@ public struct TaskLauncher: Sendable {
             throw .git(error)
         }
         guard output.status == 0 else { throw .invalidBranchName(branch) }
+    }
+
+    private func worktreeInAppFolder(of branch: String, in repository: URL) async throws(TaskLaunchError) -> URL? {
+        let listing: String
+        do {
+            listing = try await git.check(WorktreeListing.arguments, in: repository)
+        } catch {
+            throw .git(error)
+        }
+        return WorktreeListing.parse(listing)
+            .first { $0.branch == branch && layout.contains($0.path) }?
+            .path
     }
 
     private func branchExists(_ branch: String, in repository: URL) async throws(TaskLaunchError) -> Bool {

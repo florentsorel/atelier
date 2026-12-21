@@ -84,7 +84,7 @@ struct SessionLabWindow: View {
     private var permissions: some View {
         VStack(spacing: 8) {
             ForEach(model.state.pendingPermissions) { request in
-                PermissionRequestCard(request: request) { allow in
+                PermissionRequestCard(request: request, isAnswerable: model.state.canAnswer(requestID: request.id)) { allow in
                     Task { await model.answer(request, allow: allow) }
                 }
             }

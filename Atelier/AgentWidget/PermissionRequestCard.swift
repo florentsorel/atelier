@@ -1,10 +1,12 @@
 import AtelierCore
 import SwiftUI
 
-/// A permission request with the exact action the agent wants to run. It is only
-/// answered by a click on screen.
+/// A permission request with the exact action the agent wants to run. It is answered by a
+/// click on screen, or by the Task menu items that name the same action.
 struct PermissionRequestCard: View {
     let request: PermissionRequest
+    /// False once the request was answered, or the user stopped the turn or the session.
+    let isAnswerable: Bool
     let answer: (_ allow: Bool) -> Void
 
     var body: some View {
@@ -30,6 +32,7 @@ struct PermissionRequestCard: View {
                 Button("Deny") { answer(false) }
                 Button("Allow") { answer(true) }
             }
+            .disabled(isAnswerable == false)
         }
         .padding(12)
         .background(Color(.stateWaitBackground), in: .rect(cornerRadius: 10))

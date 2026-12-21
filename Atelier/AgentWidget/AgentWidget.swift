@@ -37,7 +37,7 @@ struct AgentWidget: View {
                             .id(entry.id)
                     }
                     ForEach(conversation.pendingPermissions) { request in
-                        PermissionRequestCard(request: request) { allow in
+                        PermissionRequestCard(request: request, isAnswerable: conversation.canAnswer(request)) { allow in
                             Task { await conversation.answer(request, allow: allow) }
                         }
                         .id(request.id)
@@ -46,7 +46,9 @@ struct AgentWidget: View {
                         QuestionCard(question: question, since: task.stateEnteredAt)
                     }
                     if let problem = conversation.problem {
-                        ProblemNotice(problem: problem)
+                        ProblemNotice(problem: problem) {
+                            problemAction(for: problem)
+                        }
                     }
                     if conversation.isLaunching {
                         ProgressView()
@@ -91,10 +93,7 @@ struct AgentWidget: View {
             } description: {
                 Text(problem.message)
             } actions: {
-                Button(String(localized: "Try Again", comment: "Launches a task again after a failure.")) {
-                    Task { await library.launch(task.id) }
-                }
-                .disabled(library.canLaunch(task.id) == false)
+                problemAction(for: problem)
             }
         } else if conversation.isRunning {
             ContentUnavailableView {
@@ -114,6 +113,22 @@ struct AgentWidget: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(library.canLaunch(task.id) == false)
             }
+        }
+    }
+
+    /// A failed resume can only be fixed by a new conversation; other failures may pass.
+    @ViewBuilder
+    private func problemAction(for problem: TaskProblem) -> some View {
+        if problem == .resumeFailed {
+            Button(String(localized: "Start a New Conversation", comment: "Launches a task's agent without its previous conversation.")) {
+                Task { await library.launch(task.id, newConversation: true) }
+            }
+            .disabled(library.canLaunch(task.id) == false)
+        } else if case .launch = problem {
+            Button(String(localized: "Try Again", comment: "Launches a task again after a failure.")) {
+                Task { await library.launch(task.id) }
+            }
+            .disabled(library.canLaunch(task.id) == false)
         }
     }
 
@@ -158,9 +173,10 @@ private struct QuestionCard: View {
     }
 }
 
-/// A problem with the conversation, below its last message.
-private struct ProblemNotice: View {
+/// A problem with the conversation, below its last message, with what can be done about it.
+private struct ProblemNotice<Action: View>: View {
     let problem: TaskProblem
+    @ViewBuilder let action: Action
 
     var body: some View {
         Label {
@@ -169,6 +185,9 @@ private struct ProblemNotice: View {
                     .fontWeight(.semibold)
                 Text(problem.message)
                     .textSelection(.enabled)
+                action
+                    .foregroundStyle(.primary)
+                    .padding(.top, 6)
             }
         } icon: {
             Image(systemName: "exclamationmark.triangle")

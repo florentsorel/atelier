@@ -92,7 +92,7 @@ final class SessionLabModel {
     }
 
     func answer(_ request: PermissionRequest, allow: Bool) async {
-        guard let session else { return }
+        guard let session, state.canAnswer(requestID: request.id) else { return }
         state.apply(.answeredPermission(requestID: request.id))
         transcript.appendDecision(on: request, allowed: allow)
         do {
